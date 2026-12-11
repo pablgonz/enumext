@@ -373,5 +373,15 @@
     \end{enumext*}
   }
 
+\BOXTEST{[37] footnote en item de fila completa con item-break}
+  {
+    \begin{enumext*}[columns=2, item-break=true]
+      \item A\footnote{Nota A.}
+      \item B
+      \item(2) Fila completa\footnote{Nota de fila completa.}
+      \item C\footnote{Nota C.}
+    \end{enumext*}
+  }
+
 \OMIT
 \end{document}

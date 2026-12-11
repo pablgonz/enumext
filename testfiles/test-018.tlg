@@ -1064,6 +1064,375 @@ TEST 1: Show PDF Tags
      </list>
     </semantic-para>
    </section>
+   <section xmlns="https://www.latex-project.org/ns/dflt"
+      id="ID.0175"
+      rolemaps-to="Sect"
+     >
+    <section-heading xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0176"
+       title="D. Order of the notes"
+       rolemaps-to="H1"
+      >
+     <?MarkedContent page="2" ?>D. Order of the notes
+    </section-heading>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0177"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.0178"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="2" ?>6. Footnotes in items with box and in an item on the whole row keep their order.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0179"
+       rolemaps-to="Part"
+      >
+     <list xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.0180"
+        xmlns:List="http://iso.org/pdf/ssn/List"
+        List:ListNumbering="Decimal"
+        rolemaps-to="L"
+       >
+      <LI xmlns="http://iso.org/pdf2/ssn"
+         id="ID.0181"
+        >
+       <Lbl xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0182"
+         >
+        <?MarkedContent page="2" ?>1.
+       </Lbl>
+       <LBody xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0183"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0184"
+           rolemaps-to="Part"
+          >
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0185"
+            rolemaps-to="P"
+           >
+         </text-block>
+         <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0186"
+            rolemaps-to="Div"
+           >
+          <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+             id="ID.0187"
+             rolemaps-to="Part"
+            >
+           <text-block xmlns="https://www.latex-project.org/ns/dflt"
+              id="ID.0188"
+              xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+              Layout:TextAlign="Justify"
+              rolemaps-to="P"
+             >
+            <?MarkedContent page="2" ?>First
+            <footnotemark xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0189"
+               rolemaps-to="Lbl"
+               referenced-as="20"
+              >
+              <?References objects="19" ?>
+             <Link xmlns="http://iso.org/pdf2/ssn"
+                id="ID.0190"
+               >
+              <?MarkedContent page="2" ?>
+              <text-fragment xmlns="https://www.latex-project.org/ns/dflt"
+                 id="ID.0191"
+                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+                 Layout:TextPosition="Sup"
+                 rolemaps-to="Span"
+                >
+               <?MarkedContent page="2" ?>10
+              </text-fragment>
+              <?MarkedContent page="2" ?>
+              <?ReferencedObject type="Annot" page="2" ?>
+             </Link>
+            </footnotemark>
+            <footnote xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0192"
+               rolemaps-to="FENote"
+               referenced-as="19"
+              >
+              <?References objects="20" ?>
+             <footnotelabel xmlns="https://www.latex-project.org/ns/dflt"
+                id="ID.0195"
+                rolemaps-to="Lbl"
+               >
+              <text-fragment xmlns="https://www.latex-project.org/ns/dflt"
+                 id="ID.0196"
+                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+                 Layout:TextPosition="Sup"
+                 rolemaps-to="Span"
+                >
+               <?MarkedContent page="2" ?>10
+              </text-fragment>
+             </footnotelabel>
+             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+                id="ID.0193"
+                rolemaps-to="Part"
+               >
+              <text-block xmlns="https://www.latex-project.org/ns/dflt"
+                 id="ID.0194"
+                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+                 Layout:TextAlign="Justify"
+                 rolemaps-to="P"
+                >
+               <?MarkedContent page="2" ?>
+               <?MarkedContent page="2" ?>First note.
+              </text-block>
+             </semantic-para>
+            </footnote>
+           </text-block>
+          </semantic-para>
+         </text-minipage>
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0197"
+            rolemaps-to="P"
+           >
+         </text-block>
+        </semantic-para>
+       </LBody>
+      </LI>
+      <LI xmlns="http://iso.org/pdf2/ssn"
+         id="ID.0198"
+        >
+       <Lbl xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0199"
+         >
+        <?MarkedContent page="2" ?>2.
+       </Lbl>
+       <LBody xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0200"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0201"
+           rolemaps-to="Part"
+          >
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0202"
+            rolemaps-to="P"
+           >
+         </text-block>
+         <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0203"
+            rolemaps-to="Div"
+           >
+          <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+             id="ID.0204"
+             rolemaps-to="Part"
+            >
+           <text-block xmlns="https://www.latex-project.org/ns/dflt"
+              id="ID.0205"
+              xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+              Layout:TextAlign="Justify"
+              rolemaps-to="P"
+             >
+            <?MarkedContent page="2" ?>Second
+           </text-block>
+          </semantic-para>
+         </text-minipage>
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0206"
+            rolemaps-to="P"
+           >
+         </text-block>
+        </semantic-para>
+       </LBody>
+      </LI>
+      <LI xmlns="http://iso.org/pdf2/ssn"
+         id="ID.0207"
+        >
+       <Lbl xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0208"
+         >
+        <?MarkedContent page="2" ?>3. 
+       </Lbl>
+       <LBody xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0209"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0210"
+           rolemaps-to="Part"
+          >
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0211"
+            xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+            Layout:TextAlign="Justify"
+            rolemaps-to="P"
+           >
+          <?MarkedContent page="2" ?>Whole row
+          <footnotemark xmlns="https://www.latex-project.org/ns/dflt"
+             id="ID.0212"
+             rolemaps-to="Lbl"
+             referenced-as="22"
+            >
+            <?References objects="21" ?>
+           <Link xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0213"
+             >
+            <?MarkedContent page="2" ?>
+            <text-fragment xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0214"
+               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+               Layout:TextPosition="Sup"
+               rolemaps-to="Span"
+              >
+             <?MarkedContent page="2" ?>11
+            </text-fragment>
+            <?MarkedContent page="2" ?>
+            <?ReferencedObject type="Annot" page="2" ?>
+           </Link>
+          </footnotemark>
+          <footnote xmlns="https://www.latex-project.org/ns/dflt"
+             id="ID.0215"
+             rolemaps-to="FENote"
+             referenced-as="21"
+            >
+            <?References objects="22" ?>
+           <footnotelabel xmlns="https://www.latex-project.org/ns/dflt"
+              id="ID.0218"
+              rolemaps-to="Lbl"
+             >
+            <text-fragment xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0219"
+               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+               Layout:TextPosition="Sup"
+               rolemaps-to="Span"
+              >
+             <?MarkedContent page="2" ?>11
+            </text-fragment>
+           </footnotelabel>
+           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+              id="ID.0216"
+              rolemaps-to="Part"
+             >
+            <text-block xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0217"
+               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+               Layout:TextAlign="Justify"
+               rolemaps-to="P"
+              >
+             <?MarkedContent page="2" ?>
+             <?MarkedContent page="2" ?>Second note.
+            </text-block>
+           </semantic-para>
+          </footnote>
+         </text-block>
+        </semantic-para>
+       </LBody>
+      </LI>
+      <LI xmlns="http://iso.org/pdf2/ssn"
+         id="ID.0220"
+        >
+       <Lbl xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0221"
+         >
+        <?MarkedContent page="2" ?>4.
+       </Lbl>
+       <LBody xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0222"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0223"
+           rolemaps-to="Part"
+          >
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0224"
+            rolemaps-to="P"
+           >
+         </text-block>
+         <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0225"
+            rolemaps-to="Div"
+           >
+          <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+             id="ID.0226"
+             rolemaps-to="Part"
+            >
+           <text-block xmlns="https://www.latex-project.org/ns/dflt"
+              id="ID.0227"
+              xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+              Layout:TextAlign="Justify"
+              rolemaps-to="P"
+             >
+            <?MarkedContent page="2" ?>Third
+            <footnotemark xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0228"
+               rolemaps-to="Lbl"
+               referenced-as="24"
+              >
+              <?References objects="23" ?>
+             <Link xmlns="http://iso.org/pdf2/ssn"
+                id="ID.0229"
+               >
+              <?MarkedContent page="2" ?>
+              <text-fragment xmlns="https://www.latex-project.org/ns/dflt"
+                 id="ID.0230"
+                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+                 Layout:TextPosition="Sup"
+                 rolemaps-to="Span"
+                >
+               <?MarkedContent page="2" ?>12
+              </text-fragment>
+              <?MarkedContent page="2" ?>
+              <?ReferencedObject type="Annot" page="2" ?>
+             </Link>
+            </footnotemark>
+            <footnote xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0231"
+               rolemaps-to="FENote"
+               referenced-as="23"
+              >
+              <?References objects="24" ?>
+             <footnotelabel xmlns="https://www.latex-project.org/ns/dflt"
+                id="ID.0234"
+                rolemaps-to="Lbl"
+               >
+              <text-fragment xmlns="https://www.latex-project.org/ns/dflt"
+                 id="ID.0235"
+                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+                 Layout:TextPosition="Sup"
+                 rolemaps-to="Span"
+                >
+               <?MarkedContent page="2" ?>12
+              </text-fragment>
+             </footnotelabel>
+             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+                id="ID.0232"
+                rolemaps-to="Part"
+               >
+              <text-block xmlns="https://www.latex-project.org/ns/dflt"
+                 id="ID.0233"
+                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+                 Layout:TextAlign="Justify"
+                 rolemaps-to="P"
+                >
+               <?MarkedContent page="2" ?>
+               <?MarkedContent page="2" ?>Third note.
+              </text-block>
+             </semantic-para>
+            </footnote>
+           </text-block>
+          </semantic-para>
+         </text-minipage>
+        </semantic-para>
+        <text-block xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0236"
+           rolemaps-to="P"
+          >
+        </text-block>
+       </LBody>
+      </LI>
+     </list>
+    </semantic-para>
+   </section>
   </Document>
  </StructTreeRoot>
 </PDF>

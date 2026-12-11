@@ -79,6 +79,17 @@ Text\footnote{Note in the text.}
     \end{keyans*}
 \end{enumext}
 
+\section*{D. Order of the notes}
+
+6. Footnotes in items with box and in an item on the whole row keep their order.
+
+\begin{enumext*}[columns=2,item-break=true]
+  \item First\footnote{First note.}
+  \item Second
+  \item(2) Whole row\footnote{Second note.}
+  \item Third\footnote{Third note.}
+\end{enumext*}
+
 \START
 
 \SHOWPDFTAGS

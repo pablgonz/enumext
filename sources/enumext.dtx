@@ -15301,7 +15301,9 @@ all the worksheets are as follows:
 %   All the assignments to \myhlc|\@totalleftmargin|, \myhlc|\linewidth|,
 %   \myhlc|\parshape|, \myhlc|\parindent| and \myhlc|\parskip| are local to the
 %   group that is opened here and closed in \myhlc|\@@_stop_item_break_vii:| after
-%   the \myhlc|\par| that ends the item. The \emph{sockets} for \emph{tagging}
+%   the \myhlc|\par| that ends the item. The |\footnote| command is redefined as in the
+%   items with box, so the notes of the whole row are printed after the environment
+%   together with the others and keep their order. The \emph{sockets} for \emph{tagging}
 %   \texttt{PDF} are the same ones used by the items with box, but since there is
 %   no \myenv[no-index]{minipage} to start the paragraph the marked content of the
 %   text is opened and closed by hand.
@@ -15323,6 +15325,7 @@ all the worksheets are as follows:
   {
     \cs_set_eq:NN \@@_stop_item_tmp_vii: \@@_stop_item_break_vii:
     \group_begin:
+      \@@_renew_footnote_starred:
       \dim_add:Nn \@totalleftmargin
         { \l_@@_labelwidth_vii_dim + \l_@@_labelsep_vii_dim }
       \dim_sub:Nn \linewidth
@@ -15847,6 +15850,7 @@ all the worksheets are as follows:
   {
     \cs_set_eq:NN \@@_stop_item_tmp_viii: \@@_stop_item_break_viii:
     \group_begin:
+      \@@_renew_footnote_starred:
       \dim_add:Nn \@totalleftmargin
         { \l_@@_labelwidth_viii_dim + \l_@@_labelsep_viii_dim }
       \dim_sub:Nn \linewidth
