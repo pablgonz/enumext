@@ -617,6 +617,24 @@
     \end{enumext}
   }
 
+\NewDocumentCommand \vowel { m }
+  { \ifcase\value{#1}\or a\or e\or i\or o\or u\fi }
+\AddEnumextCounter[a,e,i,o,u]{\vowel}{u}
+
+\CASE{K5}
+  {
+    \begin{enumext}[label=\vowel*), start*=z]
+      \item Uno
+    \end{enumext}
+  }
+
+\CASE{K6}
+  {
+    \begin{enumext}[label=\vowel*), widest=x, start*=o]
+      \item Uno
+    \end{enumext}
+  }
+
 \TYPE{=== H. Anidamiento ===}
 
 \CASE{H1}

@@ -9,7 +9,8 @@
 % Test de regresion del comando \AddEnumextCounter: un estilo de contador que
 % el paquete no trae (\fnsymbol y uno propio) se usa en la llave label de
 % enumext, enumext* y keyans, y el ancho por defecto sale del ejemplo
-% registrado. Cada caso compone la lista en una caja y la muestra en el log
+% registrado; un estilo con lista de valores acepta cadenas en start* y
+% widest. Cada caso compone la lista en una caja y la muestra en el log
 % (\BOXTEST), como en test-003. Los errores del comando estan en test-100.
 \input{regression-test}
 
@@ -20,6 +21,9 @@
 \usepackage{enumext}
 \AddEnumextCounter{\fnsymbol}{\textdaggerdbl\textdaggerdbl}
 \newcommand\boldarabic[1]{\textbf{\arabic{#1}}}
+\NewDocumentCommand \vowel { m }
+  { \ifcase\value{#1}\or a\or e\or i\or o\or u\fi }
+\AddEnumextCounter[a,e,i,o,u]{\vowel}{u}
 \begin{document}
 
 \newcommand\BOXTEST[2]
@@ -158,6 +162,45 @@
       \item Uno
       \item Dos
     \end{enumext}
+  }
+
+\TYPE{=== C. Estilo propio con lista de valores ===}
+
+\BOXTEST{[14] enumext con vowel* y start*}
+  {
+    \begin{enumext}[label=\vowel*), start*=i]
+      \item Uno
+      \item Dos
+    \end{enumext}
+  }
+
+\BOXTEST{[15] enumext con vowel* y widest de la lista}
+  {
+    \begin{enumext}[label=\vowel*), widest=e]
+      \item Uno
+      \item Dos
+    \end{enumext}
+  }
+
+\BOXTEST{[16] enumext* con vowel*, columns y start*}
+  {
+    \begin{enumext*}[columns=2, label=\vowel*), start*=e]
+      \item Uno
+      \item Dos
+      \item Tres
+    \end{enumext*}
+  }
+
+\BOXTEST{[17] keyans* con vowel* y start*}
+  {
+    \begin{enumext}[save-ans=vow]
+      \item Pregunta.
+        \begin{keyans*}[label=\vowel*), start*=e]
+          \item Uno
+          \item* Dos (correcta)
+        \end{keyans*}
+    \end{enumext}
+    \printkeyans{vow}
   }
 
 \OMIT

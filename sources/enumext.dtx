@@ -1850,7 +1850,8 @@
 % to a \emph{value} for the current counter defined by \mykey{label} key,
 % then calculating the \emph{width} by means of a box. For example |widest={XXIII}|
 % or |widest={23}| are equivalent. A \mymeta{string} is only converted when the
-% \mykey{label} key uses |\Alph*|, |\alph*|, |\Roman*| or |\roman*|, with any other style an
+% \mykey{label} key uses |\Alph*|, |\alph*|, |\Roman*|, |\roman*| or a style registered with a
+% list of values (\S\ref{subsec:addenumextcounter}), with any other style an
 % error is raised. This key is useful when the default
 % values of the \mykey{labelwidth} key are smaller than those actually used.
 %
@@ -1933,7 +1934,7 @@
 %
 % \begin{function}{\AddEnumextCounter}
 %   \begin{syntax}
-%     |\AddEnumextCounter|\mymarg{counter style}\mymarg{widest label}
+%     |\AddEnumextCounter|\myoarg{list of values}\mymarg{counter style}\mymarg{widest label}
 %   \end{syntax}
 %
 % The \mykey{label} key replaces |\arabic*|, |\Alph*|, |\alph*|, |\Roman*|
@@ -1943,8 +1944,11 @@
 % The \mymarg{widest label} is a text typeset in a box to calculate the default value
 % of the \mykey{labelwidth} key, as it is done with `|M|' for |\Alph*|, so it
 % must be as wide as the widest label that will be used.
-% The \mykey{start*} and \mykey{widest} keys only convert a string for the styles of the
-% package, so with a registered style pass them an \mymeta{integer}, otherwise an error is raised.
+% The optional \myoarg{list of values} is a comma separated list with the labels of the
+% style in order, for example |a,e,i,o,u|, and allows the \mykey{start*} and \mykey{widest}
+% keys to take one of them as a \mymeta{string}, as they do with |A| for |\Alph*|. Without
+% the list these keys only accept an \mymeta{integer} for the registered style, otherwise an
+% error is raised.
 % \end{function}
 %
 % The command can be used in the preamble or in the body of the document, but before the
@@ -1972,6 +1976,33 @@
 %   \item First item
 %   \item Second item
 %   \item Third item
+% \end{enumext}
+%
+% A style that uses the vowels as labels, with the list of values, can start
+% from |i| with \mykey{start*}:
+%
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=single]
+\NewDocumentCommand \vowel { m }
+  { \ifcase\value{#1}\or a\or e\or i\or o\or u\fi }
+\AddEnumextCounter[a,e,i,o,u]{\vowel}{u}
+\begin{enumext}[label=\vowel*), start*=i]
+  \item First item
+  \item Second item
+\end{enumext}
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% \NewDocumentCommand \vowel { m }
+%   { \ifcase\value{#1}\or a\or e\or i\or o\or u\fi }
+% \AddEnumextCounter[a,e,i,o,u]{\vowel}{u}
+% \begin{enumext}[label=\vowel*), start*=i]
+%   \item First item
+%   \item Second item
 % \end{enumext}
 %
 % \subsection{Keys for penalties}\label{subsec:penalties}
@@ -6080,6 +6111,15 @@ all the worksheets are as follows:
 % package, such as \myhlc|\fnsymbol|, can be written as \ilabel[no-index]{fnsymbol*}
 % in the key.
 %
+% \begin{variable}[int]{\g_@@_counter_lists_seq}
+%   The sequence \myhlc|\g_@@_counter_lists_seq| stores the counter styles registered
+%   with a list of values, and the constant |\c_@@_values_|\mymeta{style}|_clist| of each one
+%   stores that list, for example \myhlc|\c_@@_values_fnsymbol_clist|.
+%    \begin{macrocode}
+\seq_new:N \g_@@_counter_lists_seq
+%    \end{macrocode}
+% \end{variable}
+%
 % \begin{macro}[int]{counter-not-cs, counter-registered}
 % Messages used by |\AddEnumextCounter| command.
 %    \begin{macrocode}
@@ -6104,33 +6144,42 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_add_counter:nn}
-%   Checks that `|#1|' is a single control sequence that is not registered yet, and
-%   then registers it with the example `|#2|' used to calculate the default
-%   \mykey[env]{labelwidth}.
+% \begin{macro}[int]{\@@_add_counter:nnn}
+%   Checks that `|#2|' is a single control sequence that is not registered yet, and
+%   then registers it with the example `|#3|' used to calculate the default
+%   \mykey[env]{labelwidth}. If the list of values `|#1|' is not empty, it is stored
+%   for the \mykey[env]{start*} and \mykey[env]{widest} keys.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_add_counter:nn
+\cs_new_protected:Nn \@@_add_counter:nnn
   {
     \bool_lazy_and:nnTF
-      { \tl_if_single_p:n {#1} }
-      { \token_if_cs_p:N #1 }
+      { \tl_if_single_p:n {#2} }
+      { \token_if_cs_p:N #2 }
       {
-        \tl_if_exist:cTF { c_@@_widest_ \cs_to_str:N #1 _tl }
-          { \msg_error:nne { enumext } { counter-registered } { \token_to_str:N #1 } }
-          { \@@_register_default_label_wd:Nn #1 {#2} }
+        \tl_if_exist:cTF { c_@@_widest_ \cs_to_str:N #2 _tl }
+          { \msg_error:nne { enumext } { counter-registered } { \token_to_str:N #2 } }
+          {
+            \@@_register_default_label_wd:Nn #2 {#3}
+            \tl_if_blank:nF {#1}
+              {
+                \clist_const:cn { c_@@_values_ \cs_to_str:N #2 _clist } {#1}
+                \seq_gput_right:Nn \g_@@_counter_lists_seq {#2}
+              }
+          }
       }
-      { \msg_error:nne { enumext } { counter-not-cs } { \tl_to_str:n {#1} } }
+      { \msg_error:nne { enumext } { counter-not-cs } { \tl_to_str:n {#2} } }
   }
 %    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}{\AddEnumextCounter}
-%   Defines the user command \ics*{AddEnumextCounter}. It accepts the counter style
-%   in `|#1|' and the example used to measure the label in `|#2|'.
+%   Defines the user command \ics*{AddEnumextCounter}. It accepts the optional list of
+%   values in `|#1|', the counter style in `|#2|' and the example used to measure the
+%   label in `|#3|'.
 %    \begin{macrocode}
-\NewDocumentCommand \AddEnumextCounter { m m }
+\NewDocumentCommand \AddEnumextCounter { O{} m m }
   {
-    \@@_add_counter:nn {#1} {#2}
+    \@@_add_counter:nnn {#1} {#2} {#3}
   }
 %    \end{macrocode}
 % \end{macro}
@@ -6545,9 +6594,20 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{macro}[int]{string-not-integer}
-%   Message used when the value of the \mykey[env]{start*} or \mykey[env]{widest} keys
-%   is not an integer and the counter style of the \mykey[env]{label} key cannot convert it.
+% \begin{variable}[int]{\l_@@_string_index_int, \l_@@_string_found_bool}
+%   The integer \myhlc|\l_@@_string_index_int| counts the position in the list of values of
+%   a style registered by |\AddEnumextCounter| and the boolean
+%   \myhlc|\l_@@_string_found_bool| is |true| when the label uses one of these styles.
+%    \begin{macrocode}
+\int_new:N  \l_@@_string_index_int
+\bool_new:N \l_@@_string_found_bool
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}[int]{string-not-integer, string-not-in-list}
+%   Messages used when the value of the \mykey[env]{start*} or \mykey[env]{widest} keys
+%   is not an integer and the counter style of the \mykey[env]{label} key cannot convert it,
+%   or it is not in the list of values of a style registered by |\AddEnumextCounter|.
 %    \begin{macrocode}
 \msg_new:nnnn { enumext } { string-not-integer }
   {
@@ -6558,6 +6618,43 @@ all the worksheets are as follows:
     Use~an~integer,~or~a~string~with~a~label~that~uses~'\c_backslash_str Alph*',~
     '\c_backslash_str alph*',~'\c_backslash_str Roman*'~or~
     '\c_backslash_str roman*'.~The~value~1~will~be~used.
+  }
+\msg_new:nnnn { enumext } { string-not-in-list }
+  {
+    The~value~'#2'~of~the~key~'#1'~is~not~in~the~list~of~values~of~the~
+    counter~style~'#3'~\msg_line_context:.
+  }
+  {
+    Use~an~integer~or~one~of~the~values~given~in~the~optional~argument~of~
+    '\c_backslash_str AddEnumextCounter'.~The~value~1~will~be~used.
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_string_from_list:Nnn}
+%   The function \myhlc|\@@_string_from_list:Nnn| sets \myhlc|\l_@@_string_int| to the
+%   position of the \mymeta{string} `|#3|' in the list of values of the counter style
+%   `|#1|', the name of the key `|#2|' is used in the error message.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_string_from_list:Nnn
+  {
+    \int_zero:N \l_@@_string_int
+    \int_zero:N \l_@@_string_index_int
+    \clist_map_inline:cn { c_@@_values_ \cs_to_str:N #1 _clist }
+      {
+        \int_incr:N \l_@@_string_index_int
+        \str_if_eq:nnT {##1} {#3}
+          {
+            \int_set_eq:NN \l_@@_string_int \l_@@_string_index_int
+            \clist_map_break:
+          }
+      }
+    \int_compare:nNnT { \l_@@_string_int } = { 0 }
+      {
+        \msg_error:nneee { enumext } { string-not-in-list }
+          { \tl_to_str:n {#2} } { \tl_to_str:n {#3} } { \token_to_str:N #1 }
+        \int_set:Nn \l_@@_string_int { 1 }
+      }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -6573,7 +6670,8 @@ all the worksheets are as follows:
 %   The argument `|#1|' is the \emph{\enquote{counter style}} set by \mykey[env]{label} key
 %   and `|#3|' is converted to \myhlc|\l_@@_string_int|, using
 %   \myhlc|\int_from_alph:n| for |\Alph| or |\alph| and \myhlc|\int_from_roman:n| for
-%   |\Roman| or |\roman|. For any other style an error is raised and the value is 1.
+%   |\Roman| or |\roman|, or the list of values of a style registered by
+%   |\AddEnumextCounter|. For any other style an error is raised and the value is 1.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_string_to_int:Nnn
   {
@@ -6583,9 +6681,22 @@ all the worksheets are as follows:
         \regex_if_match:nVTF { \c{Roman} | \c{roman} } #1
           { \int_set:Nn \l_@@_string_int { \int_from_roman:n {#3} } }
           {
-            \msg_error:nnee { enumext } { string-not-integer }
-              { \tl_to_str:n {#2} } { \tl_to_str:n {#3} }
-            \int_set:Nn \l_@@_string_int { 1 }
+            \bool_set_false:N \l_@@_string_found_bool
+            \seq_map_inline:Nn \g_@@_counter_lists_seq
+              {
+                \tl_if_in:NnT #1 {##1}
+                  {
+                    \bool_set_true:N \l_@@_string_found_bool
+                    \@@_string_from_list:Nnn ##1 {#2} {#3}
+                    \seq_map_break:
+                  }
+              }
+            \bool_if:NF \l_@@_string_found_bool
+              {
+                \msg_error:nnee { enumext } { string-not-integer }
+                  { \tl_to_str:n {#2} } { \tl_to_str:n {#3} }
+                \int_set:Nn \l_@@_string_int { 1 }
+              }
           }
       }
   }
