@@ -1,9 +1,11 @@
 Release v2.8
-– New command \AddEnumextCounter to register counter styles that the package
-  does not provide, such as \fnsymbol, for the label key.
-– Tagged PDF: ordered lists now declare the numbering used in the label
-  (Decimal, LowerAlpha, UpperAlpha, LowerRoman or UpperRoman).
-– Tagged PDF: enumext* and keyans* without the counter in the label are now
-  declared as unordered lists.
-– The message of the save-ans key with the number of items and answers now
-  starts with the name of the storage.
+– \AddEnumextCounter accepts an optional list of values, so start* and
+  widest can take a string with a registered counter style.
+– start* and widest raise an error when the label style cannot convert
+  the string, instead of ignoring it.
+– labelwidth and widest are kept whatever their order with label.
+– item-break: footnotes in whole-row items keep their order.
+– Tagged PDF: with footnotehyper v2.0, \makesavenoteenv is applied to
+  enumext and enumext* automatically.
+– Tagged PDF: no empty paragraph structures around the items of enumext*
+  and keyans*.
