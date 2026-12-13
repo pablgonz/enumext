@@ -4435,6 +4435,22 @@ all the worksheets are as follows:
 % \begin{description}[font=\small\sffamily,leftmargin=1.1\descrwidth,labelwidth=1.1\descrwidth,labelsep=0pt,itemindent=0pt,nosep,noitemsep]
 %  \item [\fileversion{} (ctan), \filedate]
 %    \begin{itemize}
+%      \item |\AddEnumextCounter| accepts an optional list of values, so the \mykey{start*}
+%        and \mykey{widest} keys can take a string with the registered style.
+%      \item The \mykey{start*} and \mykey{widest} keys raise an error when the counter
+%        style of the \mykey{label} key cannot convert the string, instead of ignoring it.
+%      \item The \mykey{labelwidth} and \mykey{widest} keys are kept whatever their order
+%        with the \mykey{label} key in the same list of keys.
+%      \item With the \mykey{item-break} key the footnotes of the items on the whole row
+%        keep their order with the other notes.
+%      \item \emph{Tagged} \texttt{PDF}: the package applies |\makesavenoteenv| itself to
+%        \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} when
+%        \mypkg[no-index]{footnotehyper} v2.0 is loaded.
+%      \item \emph{Tagged} \texttt{PDF}: the items of \myenv*[no-index]{enumext*} and
+%        \myenv*[no-index]{keyans*} no longer leave empty paragraph structures around them.
+%    \end{itemize}
+%  \item [v2.7 (ctan), 2026-11-25]
+%    \begin{itemize}
 %      \item \emph{Tagged} \texttt{PDF}: the ordered lists declare the numbering used in
 %        the label (\texttt{Decimal}, \texttt{LowerAlpha}, \texttt{UpperAlpha},
 %        \texttt{LowerRoman} or \texttt{UpperRoman}) instead of the generic \texttt{Ordered}.
