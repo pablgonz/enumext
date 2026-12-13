@@ -333,28 +333,23 @@ TEST 1: Show PDF Tags
            id="ID.0061"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0062"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0063"
+            id="ID.0062"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0064"
+             id="ID.0063"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0065"
+              id="ID.0064"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
              >
             <?MarkedContent page="1" ?>Answer A
             <Link xmlns="http://iso.org/pdf2/ssn"
-               id="ID.0066"
+               id="ID.0065"
               >
              <?MarkedContent page="1" ?>※
              <?ReferencedObject type="Annot" page="1" ?>
@@ -362,51 +357,41 @@ TEST 1: Show PDF Tags
            </text-block>
           </semantic-para>
          </text-minipage>
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0067"
-            rolemaps-to="P"
-           >
-         </text-block>
         </semantic-para>
        </LBody>
       </LI>
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0068"
+         id="ID.0066"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0069"
+          id="ID.0067"
          >
         <?MarkedContent page="1" ?>2.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0070"
+          id="ID.0068"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0071"
+           id="ID.0069"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0072"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0073"
+            id="ID.0070"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0074"
+             id="ID.0071"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0075"
+              id="ID.0072"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
              >
             <?MarkedContent page="1" ?>Answer B
             <Link xmlns="http://iso.org/pdf2/ssn"
-               id="ID.0076"
+               id="ID.0073"
               >
              <?MarkedContent page="1" ?>※
              <?ReferencedObject type="Annot" page="1" ?>
@@ -414,51 +399,41 @@ TEST 1: Show PDF Tags
            </text-block>
           </semantic-para>
          </text-minipage>
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0077"
-            rolemaps-to="P"
-           >
-         </text-block>
         </semantic-para>
        </LBody>
       </LI>
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0078"
+         id="ID.0074"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0079"
+          id="ID.0075"
          >
         <?MarkedContent page="1" ?>*3.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0080"
+          id="ID.0076"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0081"
+           id="ID.0077"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0082"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0083"
+            id="ID.0078"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0084"
+             id="ID.0079"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0085"
+              id="ID.0080"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
              >
             <?MarkedContent page="1" ?>Answer C
             <Link xmlns="http://iso.org/pdf2/ssn"
-               id="ID.0086"
+               id="ID.0081"
               >
              <?MarkedContent page="1" ?>※
              <?ReferencedObject type="Annot" page="1" ?>
@@ -467,14 +442,48 @@ TEST 1: Show PDF Tags
           </semantic-para>
          </text-minipage>
         </semantic-para>
-        <text-block xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0087"
-           rolemaps-to="P"
-          >
-        </text-block>
        </LBody>
       </LI>
      </list>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0082"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.0083"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="1" ?>5. Answers with \foreachkeyans.
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0084"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.0085"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="1" ?>Answer A
+     </text-block>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0086"
+       rolemaps-to="Part"
+      >
+     <text-block xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.0087"
+        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+        Layout:TextAlign="Justify"
+        rolemaps-to="P"
+       >
+      <?MarkedContent page="1" ?>Answer B
+     </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
        id="ID.0088"
@@ -486,22 +495,21 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="1" ?>5. Answers with \foreachkeyans.
+      <?MarkedContent page="1" ?>Answer C
      </text-block>
     </semantic-para>
-    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0090"
-       rolemaps-to="Part"
+   </section>
+   <section xmlns="https://www.latex-project.org/ns/dflt"
+      id="ID.0090"
+      rolemaps-to="Sect"
+     >
+    <section-heading xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0091"
+       title="B. Answers in environments"
+       rolemaps-to="H1"
       >
-     <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0091"
-        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-        Layout:TextAlign="Justify"
-        rolemaps-to="P"
-       >
-      <?MarkedContent page="1" ?>Answer A
-     </text-block>
-    </semantic-para>
+     <?MarkedContent page="1" ?>B. Answers in environments
+    </section-heading>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
        id="ID.0092"
        rolemaps-to="Part"
@@ -512,77 +520,39 @@ TEST 1: Show PDF Tags
         Layout:TextAlign="Justify"
         rolemaps-to="P"
        >
-      <?MarkedContent page="1" ?>Answer B
+      <?MarkedContent page="1" ?>6. Environment anskey*.
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
        id="ID.0094"
        rolemaps-to="Part"
       >
-     <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0095"
-        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-        Layout:TextAlign="Justify"
-        rolemaps-to="P"
-       >
-      <?MarkedContent page="1" ?>Answer C
-     </text-block>
-    </semantic-para>
-   </section>
-   <section xmlns="https://www.latex-project.org/ns/dflt"
-      id="ID.0096"
-      rolemaps-to="Sect"
-     >
-    <section-heading xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0097"
-       title="B. Answers in environments"
-       rolemaps-to="H1"
-      >
-     <?MarkedContent page="1" ?>B. Answers in environments
-    </section-heading>
-    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0098"
-       rolemaps-to="Part"
-      >
-     <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0099"
-        xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-        Layout:TextAlign="Justify"
-        rolemaps-to="P"
-       >
-      <?MarkedContent page="1" ?>6. Environment anskey*.
-     </text-block>
-    </semantic-para>
-    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0100"
-       rolemaps-to="Part"
-      >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0101"
+        id="ID.0095"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0102"
+         id="ID.0096"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0103"
+          id="ID.0097"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="1" ?>1.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0104"
+          id="ID.0098"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0105"
+           id="ID.0099"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0106"
+            id="ID.0100"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -593,25 +563,25 @@ TEST 1: Show PDF Tags
        </itembody>
       </item>
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0107"
+         id="ID.0101"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0108"
+          id="ID.0102"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="1" ?>2.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0109"
+          id="ID.0103"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0110"
+           id="ID.0104"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0111"
+            id="ID.0105"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -624,35 +594,35 @@ TEST 1: Show PDF Tags
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0112"
+       id="ID.0106"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0113"
+        id="ID.0107"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0114"
+         id="ID.0108"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0115"
+          id="ID.0109"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="1" ?>1.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0116"
+          id="ID.0110"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0117"
+           id="ID.0111"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0118"
+            id="ID.0112"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -663,25 +633,25 @@ TEST 1: Show PDF Tags
        </itembody>
       </item>
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0119"
+         id="ID.0113"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0120"
+          id="ID.0114"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="1" ?>2.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0121"
+          id="ID.0115"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0122"
+           id="ID.0116"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0123"
+            id="ID.0117"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -694,11 +664,11 @@ TEST 1: Show PDF Tags
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0124"
+       id="ID.0118"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0125"
+        id="ID.0119"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
@@ -707,35 +677,35 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0126"
+       id="ID.0120"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0127"
+        id="ID.0121"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0128"
+         id="ID.0122"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0129"
+          id="ID.0123"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="1" ?>1.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0130"
+          id="ID.0124"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0131"
+           id="ID.0125"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0132"
+            id="ID.0126"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -743,31 +713,31 @@ TEST 1: Show PDF Tags
           <?MarkedContent page="1" ?>Question A.
          </text-block>
          <list xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0133"
+            id="ID.0127"
             xmlns:List="http://iso.org/pdf/ssn/List"
             List:ListNumbering="UpperAlpha"
             rolemaps-to="L"
            >
           <item xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0134"
+             id="ID.0128"
              rolemaps-to="LI"
             >
            <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0135"
+              id="ID.0129"
               rolemaps-to="Lbl"
              >
             <?MarkedContent page="1" ?>A)
            </itemlabel>
            <itembody xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0136"
+              id="ID.0130"
               rolemaps-to="LBody"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0137"
+               id="ID.0131"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0138"
+                id="ID.0132"
                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                 Layout:TextAlign="Justify"
                 rolemaps-to="P"
@@ -778,25 +748,25 @@ TEST 1: Show PDF Tags
            </itembody>
           </item>
           <item xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0139"
+             id="ID.0133"
              rolemaps-to="LI"
             >
            <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0140"
+              id="ID.0134"
               rolemaps-to="Lbl"
              >
             <?MarkedContent page="1" ?>B)
            </itemlabel>
            <itembody xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0141"
+              id="ID.0135"
               rolemaps-to="LBody"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0142"
+               id="ID.0136"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0143"
+                id="ID.0137"
                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                 Layout:TextAlign="Justify"
                 rolemaps-to="P"
@@ -807,25 +777,25 @@ TEST 1: Show PDF Tags
            </itembody>
           </item>
           <item xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0144"
+             id="ID.0138"
              rolemaps-to="LI"
             >
            <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0145"
+              id="ID.0139"
               rolemaps-to="Lbl"
              >
             <?MarkedContent page="1" ?>C)
            </itemlabel>
            <itembody xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0146"
+              id="ID.0140"
               rolemaps-to="LBody"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0147"
+               id="ID.0141"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0148"
+                id="ID.0142"
                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                 Layout:TextAlign="Justify"
                 rolemaps-to="P"
@@ -840,25 +810,25 @@ TEST 1: Show PDF Tags
        </itembody>
       </item>
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0149"
+         id="ID.0143"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0150"
+          id="ID.0144"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="1" ?>2.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0151"
+          id="ID.0145"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0152"
+           id="ID.0146"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0153"
+            id="ID.0147"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -866,31 +836,31 @@ TEST 1: Show PDF Tags
           <?MarkedContent page="1" ?>Question B.
          </text-block>
          <list xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0154"
+            id="ID.0148"
             xmlns:List="http://iso.org/pdf/ssn/List"
             List:ListNumbering="UpperAlpha"
             rolemaps-to="L"
            >
           <item xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0155"
+             id="ID.0149"
              rolemaps-to="LI"
             >
            <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0156"
+              id="ID.0150"
               rolemaps-to="Lbl"
              >
             <?MarkedContent page="1" ?>A)
            </itemlabel>
            <itembody xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0157"
+              id="ID.0151"
               rolemaps-to="LBody"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0158"
+               id="ID.0152"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0159"
+                id="ID.0153"
                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                 Layout:TextAlign="Justify"
                 rolemaps-to="P"
@@ -901,25 +871,25 @@ TEST 1: Show PDF Tags
            </itembody>
           </item>
           <item xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0160"
+             id="ID.0154"
              rolemaps-to="LI"
             >
            <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0161"
+              id="ID.0155"
               rolemaps-to="Lbl"
              >
             <?MarkedContent page="1" ?>B)
            </itemlabel>
            <itembody xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0162"
+              id="ID.0156"
               rolemaps-to="LBody"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0163"
+               id="ID.0157"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0164"
+                id="ID.0158"
                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                 Layout:TextAlign="Justify"
                 rolemaps-to="P"
@@ -936,35 +906,35 @@ TEST 1: Show PDF Tags
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0165"
+       id="ID.0159"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0166"
+        id="ID.0160"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0167"
+         id="ID.0161"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0168"
+          id="ID.0162"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="2" ?>1.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0169"
+          id="ID.0163"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0170"
+           id="ID.0164"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0171"
+            id="ID.0165"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -975,25 +945,25 @@ TEST 1: Show PDF Tags
        </itembody>
       </item>
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0172"
+         id="ID.0166"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0173"
+          id="ID.0167"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="2" ?>2.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0174"
+          id="ID.0168"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0175"
+           id="ID.0169"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0176"
+            id="ID.0170"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -1006,11 +976,11 @@ TEST 1: Show PDF Tags
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0177"
+       id="ID.0171"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0178"
+        id="ID.0172"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
@@ -1019,35 +989,35 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0179"
+       id="ID.0173"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0180"
+        id="ID.0174"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0181"
+         id="ID.0175"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0182"
+          id="ID.0176"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="2" ?>1.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0183"
+          id="ID.0177"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0184"
+           id="ID.0178"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0185"
+            id="ID.0179"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -1055,31 +1025,62 @@ TEST 1: Show PDF Tags
           <?MarkedContent page="2" ?>Question A.
          </text-block>
          <list xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0186"
+            id="ID.0180"
             xmlns:List="http://iso.org/pdf/ssn/List"
             List:ListNumbering="UpperAlpha"
             rolemaps-to="L"
            >
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0187"
+             id="ID.0181"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0188"
+              id="ID.0182"
              >
             <?MarkedContent page="2" ?>A)
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0189"
+              id="ID.0183"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0190"
+               id="ID.0184"
                rolemaps-to="Part"
               >
-             <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0191"
-                rolemaps-to="P"
+             <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
+                id="ID.0185"
+                rolemaps-to="Div"
                >
-             </text-block>
+              <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+                 id="ID.0186"
+                 rolemaps-to="Part"
+                >
+               <text-block xmlns="https://www.latex-project.org/ns/dflt"
+                  id="ID.0187"
+                  xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+                  Layout:TextAlign="Justify"
+                  rolemaps-to="P"
+                 >
+                <?MarkedContent page="2" ?>First
+               </text-block>
+              </semantic-para>
+             </text-minipage>
+            </semantic-para>
+           </LBody>
+          </LI>
+          <LI xmlns="http://iso.org/pdf2/ssn"
+             id="ID.0188"
+            >
+           <Lbl xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0189"
+             >
+            <?MarkedContent page="2" ?>B)
+           </Lbl>
+           <LBody xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0190"
+             >
+            <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0191"
+               rolemaps-to="Part"
+              >
              <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
                 id="ID.0192"
                 rolemaps-to="Div"
@@ -1094,94 +1095,38 @@ TEST 1: Show PDF Tags
                   Layout:TextAlign="Justify"
                   rolemaps-to="P"
                  >
-                <?MarkedContent page="2" ?>First
-               </text-block>
-              </semantic-para>
-             </text-minipage>
-             <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0195"
-                rolemaps-to="P"
-               >
-             </text-block>
-            </semantic-para>
-           </LBody>
-          </LI>
-          <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0196"
-            >
-           <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0197"
-             >
-            <?MarkedContent page="2" ?>B)
-           </Lbl>
-           <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0198"
-             >
-            <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0199"
-               rolemaps-to="Part"
-              >
-             <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0200"
-                rolemaps-to="P"
-               >
-             </text-block>
-             <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0201"
-                rolemaps-to="Div"
-               >
-              <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-                 id="ID.0202"
-                 rolemaps-to="Part"
-                >
-               <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                  id="ID.0203"
-                  xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-                  Layout:TextAlign="Justify"
-                  rolemaps-to="P"
-                 >
                 <?MarkedContent page="2" ?>Second (correct)
                </text-block>
               </semantic-para>
              </text-minipage>
-             <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0204"
-                rolemaps-to="P"
-               >
-             </text-block>
             </semantic-para>
            </LBody>
           </LI>
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0205"
+             id="ID.0195"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0206"
+              id="ID.0196"
              >
             <?MarkedContent page="2" ?>C)
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0207"
+              id="ID.0197"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0208"
+               id="ID.0198"
                rolemaps-to="Part"
               >
-             <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0209"
-                rolemaps-to="P"
-               >
-             </text-block>
              <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0210"
+                id="ID.0199"
                 rolemaps-to="Div"
                >
               <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-                 id="ID.0211"
+                 id="ID.0200"
                  rolemaps-to="Part"
                 >
                <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                  id="ID.0212"
+                  id="ID.0201"
                   xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                   Layout:TextAlign="Justify"
                   rolemaps-to="P"
@@ -1191,11 +1136,6 @@ TEST 1: Show PDF Tags
               </semantic-para>
              </text-minipage>
             </semantic-para>
-            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0213"
-               rolemaps-to="P"
-              >
-            </text-block>
            </LBody>
           </LI>
          </list>
@@ -1205,45 +1145,40 @@ TEST 1: Show PDF Tags
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0214"
+       id="ID.0202"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0215"
+        id="ID.0203"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0216"
+         id="ID.0204"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0217"
+          id="ID.0205"
          >
         <?MarkedContent page="2" ?>1.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0218"
+          id="ID.0206"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0219"
+           id="ID.0207"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0220"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0221"
+            id="ID.0208"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0222"
+             id="ID.0209"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0223"
+              id="ID.0210"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
@@ -1253,21 +1188,16 @@ TEST 1: Show PDF Tags
           </semantic-para>
          </text-minipage>
         </semantic-para>
-        <text-block xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0224"
-           rolemaps-to="P"
-          >
-        </text-block>
        </LBody>
       </LI>
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0225"
+       id="ID.0211"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0226"
+        id="ID.0212"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
@@ -1276,35 +1206,35 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0227"
+       id="ID.0213"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0228"
+        id="ID.0214"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0229"
+         id="ID.0215"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0230"
+          id="ID.0216"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="2" ?>1.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0231"
+          id="ID.0217"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0232"
+           id="ID.0218"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0233"
+            id="ID.0219"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -1313,50 +1243,50 @@ TEST 1: Show PDF Tags
          </text-block>
         </semantic-para>
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0234"
+           id="ID.0220"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0235"
+            id="ID.0221"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
            >
          </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0236"
+            id="ID.0222"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0237"
+             id="ID.0223"
              rolemaps-to="Part"
             >
            <list xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0238"
+              id="ID.0224"
               xmlns:List="http://iso.org/pdf/ssn/List"
               List:ListNumbering="UpperAlpha"
               rolemaps-to="L"
              >
             <item xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0239"
+               id="ID.0225"
                rolemaps-to="LI"
               >
              <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0240"
+                id="ID.0226"
                 rolemaps-to="Lbl"
                >
               <?MarkedContent page="2" ?>A)
              </itemlabel>
              <itembody xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0241"
+                id="ID.0227"
                 rolemaps-to="LBody"
                >
               <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-                 id="ID.0242"
+                 id="ID.0228"
                  rolemaps-to="Part"
                 >
                <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                  id="ID.0243"
+                  id="ID.0229"
                   xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                   Layout:TextAlign="Justify"
                   rolemaps-to="P"
@@ -1367,25 +1297,25 @@ TEST 1: Show PDF Tags
              </itembody>
             </item>
             <item xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0244"
+               id="ID.0230"
                rolemaps-to="LI"
               >
              <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0245"
+                id="ID.0231"
                 rolemaps-to="Lbl"
                >
               <?MarkedContent page="2" ?>B)
              </itemlabel>
              <itembody xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0246"
+                id="ID.0232"
                 rolemaps-to="LBody"
                >
               <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-                 id="ID.0247"
+                 id="ID.0233"
                  rolemaps-to="Part"
                 >
                <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                  id="ID.0248"
+                  id="ID.0234"
                   xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                   Layout:TextAlign="Justify"
                   rolemaps-to="P"
@@ -1396,25 +1326,25 @@ TEST 1: Show PDF Tags
              </itembody>
             </item>
             <item xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0249"
+               id="ID.0235"
                rolemaps-to="LI"
               >
              <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0250"
+                id="ID.0236"
                 rolemaps-to="Lbl"
                >
               <?MarkedContent page="2" ?>C)
              </itemlabel>
              <itembody xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0251"
+                id="ID.0237"
                 rolemaps-to="LBody"
                >
               <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-                 id="ID.0252"
+                 id="ID.0238"
                  rolemaps-to="Part"
                 >
                <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                  id="ID.0253"
+                  id="ID.0239"
                   xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                   Layout:TextAlign="Justify"
                   rolemaps-to="P"
@@ -1428,20 +1358,20 @@ TEST 1: Show PDF Tags
           </semantic-para>
          </text-minipage>
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0254"
+            id="ID.0240"
             rolemaps-to="P"
            >
          </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0255"
+            id="ID.0241"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0256"
+             id="ID.0242"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0257"
+              id="ID.0243"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Center"
               rolemaps-to="P"
@@ -1451,7 +1381,7 @@ TEST 1: Show PDF Tags
           </semantic-para>
          </text-minipage>
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0258"
+            id="ID.0244"
             rolemaps-to="P"
            >
          </text-block>
@@ -1462,22 +1392,22 @@ TEST 1: Show PDF Tags
     </semantic-para>
    </section>
    <section xmlns="https://www.latex-project.org/ns/dflt"
-      id="ID.0259"
+      id="ID.0245"
       rolemaps-to="Sect"
      >
     <section-heading xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0260"
+       id="ID.0246"
        title="C. Answers with images"
        rolemaps-to="H1"
       >
      <?MarkedContent page="2" ?>C. Answers with images
     </section-heading>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0261"
+       id="ID.0247"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0262"
+        id="ID.0248"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
@@ -1486,35 +1416,35 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0263"
+       id="ID.0249"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0264"
+        id="ID.0250"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0265"
+         id="ID.0251"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0266"
+          id="ID.0252"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="2" ?>1.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0267"
+          id="ID.0253"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0268"
+           id="ID.0254"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0269"
+            id="ID.0255"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -1522,32 +1452,32 @@ TEST 1: Show PDF Tags
           <?MarkedContent page="2" ?>Question with images.
          </text-block>
          <list xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0270"
+            id="ID.0256"
             xmlns:List="http://iso.org/pdf/ssn/List"
             List:ListNumbering="UpperAlpha"
             rolemaps-to="L"
            >
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0271"
+             id="ID.0257"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0272"
+              id="ID.0258"
              >
             <?MarkedContent page="2" ?>A)
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0273"
+              id="ID.0259"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0274"
+               id="ID.0260"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0275"
+                id="ID.0261"
                 rolemaps-to="P"
                >
               <Figure xmlns="http://iso.org/pdf2/ssn"
-                 id="ID.0276"
+                 id="ID.0262"
                  alt="An uppercase letter A"
                  xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                  Layout:BBox="{ 176.2808, 345.79176, 224.27874, 381.79022 }"
@@ -1559,26 +1489,26 @@ TEST 1: Show PDF Tags
            </LBody>
           </LI>
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0277"
+             id="ID.0263"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0278"
+              id="ID.0264"
              >
             <?MarkedContent page="2" ?>B)
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0279"
+              id="ID.0265"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0280"
+               id="ID.0266"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0281"
+                id="ID.0267"
                 rolemaps-to="P"
                >
               <Figure xmlns="http://iso.org/pdf2/ssn"
-                 id="ID.0282"
+                 id="ID.0268"
                  alt="An uppercase letter B"
                  xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                  Layout:BBox="{ 287.16068, 345.79176, 335.15862, 381.79022 }"
@@ -1590,26 +1520,26 @@ TEST 1: Show PDF Tags
            </LBody>
           </LI>
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0283"
+             id="ID.0269"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0284"
+              id="ID.0270"
              >
             <?MarkedContent page="2" ?>C)
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0285"
+              id="ID.0271"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0286"
+               id="ID.0272"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0287"
+                id="ID.0273"
                 rolemaps-to="P"
                >
               <Figure xmlns="http://iso.org/pdf2/ssn"
-                 id="ID.0288"
+                 id="ID.0274"
                  alt="An uppercase letter C"
                  xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                  Layout:BBox="{ 398.04054, 345.79176, 446.03848, 381.79022 }"
@@ -1625,25 +1555,25 @@ TEST 1: Show PDF Tags
        </itembody>
       </item>
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0289"
+         id="ID.0275"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0290"
+          id="ID.0276"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="2" ?>2.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0291"
+          id="ID.0277"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0292"
+           id="ID.0278"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0293"
+            id="ID.0279"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -1651,32 +1581,32 @@ TEST 1: Show PDF Tags
           <?MarkedContent page="2" ?>Question with images and label above.
          </text-block>
          <list xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0294"
+            id="ID.0280"
             xmlns:List="http://iso.org/pdf/ssn/List"
             List:ListNumbering="UpperAlpha"
             rolemaps-to="L"
            >
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0295"
+             id="ID.0281"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0296"
+              id="ID.0282"
              >
             <?MarkedContent page="2" ?>A)
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0297"
+              id="ID.0283"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0298"
+               id="ID.0284"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0299"
+                id="ID.0285"
                 rolemaps-to="P"
                >
               <Figure xmlns="http://iso.org/pdf2/ssn"
-                 id="ID.0300"
+                 id="ID.0286"
                  alt="An uppercase letter A"
                  xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                  Layout:BBox="{ 204.00076, 254.28497, 251.9987, 290.28343 }"
@@ -1688,26 +1618,26 @@ TEST 1: Show PDF Tags
            </LBody>
           </LI>
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0301"
+             id="ID.0287"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0302"
+              id="ID.0288"
              >
             <?MarkedContent page="2" ?>B)
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0303"
+              id="ID.0289"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0304"
+               id="ID.0290"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0305"
+                id="ID.0291"
                 rolemaps-to="P"
                >
               <Figure xmlns="http://iso.org/pdf2/ssn"
-                 id="ID.0306"
+                 id="ID.0292"
                  alt="An uppercase letter B"
                  xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                  Layout:BBox="{ 370.32059, 254.28497, 418.31853, 290.28343 }"
@@ -1725,52 +1655,47 @@ TEST 1: Show PDF Tags
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0307"
+       id="ID.0293"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0308"
+        id="ID.0294"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0309"
+         id="ID.0295"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0310"
+          id="ID.0296"
          >
         <?MarkedContent page="2" ?>1.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0311"
+          id="ID.0297"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0312"
+           id="ID.0298"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0313"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0314"
+            id="ID.0299"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0315"
+             id="ID.0300"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0316"
+              id="ID.0301"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
              >
             <?MarkedContent page="2" ?>B)
             <Link xmlns="http://iso.org/pdf2/ssn"
-               id="ID.0317"
+               id="ID.0302"
               >
              <?MarkedContent page="2" ?>※
              <?ReferencedObject type="Annot" page="2" ?>
@@ -1778,51 +1703,41 @@ TEST 1: Show PDF Tags
            </text-block>
           </semantic-para>
          </text-minipage>
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0318"
-            rolemaps-to="P"
-           >
-         </text-block>
         </semantic-para>
        </LBody>
       </LI>
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0319"
+         id="ID.0303"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0320"
+          id="ID.0304"
          >
         <?MarkedContent page="2" ?>2.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0321"
+          id="ID.0305"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0322"
+           id="ID.0306"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0323"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0324"
+            id="ID.0307"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0325"
+             id="ID.0308"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0326"
+              id="ID.0309"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
              >
             <?MarkedContent page="2" ?>A), The letter A
             <Link xmlns="http://iso.org/pdf2/ssn"
-               id="ID.0327"
+               id="ID.0310"
               >
              <?MarkedContent page="2" ?>※
              <?ReferencedObject type="Annot" page="2" ?>
@@ -1831,33 +1746,28 @@ TEST 1: Show PDF Tags
           </semantic-para>
          </text-minipage>
         </semantic-para>
-        <text-block xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0328"
-           rolemaps-to="P"
-          >
-        </text-block>
        </LBody>
       </LI>
      </list>
     </semantic-para>
    </section>
    <section xmlns="https://www.latex-project.org/ns/dflt"
-      id="ID.0329"
+      id="ID.0311"
       rolemaps-to="Sect"
      >
     <section-heading xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0330"
+       id="ID.0312"
        title="D. Answers in horizontal lists"
        rolemaps-to="H1"
       >
      <?MarkedContent page="2" ?>D. Answers in horizontal lists
     </section-heading>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0331"
+       id="ID.0313"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0332"
+        id="ID.0314"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
@@ -1866,45 +1776,40 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0333"
+       id="ID.0315"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0334"
+        id="ID.0316"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0335"
+         id="ID.0317"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0336"
+          id="ID.0318"
          >
         <?MarkedContent page="2" ?>1.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0337"
+          id="ID.0319"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0338"
+           id="ID.0320"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0339"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0340"
+            id="ID.0321"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0341"
+             id="ID.0322"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0342"
+              id="ID.0323"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
@@ -1913,44 +1818,34 @@ TEST 1: Show PDF Tags
            </text-block>
           </semantic-para>
          </text-minipage>
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0343"
-            rolemaps-to="P"
-           >
-         </text-block>
         </semantic-para>
        </LBody>
       </LI>
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0344"
+         id="ID.0324"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0345"
+          id="ID.0325"
          >
         <?MarkedContent page="2" ?>2.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0346"
+          id="ID.0326"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0347"
+           id="ID.0327"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0348"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0349"
+            id="ID.0328"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0350"
+             id="ID.0329"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0351"
+              id="ID.0330"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
@@ -1959,44 +1854,34 @@ TEST 1: Show PDF Tags
            </text-block>
           </semantic-para>
          </text-minipage>
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0352"
-            rolemaps-to="P"
-           >
-         </text-block>
         </semantic-para>
        </LBody>
       </LI>
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0353"
+         id="ID.0331"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0354"
+          id="ID.0332"
          >
         <?MarkedContent page="2" ?>3.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0355"
+          id="ID.0333"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0356"
+           id="ID.0334"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0357"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0358"
+            id="ID.0335"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0359"
+             id="ID.0336"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0360"
+              id="ID.0337"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
@@ -2006,45 +1891,40 @@ TEST 1: Show PDF Tags
           </semantic-para>
          </text-minipage>
         </semantic-para>
-        <text-block xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0361"
-           rolemaps-to="P"
-          >
-        </text-block>
        </LBody>
       </LI>
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0362"
+       id="ID.0338"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0363"
+        id="ID.0339"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0364"
+         id="ID.0340"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0365"
+          id="ID.0341"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="3" ?>1.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0366"
+          id="ID.0342"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0367"
+           id="ID.0343"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0368"
+            id="ID.0344"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -2055,25 +1935,25 @@ TEST 1: Show PDF Tags
        </itembody>
       </item>
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0369"
+         id="ID.0345"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0370"
+          id="ID.0346"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="3" ?>2.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0371"
+          id="ID.0347"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0372"
+           id="ID.0348"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0373"
+            id="ID.0349"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -2084,25 +1964,25 @@ TEST 1: Show PDF Tags
        </itembody>
       </item>
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0374"
+         id="ID.0350"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0375"
+          id="ID.0351"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="3" ?>3.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0376"
+          id="ID.0352"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0377"
+           id="ID.0353"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0378"
+            id="ID.0354"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -2115,11 +1995,11 @@ TEST 1: Show PDF Tags
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0379"
+       id="ID.0355"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0380"
+        id="ID.0356"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
@@ -2128,35 +2008,35 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0381"
+       id="ID.0357"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0382"
+        id="ID.0358"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0383"
+         id="ID.0359"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0384"
+          id="ID.0360"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="3" ?>1.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0385"
+          id="ID.0361"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0386"
+           id="ID.0362"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0387"
+            id="ID.0363"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
@@ -2164,41 +2044,36 @@ TEST 1: Show PDF Tags
           <?MarkedContent page="3" ?>Question A.
          </text-block>
          <list xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0388"
+            id="ID.0364"
             xmlns:List="http://iso.org/pdf/ssn/List"
             List:ListNumbering="UpperAlpha"
             rolemaps-to="L"
            >
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0389"
+             id="ID.0365"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0390"
+              id="ID.0366"
              >
             <?MarkedContent page="3" ?>A)
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0391"
+              id="ID.0367"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0392"
+               id="ID.0368"
                rolemaps-to="Part"
               >
-             <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0393"
-                rolemaps-to="P"
-               >
-             </text-block>
              <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0394"
+                id="ID.0369"
                 rolemaps-to="Div"
                >
               <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-                 id="ID.0395"
+                 id="ID.0370"
                  rolemaps-to="Part"
                 >
                <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                  id="ID.0396"
+                  id="ID.0371"
                   xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                   Layout:TextAlign="Justify"
                   rolemaps-to="P"
@@ -2207,44 +2082,34 @@ TEST 1: Show PDF Tags
                </text-block>
               </semantic-para>
              </text-minipage>
-             <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0397"
-                rolemaps-to="P"
-               >
-             </text-block>
             </semantic-para>
            </LBody>
           </LI>
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0398"
+             id="ID.0372"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0399"
+              id="ID.0373"
              >
             <?MarkedContent page="3" ?>B)
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0400"
+              id="ID.0374"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0401"
+               id="ID.0375"
                rolemaps-to="Part"
               >
-             <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0402"
-                rolemaps-to="P"
-               >
-             </text-block>
              <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0403"
+                id="ID.0376"
                 rolemaps-to="Div"
                >
               <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-                 id="ID.0404"
+                 id="ID.0377"
                  rolemaps-to="Part"
                 >
                <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                  id="ID.0405"
+                  id="ID.0378"
                   xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                   Layout:TextAlign="Justify"
                   rolemaps-to="P"
@@ -2253,31 +2118,26 @@ TEST 1: Show PDF Tags
                </text-block>
               </semantic-para>
              </text-minipage>
-             <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0406"
-                rolemaps-to="P"
-               >
-             </text-block>
             </semantic-para>
            </LBody>
           </LI>
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0407"
+             id="ID.0379"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0408"
+              id="ID.0380"
              >
             <?MarkedContent page="3" ?>C) 
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0409"
+              id="ID.0381"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0410"
+               id="ID.0382"
                rolemaps-to="Part"
               >
              <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0411"
+                id="ID.0383"
                 xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                 Layout:TextAlign="Justify"
                 rolemaps-to="P"
@@ -2288,35 +2148,30 @@ TEST 1: Show PDF Tags
            </LBody>
           </LI>
           <LI xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0412"
+             id="ID.0384"
             >
            <Lbl xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0413"
+              id="ID.0385"
              >
             <?MarkedContent page="3" ?>D)
            </Lbl>
            <LBody xmlns="http://iso.org/pdf2/ssn"
-              id="ID.0414"
+              id="ID.0386"
              >
             <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0415"
+               id="ID.0387"
                rolemaps-to="Part"
               >
-             <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0416"
-                rolemaps-to="P"
-               >
-             </text-block>
              <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-                id="ID.0417"
+                id="ID.0388"
                 rolemaps-to="Div"
                >
               <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-                 id="ID.0418"
+                 id="ID.0389"
                  rolemaps-to="Part"
                 >
                <text-block xmlns="https://www.latex-project.org/ns/dflt"
-                  id="ID.0419"
+                  id="ID.0390"
                   xmlns:Layout="http://iso.org/pdf/ssn/Layout"
                   Layout:TextAlign="Justify"
                   rolemaps-to="P"
@@ -2326,11 +2181,6 @@ TEST 1: Show PDF Tags
               </semantic-para>
              </text-minipage>
             </semantic-para>
-            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-               id="ID.0420"
-               rolemaps-to="P"
-              >
-            </text-block>
            </LBody>
           </LI>
          </list>
@@ -2340,45 +2190,40 @@ TEST 1: Show PDF Tags
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0421"
+       id="ID.0391"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0422"
+        id="ID.0392"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0423"
+         id="ID.0393"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0424"
+          id="ID.0394"
          >
         <?MarkedContent page="3" ?>1.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0425"
+          id="ID.0395"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0426"
+           id="ID.0396"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0427"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0428"
+            id="ID.0397"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0429"
+             id="ID.0398"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0430"
+              id="ID.0399"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
@@ -2388,33 +2233,28 @@ TEST 1: Show PDF Tags
           </semantic-para>
          </text-minipage>
         </semantic-para>
-        <text-block xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0431"
-           rolemaps-to="P"
-          >
-        </text-block>
        </LBody>
       </LI>
      </list>
     </semantic-para>
    </section>
    <section xmlns="https://www.latex-project.org/ns/dflt"
-      id="ID.0432"
+      id="ID.0400"
       rolemaps-to="Sect"
      >
     <section-heading xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0433"
+       id="ID.0401"
        title="E. Defaults of the printed answers"
        rolemaps-to="H1"
       >
      <?MarkedContent page="3" ?>E. Defaults of the printed answers
     </section-heading>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0434"
+       id="ID.0402"
        rolemaps-to="Part"
       >
      <text-block xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0435"
+        id="ID.0403"
         xmlns:Layout="http://iso.org/pdf/ssn/Layout"
         Layout:TextAlign="Justify"
         rolemaps-to="P"
@@ -2423,42 +2263,42 @@ TEST 1: Show PDF Tags
      </text-block>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0436"
+       id="ID.0404"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0437"
+        id="ID.0405"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0438"
+         id="ID.0406"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0439"
+          id="ID.0407"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="3" ?>1.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0440"
+          id="ID.0408"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0441"
+           id="ID.0409"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0442"
+            id="ID.0410"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
            >
           <?MarkedContent page="3" ?>Answer A
           <Link xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0443"
+             id="ID.0411"
             >
            <?MarkedContent page="3" ?>※
            <?ReferencedObject type="Annot" page="3" ?>
@@ -2468,32 +2308,32 @@ TEST 1: Show PDF Tags
        </itembody>
       </item>
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0444"
+         id="ID.0412"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0445"
+          id="ID.0413"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="3" ?>2.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0446"
+          id="ID.0414"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0447"
+           id="ID.0415"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0448"
+            id="ID.0416"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
            >
           <?MarkedContent page="3" ?>Answer B
           <Link xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0449"
+             id="ID.0417"
             >
            <?MarkedContent page="3" ?>※
            <?ReferencedObject type="Annot" page="3" ?>
@@ -2503,32 +2343,32 @@ TEST 1: Show PDF Tags
        </itembody>
       </item>
       <item xmlns="https://www.latex-project.org/ns/dflt"
-         id="ID.0450"
+         id="ID.0418"
          rolemaps-to="LI"
         >
        <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0451"
+          id="ID.0419"
           rolemaps-to="Lbl"
          >
         <?MarkedContent page="3" ?>*3.
        </itemlabel>
        <itembody xmlns="https://www.latex-project.org/ns/dflt"
-          id="ID.0452"
+          id="ID.0420"
           rolemaps-to="LBody"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0453"
+           id="ID.0421"
            rolemaps-to="Part"
           >
          <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0454"
+            id="ID.0422"
             xmlns:Layout="http://iso.org/pdf/ssn/Layout"
             Layout:TextAlign="Justify"
             rolemaps-to="P"
            >
           <?MarkedContent page="3" ?>Answer C
           <Link xmlns="http://iso.org/pdf2/ssn"
-             id="ID.0455"
+             id="ID.0423"
             >
            <?MarkedContent page="3" ?>※
            <?ReferencedObject type="Annot" page="3" ?>
@@ -2540,52 +2380,47 @@ TEST 1: Show PDF Tags
      </list>
     </semantic-para>
     <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-       id="ID.0456"
+       id="ID.0424"
        rolemaps-to="Part"
       >
      <list xmlns="https://www.latex-project.org/ns/dflt"
-        id="ID.0457"
+        id="ID.0425"
         xmlns:List="http://iso.org/pdf/ssn/List"
         List:ListNumbering="Decimal"
         rolemaps-to="L"
        >
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0458"
+         id="ID.0426"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0459"
+          id="ID.0427"
          >
         <?MarkedContent page="3" ?>1.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0460"
+          id="ID.0428"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0461"
+           id="ID.0429"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0462"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0463"
+            id="ID.0430"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0464"
+             id="ID.0431"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0465"
+              id="ID.0432"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
              >
             <?MarkedContent page="3" ?>Answer A
             <Link xmlns="http://iso.org/pdf2/ssn"
-               id="ID.0466"
+               id="ID.0433"
               >
              <?MarkedContent page="3" ?>※
              <?ReferencedObject type="Annot" page="3" ?>
@@ -2593,51 +2428,41 @@ TEST 1: Show PDF Tags
            </text-block>
           </semantic-para>
          </text-minipage>
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0467"
-            rolemaps-to="P"
-           >
-         </text-block>
         </semantic-para>
        </LBody>
       </LI>
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0468"
+         id="ID.0434"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0469"
+          id="ID.0435"
          >
         <?MarkedContent page="3" ?>2.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0470"
+          id="ID.0436"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0471"
+           id="ID.0437"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0472"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0473"
+            id="ID.0438"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0474"
+             id="ID.0439"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0475"
+              id="ID.0440"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
              >
             <?MarkedContent page="3" ?>Answer B
             <Link xmlns="http://iso.org/pdf2/ssn"
-               id="ID.0476"
+               id="ID.0441"
               >
              <?MarkedContent page="3" ?>※
              <?ReferencedObject type="Annot" page="3" ?>
@@ -2645,51 +2470,41 @@ TEST 1: Show PDF Tags
            </text-block>
           </semantic-para>
          </text-minipage>
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0477"
-            rolemaps-to="P"
-           >
-         </text-block>
         </semantic-para>
        </LBody>
       </LI>
       <LI xmlns="http://iso.org/pdf2/ssn"
-         id="ID.0478"
+         id="ID.0442"
         >
        <Lbl xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0479"
+          id="ID.0443"
          >
         <?MarkedContent page="3" ?>*3.
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
-          id="ID.0480"
+          id="ID.0444"
          >
         <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0481"
+           id="ID.0445"
            rolemaps-to="Part"
           >
-         <text-block xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0482"
-            rolemaps-to="P"
-           >
-         </text-block>
          <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
-            id="ID.0483"
+            id="ID.0446"
             rolemaps-to="Div"
            >
           <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
-             id="ID.0484"
+             id="ID.0447"
              rolemaps-to="Part"
             >
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
-              id="ID.0485"
+              id="ID.0448"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
               Layout:TextAlign="Justify"
               rolemaps-to="P"
              >
             <?MarkedContent page="3" ?>Answer C
             <Link xmlns="http://iso.org/pdf2/ssn"
-               id="ID.0486"
+               id="ID.0449"
               >
              <?MarkedContent page="3" ?>※
              <?ReferencedObject type="Annot" page="3" ?>
@@ -2698,11 +2513,6 @@ TEST 1: Show PDF Tags
           </semantic-para>
          </text-minipage>
         </semantic-para>
-        <text-block xmlns="https://www.latex-project.org/ns/dflt"
-           id="ID.0487"
-           rolemaps-to="P"
-          >
-        </text-block>
        </LBody>
       </LI>
      </list>

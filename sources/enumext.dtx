@@ -13316,6 +13316,14 @@ all the worksheets are as follows:
 %                    stop-start-tags-break, stop-list-tags-break}
 %   First, the necessary \texttt{sockets} and their
 %   behavior are defined for \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*}.
+%   The plug \texttt{stop-start-tags} opens \texttt{LBody} and \texttt{semantic-para}
+%   and turns off the tagging of paragraphs with the kernel socket \texttt{para/off}.
+%   In this way the \myenv[no-index]{minipage} of the item is placed directly inside
+%   \texttt{semantic-para}: the kernel only ends the \texttt{text-block} before a
+%   \myenv[no-index]{minipage} and opens a new one after it when the paragraphs are
+%   tagged, so no empty \texttt{text-block} structures are left around it.
+%   Inside the \myenv[no-index]{minipage} the kernel restores the tagging of
+%   paragraphs with the socket \texttt{para/restore}.
 %    \begin{macrocode}
 \socket_new:nn {tagsupport/@@/starred}{ 1 }
 \socket_new_plug:nnn {tagsupport/@@/starred} {start-list-tags}
@@ -13333,12 +13341,10 @@ all the worksheets are as follows:
           % {tag=text-unit} now "semantic-para"
           % (https://github.com/latex3/latex2e/commit/83f054afc042e82a664085b6f2fd7c8d61705fb9)
           \tag_struct_begin:n {tag=semantic-para}
-            % {tag=text} now "text-block"
-            \tag_struct_begin:n {tag=text-block}
+            \tag_socket_use:n { para/off }
   }
 \socket_new_plug:nnn {tagsupport/@@/starred} {stop-list-tags}
   {
-            \tag_struct_end:n {tag=text-block}
           \tag_struct_end:n {tag=semantic-para} % {tag=text-unit}
         \tag_struct_end:n {tag=LBody}
       \tag_struct_end:n {tag=LI}
