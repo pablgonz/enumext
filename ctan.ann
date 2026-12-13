@@ -1,4 +1,4 @@
-Release v2.7
+Release v2.8
 – New command \AddEnumextCounter to register counter styles that the package
   does not provide, such as \fnsymbol, for the label key.
 – Tagged PDF: ordered lists now declare the numbering used in the label

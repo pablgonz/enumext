@@ -45,7 +45,7 @@
         later.~Update~your~TeX~distribution.
       }
   }
-\ProvidesExplPackage {enumext} {2026-11-25} {2.7} {Enumerate exercise sheets}
+\ProvidesExplPackage {enumext} {2026-12-12} {2.8} {Enumerate exercise sheets}
 \hook_gput_code:nnn {begindocument} {enumext}
   {
     \IfPackageLoadedTF { multicol }
@@ -406,6 +406,11 @@
     \IfPackageAtLeastT { footnotehyper } { 2026/11/12 }
       {
         \bool_set_true:N \l__enumext_footnotehyper_tag_bool
+        \clist_map_inline:nn { enumext, enumext* }
+          {
+            \AddToHook { env/##1/before } [ enumext ] { \savenotes }
+            \AddToHook { env/##1/after  } [ enumext ] { \spewnotes }
+          }
       }
   }
   }
@@ -720,6 +725,7 @@
     \tl_set_eq:cN { the #2 } #1
   }
 \cs_generate_variant:Nn \__enumext_label_style:Nnn { cvn }
+\seq_new:N \g__enumext_counter_lists_seq
 \msg_new:nnnn { enumext } { counter-not-cs }
   {
     The~first~argument~'#1'~is~not~a~control~sequence~\msg_line_context:.
@@ -738,21 +744,28 @@
     '\c_backslash_str alph',~'\c_backslash_str Roman'~and~
     '\c_backslash_str roman'.
   }
-\cs_new_protected:Nn \__enumext_add_counter:nn
+\cs_new_protected:Nn \__enumext_add_counter:nnn
   {
     \bool_lazy_and:nnTF
-      { \tl_if_single_p:n {#1} }
-      { \token_if_cs_p:N #1 }
+      { \tl_if_single_p:n {#2} }
+      { \token_if_cs_p:N #2 }
       {
-        \tl_if_exist:cTF { c__enumext_widest_ \cs_to_str:N #1 _tl }
-          { \msg_error:nne { enumext } { counter-registered } { \token_to_str:N #1 } }
-          { \__enumext_register_default_label_wd:Nn #1 {#2} }
+        \tl_if_exist:cTF { c__enumext_widest_ \cs_to_str:N #2 _tl }
+          { \msg_error:nne { enumext } { counter-registered } { \token_to_str:N #2 } }
+          {
+            \__enumext_register_default_label_wd:Nn #2 {#3}
+            \tl_if_blank:nF {#1}
+              {
+                \clist_const:cn { c__enumext_values_ \cs_to_str:N #2 _clist } {#1}
+                \seq_gput_right:Nn \g__enumext_counter_lists_seq {#2}
+              }
+          }
       }
-      { \msg_error:nne { enumext } { counter-not-cs } { \tl_to_str:n {#1} } }
+      { \msg_error:nne { enumext } { counter-not-cs } { \tl_to_str:n {#2} } }
   }
-\NewDocumentCommand \AddEnumextCounter { m m }
+\NewDocumentCommand \AddEnumextCounter { O{} m m }
   {
-    \__enumext_add_counter:nn {#1} {#2}
+    \__enumext_add_counter:nnn {#1} {#2} {#3}
   }
 \cs_set_protected:Nn \__enumext_tmp:n
   {
@@ -773,7 +786,12 @@
         labelsep    .dim_set:c = { l__enumext_labelsep_ #2 _dim },
         labelsep    .initial:n = {0.3333em},
         labelsep    .value_required:n = true,
-        labelwidth  .dim_set:c = { l__enumext_labelwidth_ #2 _dim },
+        labelwidth  .code:n =
+          {
+            \dim_set:cn { l__enumext_labelwidth_ #2 _dim } {##1}
+            \bool_set_true:N \l__enumext_labelwidth_set_bool
+            \tl_clear:N \l__enumext_widest_value_tl
+          },
         labelwidth  .value_required:n = true,
         wrap-label  .cs_set_protected:cp = { __enumext_wrapper_label_ #2 :n } ##1,
         wrap-label  .initial:n = {##1},
@@ -859,6 +877,31 @@
     \tl_set:ce { l__enumext_the_counter_ #1 _tl   } { \exp_not:c { theenumX #1 } }
   }
 \clist_map_inline:nn { i, ii, iii, iv, v, vi, vii, viii } { \__enumext_tmp:n {#1} }
+\clist_map_inline:nn { i, ii, iii, iv, v, vii, viii }
+  { \dim_new:c { l__enumext_labelwidth_ #1 _dim } }
+\bool_new:N \l__enumext_labelwidth_set_bool
+\tl_new:N   \l__enumext_widest_value_tl
+\cs_new_protected:Nn \__enumext_labelwidth_reset:
+  {
+    \bool_set_false:N \l__enumext_labelwidth_set_bool
+    \tl_clear:N \l__enumext_widest_value_tl
+  }
+\cs_new_protected:Nn \__enumext_label_default_width:n
+  {
+    \tl_if_empty:NTF \l__enumext_widest_value_tl
+      {
+        \bool_if:NF \l__enumext_labelwidth_set_bool
+          {
+            \dim_set_eq:cN { l__enumext_labelwidth_ #1 _dim }
+              \l__enumext_current_widest_dim
+          }
+      }
+      {
+        \__enumext_widest_from:nccV {#1}
+          { l__enumext_label_ #1 _tl }
+          { l__enumext_labelwidth_ #1 _dim } \l__enumext_widest_value_tl
+      }
+  }
 \msg_new:nnnn { enumext } { key-ref-empty }
   {
     Key~'ref'~needs~a~value~in~'#1'~\msg_line_context:.
@@ -875,8 +918,7 @@
           {
             \__enumext_label_style:cvn { l__enumext_label_ #2 _tl }
               { l__enumext_counter_ #2 _tl } {##1}
-            \dim_set_eq:cN  { l__enumext_labelwidth_ #2 _dim }
-              \l__enumext_current_widest_dim
+            \__enumext_label_default_width:n {#2}
           },
         label .initial:n = #3,
         label .value_required:n = true,
@@ -920,8 +962,7 @@
           {
             \__enumext_label_style:cvn { l__enumext_label_ #2 _tl }
               { l__enumext_counter_ #2 _tl } {##1}
-            \dim_set_eq:cN  { l__enumext_labelwidth_ #2 _dim }
-                \l__enumext_current_widest_dim
+            \__enumext_label_default_width:n {#2}
           },
         label .initial:n = #3,
         label .value_required:n = true,
@@ -990,8 +1031,7 @@
           { l__enumext_counter_v_tl } {#1}
         \__enumext_label_style:cvn { l__enumext_label_vi_tl }
           { l__enumext_counter_vi_tl } {#1}
-        \dim_set_eq:NN
-          \l__enumext_labelwidth_v_dim \l__enumext_current_widest_dim
+        \__enumext_label_default_width:n { v }
       },
     label .initial:n = \Alph*),
     label .value_required:n = true,
@@ -1021,6 +1061,75 @@
         \tl_use:N \l__enumext_renew_counter_v_tl
       }
   }
+\int_new:N \l__enumext_string_int
+\int_new:N  \l__enumext_string_index_int
+\bool_new:N \l__enumext_string_found_bool
+\msg_new:nnnn { enumext } { string-not-integer }
+  {
+    The~value~'#2'~of~the~key~'#1'~is~not~an~integer~and~the~counter~style~
+    of~the~key~'label'~cannot~convert~it~\msg_line_context:.
+  }
+  {
+    Use~an~integer,~or~a~string~with~a~label~that~uses~'\c_backslash_str Alph*',~
+    '\c_backslash_str alph*',~'\c_backslash_str Roman*'~or~
+    '\c_backslash_str roman*'.~The~value~1~will~be~used.
+  }
+\msg_new:nnnn { enumext } { string-not-in-list }
+  {
+    The~value~'#2'~of~the~key~'#1'~is~not~in~the~list~of~values~of~the~
+    counter~style~'#3'~\msg_line_context:.
+  }
+  {
+    Use~an~integer~or~one~of~the~values~given~in~the~optional~argument~of~
+    '\c_backslash_str AddEnumextCounter'.~The~value~1~will~be~used.
+  }
+\cs_new_protected:Nn \__enumext_string_from_list:Nnn
+  {
+    \int_zero:N \l__enumext_string_int
+    \int_zero:N \l__enumext_string_index_int
+    \clist_map_inline:cn { c__enumext_values_ \cs_to_str:N #1 _clist }
+      {
+        \int_incr:N \l__enumext_string_index_int
+        \str_if_eq:nnT {##1} {#3}
+          {
+            \int_set_eq:NN \l__enumext_string_int \l__enumext_string_index_int
+            \clist_map_break:
+          }
+      }
+    \int_compare:nNnT { \l__enumext_string_int } = { 0 }
+      {
+        \msg_error:nneee { enumext } { string-not-in-list }
+          { \tl_to_str:n {#2} } { \tl_to_str:n {#3} } { \token_to_str:N #1 }
+        \int_set:Nn \l__enumext_string_int { 1 }
+      }
+  }
+\cs_new_protected:Nn \__enumext_string_to_int:Nnn
+  {
+    \regex_if_match:nVTF { \c{Alph} | \c{alph} } #1
+      { \int_set:Nn \l__enumext_string_int { \int_from_alph:n {#3} } }
+      {
+        \regex_if_match:nVTF { \c{Roman} | \c{roman} } #1
+          { \int_set:Nn \l__enumext_string_int { \int_from_roman:n {#3} } }
+          {
+            \bool_set_false:N \l__enumext_string_found_bool
+            \seq_map_inline:Nn \g__enumext_counter_lists_seq
+              {
+                \tl_if_in:NnT #1 {##1}
+                  {
+                    \bool_set_true:N \l__enumext_string_found_bool
+                    \__enumext_string_from_list:Nnn ##1 {#2} {#3}
+                    \seq_map_break:
+                  }
+              }
+            \bool_if:NF \l__enumext_string_found_bool
+              {
+                \msg_error:nnee { enumext } { string-not-integer }
+                  { \tl_to_str:n {#2} } { \tl_to_str:n {#3} }
+                \int_set:Nn \l__enumext_string_int { 1 }
+              }
+          }
+      }
+  }
 \cs_new_protected:Nn \__enumext_start_from:NNn
   {
     \bool_set_false:N \l__enumext_resume_count_bool
@@ -1029,10 +1138,8 @@
         \int_set:Nn #2 {#3}
       }
       {
-        \regex_if_match:nVT { \c{Alph} | \c{alph} } #1
-          { \int_set:Nn #2 { \int_from_alph:n {#3} } }
-        \regex_if_match:nVT { \c{Roman} | \c{roman} } #1
-          { \int_set:Nn #2  { \int_from_roman:n {#3} } }
+        \__enumext_string_to_int:Nnn #1 { start* } {#3}
+        \int_set_eq:NN #2 \l__enumext_string_int
       }
   }
 \cs_generate_variant:Nn \__enumext_start_from:NNn { ccn, cce }
@@ -1043,15 +1150,13 @@
         \setcounter{enumX #1} {#4}
       }
       {
-        \regex_if_match:nVT { \c{Alph} | \c{alph} } #2
-          { \setcounter{enumX #1} { \int_from_alph:n {#4} } }
-        \regex_if_match:nVT { \c{Roman} | \c{roman} } #2
-          { \setcounter{enumX #1} { \int_from_roman:n {#4} } }
+        \__enumext_string_to_int:Nnn #2 { widest } {#4}
+        \setcounter{enumX #1} { \int_use:N \l__enumext_string_int }
       }
     \__enumext_label_width_by_box:cv
       { l__enumext_labelwidth_ #1 _dim } { l__enumext_label_ #1 _tl }
   }
-\cs_generate_variant:Nn \__enumext_widest_from:nNNn { nccn }
+\cs_generate_variant:Nn \__enumext_widest_from:nNNn { nccn, nccV }
 \cs_set_protected:Nn \__enumext_tmp:nn
   {
     \keys_define:nn { enumext / #1 }
@@ -1076,6 +1181,8 @@
             \__enumext_widest_from:nccn {#2}
               { l__enumext_label_ #2 _tl }
               { l__enumext_labelwidth_ #2 _dim } {##1}
+            \bool_set_true:N \l__enumext_labelwidth_set_bool
+            \tl_set:Nn \l__enumext_widest_value_tl {##1}
           },
         widest .value_required:n = true,
       }
@@ -2219,6 +2326,7 @@
         \tl_if_exist:cTF { g__enumext_series_ \tl_to_str:n {#1} _ \__enumext_level: _tl }
           {
             \__enumext_resume_series:n {#1}
+            \__enumext_labelwidth_reset:
             \keys_set:ev { enumext /
               level-\int_use:N \l__enumext_level_int }
               { g__enumext_series_ \tl_to_str:n {#1} _ \__enumext_level: _tl }
@@ -2232,6 +2340,7 @@
         \tl_if_exist:cTF { g__enumext_series_ \tl_to_str:n {#1} _vii_tl }
           {
             \__enumext_resume_series:n {#1}
+            \__enumext_labelwidth_reset:
             \keys_set:nv { enumext / enumext* }
               { g__enumext_series_ \tl_to_str:n {#1} _vii_tl }
           }
@@ -2315,6 +2424,7 @@
           }
           {
             \__enumext_resume_counter:
+            \__enumext_labelwidth_reset:
             \keys_set:ev
               { enumext / level-\int_use:N \l__enumext_level_int }
               { g__enumext_resume_last_keys_ \int_to_roman:n {##1} _tl }
@@ -2332,6 +2442,7 @@
           }
           {
             \__enumext_resume_counter:
+            \__enumext_labelwidth_reset:
             \keys_set:nV { enumext / enumext* } \g__enumext_resume_last_keys_vii_tl
           }
       }
@@ -4466,6 +4577,7 @@
     \tl_if_novalue:nF {#1}
       {
         \str_clear:N \l__enumext_series_name_str
+        \__enumext_labelwidth_reset:
         \int_compare:nNnTF { \l__enumext_level_int } = { 1 }
           {
             \keys_set:nn { enumext / level-1 } {#1}
@@ -4696,6 +4808,7 @@
   }
 \cs_new_protected:Nn \__enumext_keyans_parse_keys:n
   {
+    \__enumext_labelwidth_reset:
     \keys_set:nn { enumext / keyans } {#1}
   }
 \cs_new_protected:Nn \__enumext_before_list_v:
@@ -4830,12 +4943,10 @@
           % {tag=text-unit} now "semantic-para"
           % (https://github.com/latex3/latex2e/commit/83f054afc042e82a664085b6f2fd7c8d61705fb9)
           \tag_struct_begin:n {tag=semantic-para}
-            % {tag=text} now "text-block"
-            \tag_struct_begin:n {tag=text-block}
+            \tag_socket_use:n { para/off }
   }
 \socket_new_plug:nnn {tagsupport/__enumext/starred} {stop-list-tags}
   {
-            \tag_struct_end:n {tag=text-block}
           \tag_struct_end:n {tag=semantic-para} % {tag=text-unit}
         \tag_struct_end:n {tag=LBody}
       \tag_struct_end:n {tag=LI}
@@ -5742,6 +5853,7 @@
     \tl_if_novalue:nF {#1}
       {
         \str_clear:N \l__enumext_series_name_str
+        \__enumext_labelwidth_reset:
         \keys_set:nn { enumext / enumext* } {#1}
         \bool_if:NF \l__enumext_print_keyans_cmd_bool
           {
@@ -5999,6 +6111,7 @@
   {
     \cs_set_eq:NN \__enumext_stop_item_tmp_vii: \__enumext_stop_item_break_vii:
     \group_begin:
+      \__enumext_renew_footnote_starred:
       \dim_add:Nn \@totalleftmargin
         { \l__enumext_labelwidth_vii_dim + \l__enumext_labelsep_vii_dim }
       \dim_sub:Nn \linewidth
@@ -6104,6 +6217,7 @@
   {
     \tl_if_novalue:nF {#1}
       {
+        \__enumext_labelwidth_reset:
         \keys_set:nn { enumext / keyans* } {#1}
       }
   }
@@ -6335,6 +6449,7 @@
   {
     \cs_set_eq:NN \__enumext_stop_item_tmp_viii: \__enumext_stop_item_break_viii:
     \group_begin:
+      \__enumext_renew_footnote_starred:
       \dim_add:Nn \@totalleftmargin
         { \l__enumext_labelwidth_viii_dim + \l__enumext_labelsep_viii_dim }
       \dim_sub:Nn \linewidth
@@ -6547,6 +6662,7 @@
       { \__enumext_default_restore:nnn ##1 {#2} }
     \cs_set_eq:cc { __enumext_wrapper_label_ #2 :n }
       { __enumext_default_wrapper_label_ #2 :n }
+    \__enumext_labelwidth_reset:
     \keys_set:ne { enumext / #1 }
       { label = { \exp_not:v { c__enumext_default_label_ #2 _tl } } }
   }
@@ -6631,6 +6747,7 @@
   {
     enumext-1 .code:n =
       {
+        \__enumext_labelwidth_reset:
         \keys_set:ne { enumext / level-1 }
           {
             \__enumext_filter_level:n {#1}
@@ -6638,6 +6755,7 @@
       },
     enumext-2 .code:n =
       {
+        \__enumext_labelwidth_reset:
         \keys_set:ne { enumext / level-2 }
           {
             \__enumext_filter_level:n {#1}
@@ -6645,6 +6763,7 @@
       },
     enumext-3 .code:n =
       {
+        \__enumext_labelwidth_reset:
         \keys_set:ne { enumext / level-3 }
           {
             \__enumext_filter_level:n {#1}
@@ -6652,6 +6771,7 @@
       },
     enumext-4 .code:n =
       {
+        \__enumext_labelwidth_reset:
         \keys_set:ne { enumext / level-4 }
           {
             \__enumext_filter_level:n {#1}
@@ -6659,13 +6779,22 @@
       },
     enumext*  .code:n =
       {
+        \__enumext_labelwidth_reset:
         \keys_set:ne { enumext / enumext* }
           {
             \__enumext_filter_level:n {#1}
           }
       },
-    keyans    .meta:nn = { enumext / keyans } {#1},
-    keyans*   .meta:nn = { enumext / keyans* } {#1},
+    keyans    .code:n  =
+      {
+        \__enumext_labelwidth_reset:
+        \keys_set:nn { enumext / keyans } {#1}
+      },
+    keyans*   .code:n  =
+      {
+        \__enumext_labelwidth_reset:
+        \keys_set:nn { enumext / keyans* } {#1}
+      },
     print*    .meta:nn = { enumext / print } { print* = {#1} },
     print-1   .meta:nn = { enumext / print } { print-1 = {#1} },
     print-2   .meta:nn = { enumext / print } { print-2 = {#1} },
