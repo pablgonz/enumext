@@ -1,0 +1,169 @@
+% test-022.lvt -- orden de las llaves label, labelwidth y widest
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-022
+%             l3build check test-022
+%
+% Test de regresion del ancho de las etiquetas: cuando labelwidth o widest
+% van en la misma lista de llaves que label, se respetan sin importar el
+% orden; entre \setenumext y el entorno, un label local vuelve a calcular el
+% ancho por defecto. Cada caso escribe en el log el valor de \labelwidth del
+% primer item en enumext y keyans, y el de la variable interna del nivel en
+% enumext* y keyans*.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\newcommand\LW{\TYPE{labelwidth=\the\labelwidth}}
+% en enumext* y keyans* cada item va en una minipage, asi que se lee la
+% variable interna del nivel
+\ExplSyntaxOn
+\NewDocumentCommand \LWV { m }
+  { \TYPE { labelwidth~#1=\dim_use:c { l__enumext_labelwidth_ #1 _dim } } }
+\ExplSyntaxOff
+\begin{document}
+
+\START
+
+\TYPE{=== A. enumext ===}
+
+\TEST{[1] labelwidth antes de label}
+  {
+    \begin{enumext}[labelwidth=2cm, label=\alph*)]
+      \item \LW
+    \end{enumext}
+  }
+
+\TEST{[2] labelwidth despues de label}
+  {
+    \begin{enumext}[label=\alph*), labelwidth=2cm]
+      \item \LW
+    \end{enumext}
+  }
+
+\TEST{[3] widest antes de label}
+  {
+    \begin{enumext}[widest=12, label=\Roman*.]
+      \item \LW
+    \end{enumext}
+  }
+
+\TEST{[4] widest despues de label}
+  {
+    \begin{enumext}[label=\Roman*., widest=12]
+      \item \LW
+    \end{enumext}
+  }
+
+\TEST{[5] labelwidth y luego widest: gana widest}
+  {
+    \begin{enumext}[labelwidth=2cm, widest=3, label=\arabic*.]
+      \item \LW
+    \end{enumext}
+  }
+
+\TEST{[6] widest y luego labelwidth: gana labelwidth}
+  {
+    \begin{enumext}[widest=3, labelwidth=2cm, label=\arabic*.]
+      \item \LW
+    \end{enumext}
+  }
+
+\TEST{[7] solo label: ancho por defecto}
+  {
+    \begin{enumext}[label=\Roman*.]
+      \item \LW
+    \end{enumext}
+  }
+
+\TEST{[8] segundo nivel, labelwidth antes de label}
+  {
+    \begin{enumext}
+      \item Uno
+        \begin{enumext}[labelwidth=1cm, label=\roman*)]
+          \item \LW
+        \end{enumext}
+    \end{enumext}
+  }
+
+\TYPE{=== B. enumext*, keyans y keyans* ===}
+
+\TEST{[9] enumext*, labelwidth antes de label}
+  {
+    \begin{enumext*}[columns=2, labelwidth=2cm, label=\alph*)]
+      \item \LWV{vii} \item B
+    \end{enumext*}
+  }
+
+\TEST{[10] enumext*, labelwidth despues de label}
+  {
+    \begin{enumext*}[columns=2, label=\alph*), labelwidth=2cm]
+      \item \LWV{vii} \item B
+    \end{enumext*}
+  }
+
+\TEST{[11] keyans, labelwidth antes de label}
+  {
+    \begin{enumext}[save-ans=lwa]
+      \item Pregunta
+        \begin{keyans}[labelwidth=2cm, label=\alph*)]
+          \item \LW \item* B
+        \end{keyans}
+    \end{enumext}
+  }
+
+\TEST{[12] keyans*, widest antes de label}
+  {
+    \begin{enumext}[save-ans=lwb]
+      \item Pregunta
+        \begin{keyans*}[columns=2, widest=12, label=\Roman*)]
+          \item \LWV{viii} \item* B
+        \end{keyans*}
+    \end{enumext}
+  }
+
+\TEST{[13] keyans*, widest despues de label}
+  {
+    \begin{enumext}[save-ans=lwc]
+      \item Pregunta
+        \begin{keyans*}[columns=2, label=\Roman*), widest=12]
+          \item \LWV{viii} \item* B
+        \end{keyans*}
+    \end{enumext}
+  }
+
+\TYPE{=== C. setenumext y resume ===}
+
+\TEST{[14] resume de una serie con labelwidth antes de label}
+  {
+    \begin{enumext}[series=lws, labelwidth=2cm, label=\alph*)]
+      \item A
+    \end{enumext}
+    \begin{enumext}[resume=lws]
+      \item \LW
+    \end{enumext}
+  }
+
+\setenumext[enumext,1]{labelwidth=3cm, label=\Alph*.}
+
+\TEST{[15] setenumext con labelwidth antes de label}
+  {
+    \begin{enumext}
+      \item \LW
+    \end{enumext}
+  }
+
+\TEST{[16] label local recalcula el ancho por defecto}
+  {
+    \begin{enumext}[label=\alph*)]
+      \item \LW
+    \end{enumext}
+  }
+
+\OMIT
+\end{document}

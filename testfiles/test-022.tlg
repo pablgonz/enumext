@@ -1,0 +1,127 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+=== A. enumext ===
+============================================================
+TEST 1: [1] labelwidth antes de label
+============================================================
+labelwidth=56.9055pt
+============================================================
+============================================================
+TEST 2: [2] labelwidth despues de label
+============================================================
+labelwidth=56.9055pt
+============================================================
+============================================================
+TEST 3: [3] widest antes de label
+============================================================
+labelwidth=17.78pt
+============================================================
+============================================================
+TEST 4: [4] widest despues de label
+============================================================
+labelwidth=17.78pt
+============================================================
+============================================================
+TEST 5: [5] labelwidth y luego widest: gana widest
+============================================================
+labelwidth=7.78pt
+============================================================
+============================================================
+TEST 6: [6] widest y luego labelwidth: gana labelwidth
+============================================================
+labelwidth=56.9055pt
+============================================================
+============================================================
+TEST 7: [7] solo label: ancho por defecto
+============================================================
+labelwidth=21.67pt
+============================================================
+============================================================
+TEST 8: [8] segundo nivel, labelwidth antes de label
+============================================================
+labelwidth=28.45274pt
+============================================================
+=== B. enumext*, keyans y keyans* ===
+============================================================
+TEST 9: [9] enumext*, labelwidth antes de label
+============================================================
+labelwidth vii=56.9055pt
+============================================================
+============================================================
+TEST 10: [10] enumext*, labelwidth despues de label
+============================================================
+labelwidth vii=56.9055pt
+============================================================
+============================================================
+TEST 11: [11] keyans, labelwidth antes de label
+============================================================
+Package enumext Info: Start 'enumext' with 'save-ans=lwa' on line ....
+Package enumext Info: Creating \g__enumext_lwa_prop on line ....
+Defining \g__enumext_lwa_prop on line ...
+Package enumext Info: Creating \g__enumext_lwa_seq on line ....
+Defining \g__enumext_lwa_seq on line ...
+Package enumext Info: Creating \g__enumext_resume_lwa_int on line ....
+Defining \g__enumext_resume_lwa_int on line ...
+\g__enumext_resume_lwa_int=\count...
+labelwidth=56.9055pt
+Package enumext Info: Stop 'enumext' with 'save-ans=lwa' on line ....
+Package enumext Info: Storage 'lwa': \g__enumext_lwa_prop has 1 elements, \g__enumext_lwa_seq has 1 elements, \g__enumext_resume_lwa_int = 1.
+Package enumext Info: Storage 'lwa': items = 1, answers = 1, difference = 0.
+Package enumext Info: Answers in 'lwa' (enumext): OK, items = answers.
+(enumext)             Started on line ... and closed on line ....
+============================================================
+============================================================
+TEST 12: [12] keyans*, widest antes de label
+============================================================
+Package enumext Info: Start 'enumext' with 'save-ans=lwb' on line ....
+Package enumext Info: Creating \g__enumext_lwb_prop on line ....
+Defining \g__enumext_lwb_prop on line ...
+Package enumext Info: Creating \g__enumext_lwb_seq on line ....
+Defining \g__enumext_lwb_seq on line ...
+Package enumext Info: Creating \g__enumext_resume_lwb_int on line ....
+Defining \g__enumext_resume_lwb_int on line ...
+\g__enumext_resume_lwb_int=\count...
+labelwidth viii=18.89pt
+Package enumext Info: Stop 'enumext' with 'save-ans=lwb' on line ....
+Package enumext Info: Storage 'lwb': \g__enumext_lwb_prop has 1 elements, \g__enumext_lwb_seq has 1 elements, \g__enumext_resume_lwb_int = 1.
+Package enumext Info: Storage 'lwb': items = 1, answers = 1, difference = 0.
+Package enumext Info: Answers in 'lwb' (enumext): OK, items = answers.
+(enumext)             Started on line ... and closed on line ....
+============================================================
+============================================================
+TEST 13: [13] keyans*, widest despues de label
+============================================================
+Package enumext Info: Start 'enumext' with 'save-ans=lwc' on line ....
+Package enumext Info: Creating \g__enumext_lwc_prop on line ....
+Defining \g__enumext_lwc_prop on line ...
+Package enumext Info: Creating \g__enumext_lwc_seq on line ....
+Defining \g__enumext_lwc_seq on line ...
+Package enumext Info: Creating \g__enumext_resume_lwc_int on line ....
+Defining \g__enumext_resume_lwc_int on line ...
+\g__enumext_resume_lwc_int=\count...
+labelwidth viii=18.89pt
+Package enumext Info: Stop 'enumext' with 'save-ans=lwc' on line ....
+Package enumext Info: Storage 'lwc': \g__enumext_lwc_prop has 1 elements, \g__enumext_lwc_seq has 1 elements, \g__enumext_resume_lwc_int = 1.
+Package enumext Info: Storage 'lwc': items = 1, answers = 1, difference = 0.
+Package enumext Info: Answers in 'lwc' (enumext): OK, items = answers.
+(enumext)             Started on line ... and closed on line ....
+============================================================
+=== C. setenumext y resume ===
+============================================================
+TEST 14: [14] resume de una serie con labelwidth antes de label
+============================================================
+Defining \g__enumext_series_lws_i_tl on line ...
+Defining \g__enumext_series_lws_i_int on line ...
+\g__enumext_series_lws_i_int=\count...
+labelwidth=56.9055pt
+============================================================
+============================================================
+TEST 15: [15] setenumext con labelwidth antes de label
+============================================================
+labelwidth=85.35826pt
+============================================================
+============================================================
+TEST 16: [16] label local recalcula el ancho por defecto
+============================================================
+labelwidth=12.22pt
+============================================================

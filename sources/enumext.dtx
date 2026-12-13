@@ -1843,6 +1843,8 @@
 % key using `\mydim{0}' for \ilabel[no-index]{arabic*}, `|M|' for \ilabel[no-index]{Alph*},
 % `|m|' for \ilabel[no-index]{alph*}, `|VIII|' for \ilabel[no-index]{Roman*} and `|viii|'
 % for \ilabel[no-index]{roman*}.
+% When \mykey{labelwidth} or \mykey{widest} are given in the same list of keys as
+% \mykey{label}, their value is kept whatever the order of the keys.
 %
 % \keyexampcmd{widest}{integer \textnormal{\textcolor{lightgray}{\textbar}} string}{empty}[env]
 % Sets the \mykey{labelwidth} key passing the \mymeta{integer} or converting
@@ -4318,6 +4320,8 @@ all the worksheets are as follows:
 %     with |tagging=on|, according to the counter style of the \mykey{label} key;
 %   \item \myfile{test-021}: the counter styles registered with
 %     |\AddEnumextCounter|, measured with boxes;
+%   \item \myfile{test-022}: the order of the \mykey{label}, \mykey{labelwidth} and
+%     \mykey{widest} keys;
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -6222,7 +6226,12 @@ all the worksheets are as follows:
         labelsep    .dim_set:c = { l_@@_labelsep_ #2 _dim },
         labelsep    .initial:n = {0.3333em},
         labelsep    .value_required:n = true,
-        labelwidth  .dim_set:c = { l_@@_labelwidth_ #2 _dim },
+        labelwidth  .code:n =
+          {
+            \dim_set:cn { l_@@_labelwidth_ #2 _dim } {##1}
+            \bool_set_true:N \l_@@_labelwidth_set_bool
+            \tl_clear:N \l_@@_widest_value_tl
+          },
         labelwidth  .value_required:n = true,
         wrap-label  .cs_set_protected:cp = { @@_wrapper_label_ #2 :n } ##1,
         wrap-label  .initial:n = {##1},
@@ -6341,6 +6350,61 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{variable}
 %
+% \begin{variable}[int]{\l_@@_labelwidth_X_dim, \l_@@_labelwidth_set_bool, \l_@@_widest_value_tl}
+%   The dimensions \myhlc|\l_@@_labelwidth_X_dim| store the value of |\labelwidth| for
+%   each level, set by the \mykey[env]{labelwidth}, \mykey[env]{label} and
+%   \mykey[env]{widest} keys. The boolean \myhlc|\l_@@_labelwidth_set_bool| is |true| when the \mykey[env]{labelwidth}
+%   or \mykey[env]{widest} keys are given in a list of \mymeta{keys} and
+%   \myhlc|\l_@@_widest_value_tl| stores the value of the \mykey[env]{widest} key
+%   when it is the last of them. They are used by the \mykey[env]{label} key so that the
+%   order of these keys does not matter.
+%    \begin{macrocode}
+\clist_map_inline:nn { i, ii, iii, iv, v, vii, viii }
+  { \dim_new:c { l_@@_labelwidth_ #1 _dim } }
+\bool_new:N \l_@@_labelwidth_set_bool
+\tl_new:N   \l_@@_widest_value_tl
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}[int]{\@@_labelwidth_reset:}
+%   The function \myhlc|\@@_labelwidth_reset:| clears both variables before each
+%   list of \mymeta{keys} is processed, either in the optional argument of the
+%   environments, in |\setenumext| or when they are restored by \mykey[env]{resume}.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_labelwidth_reset:
+  {
+    \bool_set_false:N \l_@@_labelwidth_set_bool
+    \tl_clear:N \l_@@_widest_value_tl
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_label_default_width:n}
+%   The function \myhlc|\@@_label_default_width:n| is used by the \mykey[env]{label} key
+%   with the level `|#1|' after setting the \mymeta{label}. If the \mykey[env]{widest} key
+%   was given in the same list of \mymeta{keys}, the width is calculated again with the new
+%   \mymeta{label}; if the \mykey[env]{labelwidth} key was given, its value is kept;
+%   otherwise the default width calculated by \myhlc|\@@_label_style:Nnn| is used.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_label_default_width:n
+  {
+    \tl_if_empty:NTF \l_@@_widest_value_tl
+      {
+        \bool_if:NF \l_@@_labelwidth_set_bool
+          {
+            \dim_set_eq:cN { l_@@_labelwidth_ #1 _dim }
+              \l_@@_current_widest_dim
+          }
+      }
+      {
+        \@@_widest_from:nccV {#1}
+          { l_@@_label_ #1 _tl }
+          { l_@@_labelwidth_ #1 _dim } \l_@@_widest_value_tl
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsubsection{Definition of error messages}
 %
 % \begin{macro}[int]{key-ref-empty}
@@ -6372,8 +6436,7 @@ all the worksheets are as follows:
           {
             \@@_label_style:cvn { l_@@_label_ #2 _tl }
               { l_@@_counter_ #2 _tl } {##1}
-            \dim_set_eq:cN  { l_@@_labelwidth_ #2 _dim }
-              \l_@@_current_widest_dim
+            \@@_label_default_width:n {#2}
           },
         label .initial:n = #3,
         label .value_required:n = true,
@@ -6444,8 +6507,7 @@ all the worksheets are as follows:
           {
             \@@_label_style:cvn { l_@@_label_ #2 _tl }
               { l_@@_counter_ #2 _tl } {##1}
-            \dim_set_eq:cN  { l_@@_labelwidth_ #2 _dim }
-                \l_@@_current_widest_dim
+            \@@_label_default_width:n {#2}
           },
         label .initial:n = #3,
         label .value_required:n = true,
@@ -6538,8 +6600,7 @@ all the worksheets are as follows:
           { l_@@_counter_v_tl } {#1}
         \@@_label_style:cvn { l_@@_label_vi_tl }
           { l_@@_counter_vi_tl } {#1}
-        \dim_set_eq:NN
-          \l_@@_labelwidth_v_dim \l_@@_current_widest_dim
+        \@@_label_default_width:n { v }
       },
     label .initial:n = \Alph*),
     label .value_required:n = true,
@@ -6744,7 +6805,7 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_widest_from:nNNn, \@@_widest_from:nccn}
+% \begin{macro}[int]{\@@_widest_from:nNNn, \@@_widest_from:nccn, \@@_widest_from:nccV}
 %    The function \myhlc|\@@_widest_from:nNNn| used by the \mykey[env]{widest}
 %    key takes four arguments:
 %
@@ -6777,7 +6838,7 @@ all the worksheets are as follows:
     \@@_label_width_by_box:cv
       { l_@@_labelwidth_ #1 _dim } { l_@@_label_ #1 _tl }
   }
-\cs_generate_variant:Nn \@@_widest_from:nNNn { nccn }
+\cs_generate_variant:Nn \@@_widest_from:nNNn { nccn, nccV }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6811,6 +6872,8 @@ all the worksheets are as follows:
             \@@_widest_from:nccn {#2}
               { l_@@_label_ #2 _tl }
               { l_@@_labelwidth_ #2 _dim } {##1}
+            \bool_set_true:N \l_@@_labelwidth_set_bool
+            \tl_set:Nn \l_@@_widest_value_tl {##1}
           },
         widest .value_required:n = true,
       }
@@ -8811,6 +8874,7 @@ all the worksheets are as follows:
         \tl_if_exist:cTF { g_@@_series_ \tl_to_str:n {#1} _ \@@_level: _tl }
           {
             \@@_resume_series:n {#1}
+            \@@_labelwidth_reset:
             \keys_set:ev { enumext /
               level-\int_use:N \l_@@_level_int }
               { g_@@_series_ \tl_to_str:n {#1} _ \@@_level: _tl }
@@ -8824,6 +8888,7 @@ all the worksheets are as follows:
         \tl_if_exist:cTF { g_@@_series_ \tl_to_str:n {#1} _vii_tl }
           {
             \@@_resume_series:n {#1}
+            \@@_labelwidth_reset:
             \keys_set:nv { enumext / enumext* }
               { g_@@_series_ \tl_to_str:n {#1} _vii_tl }
           }
@@ -8939,6 +9004,7 @@ all the worksheets are as follows:
           }
           {
             \@@_resume_counter:
+            \@@_labelwidth_reset:
             \keys_set:ev
               { enumext / level-\int_use:N \l_@@_level_int }
               { g_@@_resume_last_keys_ \int_to_roman:n {##1} _tl }
@@ -8956,6 +9022,7 @@ all the worksheets are as follows:
           }
           {
             \@@_resume_counter:
+            \@@_labelwidth_reset:
             \keys_set:nV { enumext / enumext* } \g_@@_resume_last_keys_vii_tl
           }
       }
@@ -12666,6 +12733,7 @@ all the worksheets are as follows:
     \tl_if_novalue:nF {#1}
       {
         \str_clear:N \l_@@_series_name_str
+        \@@_labelwidth_reset:
         \int_compare:nNnTF { \l_@@_level_int } = { 1 }
           {
             \keys_set:nn { enumext / level-1 } {#1}
@@ -13058,6 +13126,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_keyans_parse_keys:n
   {
+    \@@_labelwidth_reset:
     \keys_set:nn { enumext / keyans } {#1}
   }
 %    \end{macrocode}
@@ -14758,6 +14827,7 @@ all the worksheets are as follows:
     \tl_if_novalue:nF {#1}
       {
         \str_clear:N \l_@@_series_name_str
+        \@@_labelwidth_reset:
         \keys_set:nn { enumext / enumext* } {#1}
         \bool_if:NF \l_@@_print_keyans_cmd_bool
           {
@@ -15488,6 +15558,7 @@ all the worksheets are as follows:
   {
     \tl_if_novalue:nF {#1}
       {
+        \@@_labelwidth_reset:
         \keys_set:nn { enumext / keyans* } {#1}
       }
   }
@@ -16192,6 +16263,7 @@ all the worksheets are as follows:
       { \@@_default_restore:nnn ##1 {#2} }
     \cs_set_eq:cc { @@_wrapper_label_ #2 :n }
       { @@_default_wrapper_label_ #2 :n }
+    \@@_labelwidth_reset:
     \keys_set:ne { enumext / #1 }
       { label = { \exp_not:v { c_@@_default_label_ #2 _tl } } }
   }
@@ -16366,6 +16438,7 @@ all the worksheets are as follows:
   {
     enumext-1 .code:n =
       {
+        \@@_labelwidth_reset:
         \keys_set:ne { enumext / level-1 }
           {
             \@@_filter_level:n {#1}
@@ -16373,6 +16446,7 @@ all the worksheets are as follows:
       },
     enumext-2 .code:n =
       {
+        \@@_labelwidth_reset:
         \keys_set:ne { enumext / level-2 }
           {
             \@@_filter_level:n {#1}
@@ -16380,6 +16454,7 @@ all the worksheets are as follows:
       },
     enumext-3 .code:n =
       {
+        \@@_labelwidth_reset:
         \keys_set:ne { enumext / level-3 }
           {
             \@@_filter_level:n {#1}
@@ -16387,6 +16462,7 @@ all the worksheets are as follows:
       },
     enumext-4 .code:n =
       {
+        \@@_labelwidth_reset:
         \keys_set:ne { enumext / level-4 }
           {
             \@@_filter_level:n {#1}
@@ -16394,13 +16470,22 @@ all the worksheets are as follows:
       },
     enumext*  .code:n =
       {
+        \@@_labelwidth_reset:
         \keys_set:ne { enumext / enumext* }
           {
             \@@_filter_level:n {#1}
           }
       },
-    keyans    .meta:nn = { enumext / keyans } {#1},
-    keyans*   .meta:nn = { enumext / keyans* } {#1},
+    keyans    .code:n  =
+      {
+        \@@_labelwidth_reset:
+        \keys_set:nn { enumext / keyans } {#1}
+      },
+    keyans*   .code:n  =
+      {
+        \@@_labelwidth_reset:
+        \keys_set:nn { enumext / keyans* } {#1}
+      },
     print*    .meta:nn = { enumext / print } { print* = {#1} },
     print-1   .meta:nn = { enumext / print } { print-1 = {#1} },
     print-2   .meta:nn = { enumext / print } { print-2 = {#1} },
