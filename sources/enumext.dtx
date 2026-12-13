@@ -1432,7 +1432,8 @@
 % \begin{important}
 %  With \emph{tagged} \texttt{PDF} active and \mypkg[no-index]{footnotehyper}
 %  v2.0 or later loaded, the package \mypkg*[no-index]{enumext} uses it for the
-%  notes. If \mypkg[no-index]{footnotehyper} is not loaded, or it is an older version
+%  notes and applies |\makesavenoteenv| to \myenv*[no-index]{enumext} and
+%  \myenv*[no-index]{enumext*} itself, so it is not necessary to write it. If \mypkg[no-index]{footnotehyper} is not loaded, or it is an older version
 %  that is not compatible with \emph{tagged} \texttt{PDF}, the package redefines
 %  |\footnote| internally and the \enquote{links} are not produced; in
 %  \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} the notes are
@@ -4322,6 +4323,8 @@ all the worksheets are as follows:
 %     |\AddEnumextCounter|, measured with boxes;
 %   \item \myfile{test-022}: the order of the \mykey{label}, \mykey{labelwidth} and
 %     \mykey{widest} keys;
+%   \item \myfile{test-023}: the notes of \myfile{test-017} without |\makesavenoteenv|, which
+%     the package applies itself;
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -5497,7 +5500,14 @@ all the worksheets are as follows:
 %   redefined. When \emph{tagged} \texttt{PDF} is active and the package
 %   \mypkg{footnotehyper} is loaded in version 2.0 (2026/11/12) or later, which
 %   supports it, the boolean variable \myhlc|\l_@@_footnotehyper_tag_bool|
-%   is set to |true| and |\footnote| is not redefined.
+%   is set to |true| and |\footnote| is not redefined. In that case the notes of the
+%   items have to be saved and printed after the environment, so the package does
+%   what |\makesavenoteenv| does for \myenv*[no-index]{enumext} and
+%   \myenv*[no-index]{enumext*}: it adds |\savenotes| and |\spewnotes| to their
+%   |env/.../before| and |env/.../after| hooks with the label |enumext|. The
+%   \myenv*[no-index]{keyans} and \myenv*[no-index]{keyans*} environments are always
+%   inside one of them. If the user also writes |\makesavenoteenv|, the notes are
+%   saved twice and printed in the same order.
 %    \begin{macrocode}
 \bool_if:NT \l_@@_footnotes_key_bool
   {
@@ -5514,6 +5524,11 @@ all the worksheets are as follows:
     \IfPackageAtLeastT { footnotehyper } { 2026/11/12 }
       {
         \bool_set_true:N \l_@@_footnotehyper_tag_bool
+        \clist_map_inline:nn { enumext, enumext* }
+          {
+            \AddToHook { env/##1/before } [ enumext ] { \savenotes }
+            \AddToHook { env/##1/after  } [ enumext ] { \spewnotes }
+          }
       }
   }
   }
