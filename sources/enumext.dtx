@@ -5120,15 +5120,16 @@ all the worksheets are as follows:
 % \subsubsection{General utility functions}
 %
 % \begin{macro}[int]{\keys_precompile:neN, \seq_use:NV, \keys_set:en, \keys_set:ev,
-%                    \str_if_in:vnT, \str_if_in:vnF}
+%                    \str_if_in:vnT, \str_if_in:vnF, \str_if_in:vvT, \str_if_in:vvF}
 %    Non-standard kernel variants used by the |\printkeyans| command
 %    (\S\ref{cmd:printkeyans}) and |\foreachkeyans| command (\S\ref{cmd:foreachkeyans}),
-%    and by the functions that set the keys of each level.
+%    by the functions that set the keys of each level and by the functions that look
+%    for the counter of the level in the \mymeta{label}.
 %    \begin{macrocode}
 \cs_generate_variant:Nn \keys_precompile:nnN { neN }
 \cs_generate_variant:Nn \seq_use:Nn { NV }
 \cs_generate_variant:Nn \keys_set:nn { en, ev }
-\prg_generate_conditional_variant:Nnn \str_if_in:nn { v } { T, F }
+\prg_generate_conditional_variant:Nnn \str_if_in:nn { v, vv } { T, F }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6021,6 +6022,34 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}[int]{\@@_counter_set:nn, \@@_counter_set:vn,
+%                    \@@_counter_add:nn, \@@_counter_add:vn,
+%                    \@@_counter_step:n, \@@_counter_step:v,
+%                    \@@_counter_refstep:n, \@@_counter_refstep:v,
+%                    \@@_counter_use:n, \@@_counter_use:v,
+%                    \@@_counter_within:nn, \@@_counter_within:vn}
+%   The rest of the package never writes the name of a counter: it takes it from
+%   \myhlc|\l_@@_counter_X_tl|. These functions pass that name to the \hologo{LaTeX}
+%   commands \myhlc|\setcounter|, \myhlc|\addtocounter|, \myhlc|\stepcounter|,
+%   \myhlc|\refstepcounter|, \myhlc|\usecounter| and \myhlc|\counterwithin*|
+%   already expanded, since some of them store it, for example \myhlc|\usecounter|
+%   in \myhlc|\@listctr| and \myhlc|\refstepcounter| in \myhlc|\@currentcounter|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_counter_set:nn #1 #2 { \setcounter {#1} {#2} }
+\cs_new_protected:Npn \@@_counter_add:nn #1 #2 { \addtocounter {#1} {#2} }
+\cs_new_protected:Npn \@@_counter_step:n #1 { \stepcounter {#1} }
+\cs_new_protected:Npn \@@_counter_refstep:n #1 { \refstepcounter {#1} }
+\cs_new_protected:Npn \@@_counter_use:n #1 { \usecounter {#1} }
+\cs_new_protected:Npn \@@_counter_within:nn #1 #2 { \counterwithin* {#1} {#2} }
+\cs_generate_variant:Nn \@@_counter_set:nn { v }
+\cs_generate_variant:Nn \@@_counter_add:nn { v }
+\cs_generate_variant:Nn \@@_counter_step:n { v }
+\cs_generate_variant:Nn \@@_counter_refstep:n { v }
+\cs_generate_variant:Nn \@@_counter_use:n { v }
+\cs_generate_variant:Nn \@@_counter_within:nn { v }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}[int]{\c@__@@_resume_i_int, \c@__@@_resume_ii_int,
 %                    \c@__@@_resume_iii_int, \c@__@@_resume_iv_int,
 %                    \c@__@@_resume_vii_int}
@@ -6375,7 +6404,8 @@ all the worksheets are as follows:
   {
     \tl_new:c  { l_@@_renew_counter_ #1 _tl }
     \tl_new:c  { l_@@_the_counter_ #1 _tl   }
-    \tl_set:ce { l_@@_the_counter_ #1 _tl   } { \exp_not:c { theenumX #1 } }
+    \tl_set:ce { l_@@_the_counter_ #1 _tl   }
+      { \exp_not:c { the \tl_use:c { l_@@_counter_ #1 _tl } } }
   }
 \clist_map_inline:nn { i, ii, iii, iv, v, vi, vii, viii } { \@@_tmp:n {#1} }
 %    \end{macrocode}
@@ -6860,11 +6890,12 @@ all the worksheets are as follows:
   {
     \@@_if_is_int:nTF {#4}
       {
-        \setcounter{enumX #1} {#4}
+        \@@_counter_set:vn { l_@@_counter_ #1 _tl } {#4}
       }
       {
         \@@_string_to_int:Nnn #2 { widest } {#4}
-        \setcounter{enumX #1} { \int_use:N \l_@@_string_int }
+        \@@_counter_set:vn { l_@@_counter_ #1 _tl }
+          { \int_use:N \l_@@_string_int }
       }
     \@@_label_width_by_box:cv
       { l_@@_labelwidth_ #1 _dim } { l_@@_label_ #1 _tl }
@@ -8556,8 +8587,9 @@ all the worksheets are as follows:
           {
             \int_if_exist:cT { g_@@_resume_ \l_@@_store_name_tl _int }
               {
-                \int_gset_eq:cN
-                  { g_@@_resume_ \l_@@_store_name_tl _int } \value{enumXi}
+                \int_gset_eq:cc
+                  { g_@@_resume_ \l_@@_store_name_tl _int }
+                  { c@ \l_@@_counter_i_tl }
               }
           }
       }
@@ -8571,7 +8603,7 @@ all the worksheets are as follows:
       {
         \int_gset_eq:cc
           { g_@@_series_ \l_@@_series_name_str _ \@@_level: _int }
-          { c@enumX \@@_level: }
+          { c@ \tl_use:c { l_@@_counter_ \@@_level: _tl } }
       }
     \tl_if_empty:NTF \l_@@_series_name_tl
       {
@@ -8581,7 +8613,7 @@ all the worksheets are as follows:
               {
                 \int_gset_eq:cc
                   { c@ @@_resume_ \@@_level: _int }
-                  { c@enumX \@@_level: }
+                  { c@ \tl_use:c { l_@@_counter_ \@@_level: _tl } }
               }
           }
       }
@@ -8591,7 +8623,7 @@ all the worksheets are as follows:
           {
             \int_gset_eq:cc
               { g_@@_series_ \l_@@_series_name_tl _ \@@_level: _int }
-              { c@enumX \@@_level: }
+              { c@ \tl_use:c { l_@@_counter_ \@@_level: _tl } }
           }
       }
   }
@@ -8602,8 +8634,9 @@ all the worksheets are as follows:
         \@@_starred_save_counter_aux:
         \int_if_exist:cT { g_@@_resume_ \l_@@_store_name_tl _int }
           {
-            \int_gset_eq:cN
-              { g_@@_resume_ \l_@@_store_name_tl _int } \value{enumXvii}
+            \int_gset_eq:cc
+              { g_@@_resume_ \l_@@_store_name_tl _int }
+              { c@ \l_@@_counter_vii_tl }
           }
       }
       {
@@ -8614,8 +8647,9 @@ all the worksheets are as follows:
   {
     \str_if_empty:NF \l_@@_series_name_str
       {
-        \int_gset_eq:cN
-          { g_@@_series_ \l_@@_series_name_str _vii_int } \value{enumXvii}
+        \int_gset_eq:cc
+          { g_@@_series_ \l_@@_series_name_str _vii_int }
+          { c@ \l_@@_counter_vii_tl }
       }
     \tl_if_empty:NTF \l_@@_series_name_tl
       {
@@ -8623,15 +8657,17 @@ all the worksheets are as follows:
           {
             \tl_if_empty:NT \l_@@_store_name_tl
               {
-                \int_gset_eq:cc { c@ @@_resume_vii_int } { c@enumXvii }
+                \int_gset_eq:cc
+                  { c@ @@_resume_vii_int } { c@ \l_@@_counter_vii_tl }
               }
           }
       }
       {
         \int_if_exist:cT { g_@@_series_ \l_@@_series_name_tl _vii_int }
           {
-            \int_gset_eq:cN
-              { g_@@_series_ \l_@@_series_name_tl _vii_int } \value{enumXvii}
+            \int_gset_eq:cc
+              { g_@@_series_ \l_@@_series_name_tl _vii_int }
+              { c@ \l_@@_counter_vii_tl }
           }
       }
   }
@@ -9100,7 +9136,7 @@ all the worksheets are as follows:
   }
 \cs_new_protected:Nn \@@_reset_count_resume:nn
   {
-    \counterwithin*{enumX #1}{#2}
+    \@@_counter_within:vn { l_@@_counter_ #1 _tl } {#2}
     \counterwithin*{@@_resume_ #1 _int}{#2}
   }
 \cs_generate_variant:Nn \@@_reset_count_resume:nn { e }
@@ -12481,8 +12517,8 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_unnumbered_list:n
   {
-    \str_if_in:vnF
-      { l_@@_label_ #1 _tl } { enumX #1 }
+    \str_if_in:vvF
+      { l_@@_label_ #1 _tl } { l_@@_counter_ #1 _tl }
       { \legacy_if_set_false:n { @nmbrlist } }
   }
 %    \end{macrocode}
@@ -12511,7 +12547,7 @@ all the worksheets are as follows:
 \cs_new_protected:Npn \@@_list_numbering:n #1
   {
     \tl_clear:N \l_@@_list_class_tl
-    \str_if_in:vnT { l_@@_label_ #1 _tl } { enumX #1 }
+    \str_if_in:vvT { l_@@_label_ #1 _tl } { l_@@_counter_ #1 _tl }
       {
         \@@_list_numbering_check:nnn {#1} { \arabic } { Decimal }
         \@@_list_numbering_check:nnn {#1} { \alph } { LowerAlpha }
@@ -12592,8 +12628,8 @@ all the worksheets are as follows:
           { \skip_set_eq:cc {####1} { l_@@_####1 _ #1 _skip } }
         \clist_map_inline:nn { beginparpenalty, itempenalty, endparpenalty }
           { \int_set_eq:cc {@####1} { l_@@_####1 _ #1 _int } }
-        \usecounter { enumX #1 }
-        \setcounter { enumX #1 }
+        \@@_counter_use:v { l_@@_counter_ #1 _tl }
+        \@@_counter_set:vn { l_@@_counter_ #1 _tl }
           { \int_eval:n { \int_use:c { l_@@_start_ #1 _int } - 1 } }
         \@@_unnumbered_list:n {#1}
         \@@_list_numbering:n {#1}
@@ -12666,8 +12702,7 @@ all the worksheets are as follows:
           { \int_set_eq:cc {@####1} { l_@@_####1 _ #1 _int } }
         \skip_set_eq:Nc \parsep  { l_@@_itemsep_ #1 _skip }
         \skip_zero:N \partopsep
-        \usecounter { enumX #1 }
-        % \setcounter { enumX #1 }
+        \@@_counter_use:v { l_@@_counter_ #1 _tl }
         %   { \int_eval:n { \int_use:c { l_@@_start_ #1 _int } - 1 } }
         \@@_unnumbered_list:n {#1}
         \@@_list_numbering:n {#1}
@@ -13852,7 +13887,7 @@ all the worksheets are as follows:
 %   If the key \mykey[env]{label-sep} is not set, its value is \mydim{1pt} for
 %   \emph{above} and \mydim{5pt} for \emph{below}.
 %    \begin{macrocode}
-    \stepcounter { enumXv }
+    \@@_counter_step:v { l_@@_counter_v_tl }
     \hbox_set:Nn \l_@@_anspic_label_box { \l_@@_label_v_tl }
     \dim_set:Nn \l_@@_anspic_label_ht_dim
       { \box_ht:N \l_@@_anspic_label_box }
@@ -13864,7 +13899,7 @@ all the worksheets are as follows:
       }
     \bool_if:NT \l_@@_anspic_label_above_bool
       {
-        \addtocounter { enumXv } { -1 }
+        \@@_counter_add:vn { l_@@_counter_v_tl } { -1 }
       }
     \bool_if:NF \l_@@_anspic_label_sep_bool
       {
@@ -14019,7 +14054,7 @@ all the worksheets are as follows:
 %   |enumXvi| to zero.
 %    \begin{macrocode}
     \@@_check_starred_cmd:n { anspic }
-    \setcounter { enumXvi } { 0 }
+    \@@_counter_set:vn { l_@@_counter_vi_tl } { 0 }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -14121,7 +14156,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_anspic_label_pos:nnn
   {
-    \stepcounter { enumXvi }
+    \@@_counter_step:v { l_@@_counter_vi_tl }
     \@@_anspic_body_dim:n {#3}
     \bool_if:NTF \l_@@_anspic_label_above_bool
       {
@@ -14790,7 +14825,7 @@ all the worksheets are as follows:
 %   Tim Prescott (\texttt{@teepeemm}) in \href{https://github.com/pablgonz/enumext/issues/5}{enumext* nested in enumext starts at 2 with DocumentMetadata}
 %   this was caused by the \mypkg[no-index]{latex-lab-block}\cite{latexlab} update in this release.
 %    \begin{macrocode}
-    \setcounter { enumXvii }
+    \@@_counter_set:vn { l_@@_counter_vii_tl }
       { \int_eval:n { \int_use:c { l_@@_start_vii_int } - 1 } }
     \cs_set_eq:NN \@@_stop_item_tmp_vii: \@@_first_item_tmp_vii:
     \cs_set_eq:NN \item \@@_item_switch_vii:
@@ -15120,7 +15155,7 @@ all the worksheets are as follows:
                     \legacy_if_set_true:n { @hyper@item }
                   }
               }
-            \refstepcounter{enumXvii}
+            \@@_counter_refstep:v { l_@@_counter_vii_tl }
             \bool_if:NT \l_@@_check_answers_bool
               {
                 \int_gincr:N \g_@@_item_number_int
@@ -15527,7 +15562,7 @@ all the worksheets are as follows:
     \@@_starred_columns_set_viii:
     \item[] \scan_stop:
     % Set start counter
-    \setcounter { enumXviii }
+    \@@_counter_set:vn { l_@@_counter_viii_tl }
       { \int_eval:n { \int_use:c { l_@@_start_viii_int } - 1 } }
     \cs_set_eq:NN \@@_stop_item_tmp_viii: \@@_first_item_tmp_viii:
     \cs_set_eq:NN \item \@@_item_switch_viii:
@@ -15867,7 +15902,7 @@ all the worksheets are as follows:
                     \legacy_if_set_true:n { @hyper@item }
                   }
               }
-            \refstepcounter{enumXviii}
+            \@@_counter_refstep:v { l_@@_counter_viii_tl }
           }
       }
     \bool_if:NT \l_@@_item_starred_viii_bool
