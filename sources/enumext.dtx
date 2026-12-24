@@ -4659,7 +4659,11 @@ all the worksheets are as follows:
 % named \myhlc|\@@_new_vars_...:n| and \myhlc|\@@_define_keys_...:nn|, which
 % take the \mymeta{suffix} (and the \mymeta{family} of the keys) and are mapped
 % over the constants of section~\ref{subsec:variables}. The temporary function
-% \myhlc|\@@_tmp:n| is used only inside other functions.
+% \myhlc|\@@_tmp:n| is used only inside other functions. In the same way, the functions
+% shared by \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} are written once,
+% inside functions named \myhlc|\@@_define_...:nn| that take the \mymeta{family} and
+% the \mymeta{suffix} and are mapped over \myhlc|\c_@@_star_envs_clist|; where they
+% differ, they call a hook with the \mymeta{suffix} in its name.
 %
 % All variables and functions defined in this package are private and
 % are NOT intended to work or be used by another package or module.
@@ -4877,12 +4881,14 @@ all the worksheets are as follows:
     \tl_new:c   { l_@@_label_fill_left_ #1 _tl  }
     \tl_new:c   { l_@@_label_fill_right_ #1 _tl }
   }
-\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_new_vars_wrap_label:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist
+  { \@@_new_vars_wrap_label:n {#1} }
 \cs_new_protected:Nn \@@_new_vars_align_label_pos:n
   {
     \str_new:c { l_@@_align_label_pos_ #1 _str }
   }
-\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_new_vars_align_label_pos:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_nostar_clist
+  { \@@_new_vars_align_label_pos:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4904,7 +4910,8 @@ all the worksheets are as follows:
     \dim_new:c  { l_@@_leftmargin_tmp_ #1 _dim  }
     \dim_new:c  { l_@@_leftmargin_ #1 _dim      }
   }
-\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_new_vars_leftmargin:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist
+  { \@@_new_vars_leftmargin:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4929,7 +4936,8 @@ all the worksheets are as follows:
     \skip_new:c { l_@@_multicols_above_ #1 _skip }
     \skip_new:c { l_@@_multicols_below_ #1 _skip }
   }
-\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_new_vars_multicols:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_nostar_clist
+  { \@@_new_vars_multicols:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4950,7 +4958,8 @@ all the worksheets are as follows:
     \dim_new:c  { l_@@_minipage_left_ #1 _dim    }
     \bool_new:c { l_@@_minipage_active_ #1 _bool }
   }
-\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_new_vars_minipage:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist
+  { \@@_new_vars_minipage:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5075,7 +5084,8 @@ all the worksheets are as follows:
   {
     \tl_new:c { l_@@_print_keyans_ #1 _tl }
   }
-\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_vars_print_keyans:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist
+  { \@@_new_vars_print_keyans:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5119,7 +5129,8 @@ all the worksheets are as follows:
   {
     \tl_new:c { l_@@_label_copy_ #1 _tl }
   }
-\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_new_vars_label_copy:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist
+  { \@@_new_vars_label_copy:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -6098,7 +6109,8 @@ all the worksheets are as follows:
         \newcounter { @@_resume_ #1 _int }
       }
   }
-\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_counter_resume:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist
+  { \@@_new_counter_resume:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6408,7 +6420,8 @@ all the worksheets are as follows:
             { align } { left,~right,~ center } { \exp_not:n {##1} },
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_keys_align_star:nn #1 }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_keys_align_star:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6438,7 +6451,8 @@ all the worksheets are as follows:
     \tl_set:ce { l_@@_the_counter_ #1 _tl   }
       { \exp_not:c { the \tl_use:c { l_@@_counter_ #1 _tl } } }
   }
-\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_new_vars_the_counter:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist
+  { \@@_new_vars_the_counter:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -7000,7 +7014,8 @@ all the worksheets are as follows:
         endpenalty   .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_penalties:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist
+  { \@@_define_keys_penalties:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7053,10 +7068,12 @@ all the worksheets are as follows:
 \@@_define_keys_vspace:nnnnnn { keyans  } { v }{ 4.0pt plus 2.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt }{ 2.0pt plus 1.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt }
-\@@_define_keys_vspace:nnnnnn { enumext* } { vii } { 8.0pt plus 2.0pt minus 4.0pt }
+\@@_define_keys_vspace:nnnnnn { enumext* } { vii }
+  { 8.0pt plus 2.0pt minus 4.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt } { 4.0pt plus 2.0pt minus 1.0pt }
   { 4.0pt plus 2.0pt minus 1.0pt }
-\@@_define_keys_vspace:nnnnnn { keyans* } { viii } { 4.0pt plus 2.0pt minus 1.0pt }
+\@@_define_keys_vspace:nnnnnn { keyans* } { viii }
+  { 4.0pt plus 2.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt } { 2.0pt plus 1.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt }
 %    \end{macrocode}
@@ -7265,30 +7282,24 @@ all the worksheets are as follows:
           }
       }
   }
-\cs_set_protected:Nn \@@_fake_item_indent_vii:
+\cs_new_protected:Npn \@@_define_fake_item_indent:nn #1#2
   {
-    \dim_compare:nNnT
-      { \l_@@_fake_item_indent_vii_dim } > { \c_zero_dim }
+    \cs_set_protected:cn { @@_fake_item_indent_ #2 : }
       {
-        \tl_set:Ne \l_@@_fake_item_indent_vii_tl
+        \dim_compare:nNnT
+          { \use:c { l_@@_fake_item_indent_ #2 _dim } } > { \c_zero_dim }
           {
-            \exp_not:N \skip_horizontal:N \l_@@_fake_item_indent_vii_dim
-            \exp_not:N \ignorespaces
+            \tl_set:ce { l_@@_fake_item_indent_ #2 _tl }
+              {
+                \exp_not:N \skip_horizontal:N
+      \exp_not:c { l_@@_fake_item_indent_ #2 _dim }
+                \exp_not:N \ignorespaces
+              }
           }
       }
   }
-\cs_set_protected:Nn \@@_fake_item_indent_viii:
-  {
-    \dim_compare:nNnT
-      { \l_@@_fake_item_indent_viii_dim } > { \c_zero_dim }
-      {
-        \tl_set:Ne \l_@@_fake_item_indent_viii_tl
-          {
-            \exp_not:N \skip_horizontal:N \l_@@_fake_item_indent_viii_dim
-            \exp_not:N \ignorespaces
-          }
-      }
-  }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_fake_item_indent:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7312,7 +7323,8 @@ all the worksheets are as follows:
         show-length .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_show_length:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist
+  { \@@_define_keys_show_length:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7333,7 +7345,8 @@ all the worksheets are as follows:
         item-break .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_keys_item_break:nn #1 }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_keys_item_break:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7357,7 +7370,8 @@ all the worksheets are as follows:
         first   .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_before_after:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist
+  { \@@_define_keys_before_after:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7445,30 +7459,22 @@ all the worksheets are as follows:
 %   \myhlc|\@@_start_item_vii:w| and \myhlc|\@@_start_item_viii:w| inside the
 %   \myenv[no-index]{minipage} of each \myhlc|\item|.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_before_args_exec_vii:
+\cs_new_protected:Npn \@@_define_args_exec:nn #1#2
   {
-    \tl_use:N \l_@@_before_starred_key_vii_tl
+    \cs_new_protected:cn { @@_before_args_exec_ #2 : }
+      {
+        \tl_use:c { l_@@_before_starred_key_ #2 _tl }
+      }
+    \cs_new_protected:cn { @@_before_keys_exec_ #2 : }
+      {
+        \tl_use:c { l_@@_before_no_starred_key_ #2 _tl }
+      }
+    \cs_new_protected:cn { @@_after_stop_list_ #2 : }
+      {
+        \tl_use:c { l_@@_after_stop_list_ #2 _tl }
+      }
   }
-\cs_new_protected:Nn \@@_before_args_exec_viii:
-  {
-    \tl_use:N \l_@@_before_starred_key_viii_tl
-  }
-\cs_new_protected:Nn \@@_before_keys_exec_vii:
-  {
-    \tl_use:N \l_@@_before_no_starred_key_vii_tl
-  }
-\cs_new_protected:Nn \@@_before_keys_exec_viii:
-  {
-    \tl_use:N \l_@@_before_no_starred_key_viii_tl
-  }
-\cs_new_protected:Nn \@@_after_stop_list_vii:
-  {
-    \tl_use:N \l_@@_after_stop_list_vii_tl
-  }
-\cs_new_protected:Nn \@@_after_stop_list_viii:
-  {
-    \tl_use:N \l_@@_after_stop_list_viii_tl
-  }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_args_exec:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7520,7 +7526,8 @@ all the worksheets are as follows:
         mini-right* .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_keys_mini_star:nn #1 }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_keys_mini_star:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8080,14 +8087,16 @@ all the worksheets are as follows:
 %    and has the same value as the |\topsep| of the environment, which is
 %    the space that the list adds above the environment on the \emph{\enquote{left side}}.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_mini_set_vskip_vii:
+\cs_new_protected:Npn \@@_define_mini_set_vskip:nn #1#2
   {
-    \skip_gset:Nn \g_@@_minipage_right_skip { \l_@@_topsep_vii_skip }
+    \cs_new_protected:cn { @@_mini_set_vskip_ #2 : }
+      {
+        \skip_gset:Nn \g_@@_minipage_right_skip
+      { \use:c { l_@@_topsep_ #2 _skip } }
+      }
   }
-\cs_new_protected:Nn \@@_mini_set_vskip_viii:
-  {
-    \skip_gset:Nn \g_@@_minipage_right_skip { \l_@@_topsep_viii_skip }
-  }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_mini_set_vskip:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8103,18 +8112,17 @@ all the worksheets are as follows:
 %   \mymeta{horizontal mode} or \mymeta{vertical mode}, since |\partopsep|
 %   is equal to \mydim{0pt} in both environments.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_mini_addvspace_vii:
+\cs_new_protected:Npn \@@_define_mini_addvspace:nn #1#2
   {
-    \@@_mini_set_vskip_vii:
-    \par\nopagebreak
-    \@@_mini_baselineskip:
+    \cs_new_protected:cn { @@_mini_addvspace_ #2 : }
+      {
+        \use:c { @@_mini_set_vskip_ #2 : }
+        \par\nopagebreak
+        \@@_mini_baselineskip:
+      }
   }
-\cs_new_protected:Nn \@@_mini_addvspace_viii:
-  {
-    \@@_mini_set_vskip_viii:
-    \par\nopagebreak
-    \@@_mini_baselineskip:
-  }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_mini_addvspace:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8283,7 +8291,8 @@ all the worksheets are as follows:
     \bool_new:c { l_@@_vspace_a_star_ #1 _bool }
     \bool_new:c { l_@@_vspace_b_star_ #1 _bool }
   }
-\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_new_vars_above_below:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist
+  { \@@_new_vars_above_below:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -8313,7 +8322,8 @@ all the worksheets are as follows:
         below* .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_above_below:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist
+  { \@@_define_keys_above_below:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8407,28 +8417,21 @@ all the worksheets are as follows:
 %    The functions \myhlc|\@@_vspace_above_vii:| and \myhlc|\@@_vspace_above_viii:| apply the \emph{vertical space above}
 %    the \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} environments set by the \mykey[env]{above} and \mykey[env]{above*} keys.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_vspace_above_vii:
+\cs_new_protected:Npn \@@_define_vspace_above:nn #1#2
   {
-    \skip_if_eq:nnF { \l_@@_vspace_above_vii_skip } { \c_zero_skip }
+    \cs_new_protected:cn { @@_vspace_above_ #2 : }
       {
-        \bool_if:NTF \l_@@_vspace_a_star_vii_bool
+        \skip_if_eq:nnF { \use:c { l_@@_vspace_above_ #2 _skip } } { \c_zero_skip }
           {
-            \vspace*{ \l_@@_vspace_above_vii_skip }
+            \bool_if:cTF { l_@@_vspace_a_star_ #2 _bool }
+              {
+                \vspace*{ \use:c { l_@@_vspace_above_ #2 _skip } }
+              }
+              { \vspace { \use:c { l_@@_vspace_above_ #2 _skip } } }
           }
-          { \vspace { \l_@@_vspace_above_vii_skip } }
       }
   }
-\cs_new_protected:Nn \@@_vspace_above_viii:
-  {
-    \skip_if_eq:nnF { \l_@@_vspace_above_viii_skip } { \c_zero_skip }
-      {
-        \bool_if:NTF \l_@@_vspace_a_star_viii_bool
-          {
-            \vspace*{ \l_@@_vspace_above_viii_skip }
-          }
-          { \vspace { \l_@@_vspace_above_viii_skip } }
-      }
-  }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_vspace_above:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8437,28 +8440,21 @@ all the worksheets are as follows:
 %    apply the \emph{vertical space below} the \myenv*[no-index]{enumext*} and
 %    \myenv*[no-index]{keyans*} environments set by the \mykey[env]{below*} and \mykey[env]{below} keys.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_vspace_below_vii:
+\cs_new_protected:Npn \@@_define_vspace_below:nn #1#2
   {
-    \skip_if_eq:nnF { \l_@@_vspace_below_vii_skip } { \c_zero_skip }
+    \cs_new_protected:cn { @@_vspace_below_ #2 : }
       {
-        \bool_if:NTF \l_@@_vspace_b_star_vii_bool
+        \skip_if_eq:nnF { \use:c { l_@@_vspace_below_ #2 _skip } } { \c_zero_skip }
           {
-            \vspace*{ \l_@@_vspace_below_vii_skip }
+            \bool_if:cTF { l_@@_vspace_b_star_ #2 _bool }
+              {
+                \vspace*{ \use:c { l_@@_vspace_below_ #2 _skip } }
+              }
+              { \vspace { \use:c { l_@@_vspace_below_ #2 _skip } } }
           }
-          { \vspace { \l_@@_vspace_below_vii_skip } }
       }
   }
-\cs_new_protected:Nn \@@_vspace_below_viii:
-  {
-    \skip_if_eq:nnF { \l_@@_vspace_below_viii_skip } { \c_zero_skip }
-      {
-        \bool_if:NTF \l_@@_vspace_b_star_viii_bool
-          {
-            \vspace*{ \l_@@_vspace_below_viii_skip }
-          }
-          { \vspace { \l_@@_vspace_below_viii_skip } }
-      }
-  }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_vspace_below:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9247,7 +9243,8 @@ all the worksheets are as follows:
         reset* .value_forbidden:n = true,
       }
   }
-\clist_map_inline:nn {level-1, level-2, level-3, level-4} { \@@_define_keys_reset:n {#1} }
+\clist_map_inline:nn {level-1, level-2, level-3, level-4}
+  { \@@_define_keys_reset:n {#1} }
 \keys_define:nn { enumext / enumext* }
   {
     reset  .code:n = { \@@_starred_reset_key: },
@@ -9835,7 +9832,8 @@ all the worksheets are as follows:
     \tl_new:c   { l_@@_store_save_key_ #1 _tl   }
     \bool_new:c { l_@@_store_save_key_ #1 _bool }
   }
-\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_vars_save_key:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist
+  { \@@_new_vars_save_key:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -10064,7 +10062,8 @@ all the worksheets are as follows:
         save-key .value_required:n = true,
       }
   }
-\clist_map_inline:nn { level-1, level-2, level-3, level-4 } { \@@_define_keys_save_key:n {#1} }
+\clist_map_inline:nn { level-1, level-2, level-3, level-4 }
+  { \@@_define_keys_save_key:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12026,7 +12025,8 @@ all the worksheets are as follows:
           },
       }
   }
-\clist_map_inline:nn { keyans, keyans*, keyanspic } { \@@_define_keys_unknown_ans:n {#1} }
+\clist_map_inline:nn { keyans, keyans*, keyanspic }
+  { \@@_define_keys_unknown_ans:n {#1} }
 %    \end{macrocode}
 %  Internal functions for handling |unknown| key.
 %    \begin{macrocode}
@@ -12335,7 +12335,8 @@ all the worksheets are as follows:
   {
     \dim_new:c { l_@@_itemindent_ #1 _dim }
   }
-\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_new_vars_itemindent:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist
+  { \@@_new_vars_itemindent:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -12689,7 +12690,8 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_define_list_arg_two:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_nostar_clist
+  { \@@_define_list_arg_two:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12753,7 +12755,8 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_define_list_arg_two_star:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_star_clist
+  { \@@_define_list_arg_two_star:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12769,7 +12772,8 @@ all the worksheets are as follows:
   {
     \bool_new:c { l_@@_store_upper_level_ #1 _bool }
   }
-\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_vars_upper_level:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist
+  { \@@_new_vars_upper_level:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -14409,7 +14413,8 @@ all the worksheets are as follows:
     \bool_new:c { g_@@_minipage_active_ #1 _bool }
     \box_new:c  { l_@@_miniright_code_ #1 _box   }
   }
-\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_new_vars_joined_item:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_star_clist
+  { \@@_new_vars_joined_item:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -14444,74 +14449,51 @@ all the worksheets are as follows:
 %   Sets the default value for the \emph{width of the box} containing the
 %   \mymeta{content} of the items for \myenv*[no-index]{enumext*} environment.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_starred_columns_set_vii:
+\cs_new_protected:Npn \@@_define_starred_columns_set:nn #1#2
   {
-    \dim_compare:nNnT { \l_@@_columns_sep_vii_dim } = { \c_zero_dim }
+    \cs_new_protected:cn { @@_starred_columns_set_ #2 : }
       {
-        \dim_set:Nn \l_@@_columns_sep_vii_dim
+        \dim_compare:nNnT { \use:c { l_@@_columns_sep_ #2 _dim } } =
+          { \c_zero_dim }
           {
-            ( \l_@@_labelwidth_vii_dim + \l_@@_labelsep_vii_dim )
-            / \l_@@_columns_vii_int
+            \dim_set:cn { l_@@_columns_sep_ #2 _dim }
+              {
+                ( \use:c { l_@@_labelwidth_ #2 _dim }
+                  + \use:c { l_@@_labelsep_ #2 _dim } )
+                / \use:c { l_@@_columns_ #2 _int }
+              }
           }
-      }
-    \int_set:Nn \l_@@_tmpa_vii_int { \l_@@_columns_vii_int - 1 }
-    \dim_set:Nn \l_@@_item_width_vii_dim
-      {
-        ( \linewidth - \l_@@_columns_sep_vii_dim * \l_@@_tmpa_vii_int )
-        / \l_@@_columns_vii_int
-        - \l_@@_labelwidth_vii_dim
-        - \l_@@_labelsep_vii_dim
-      }
+        \int_set:cn { l_@@_tmpa_ #2 _int }
+          { \use:c { l_@@_columns_ #2 _int } - 1 }
+        \dim_set:cn { l_@@_item_width_ #2 _dim }
+          {
+            ( \linewidth - \use:c { l_@@_columns_sep_ #2 _dim }
+              * \use:c { l_@@_tmpa_ #2 _int } )
+            / \use:c { l_@@_columns_ #2 _int }
+            - \use:c { l_@@_labelwidth_ #2 _dim }
+            - \use:c { l_@@_labelsep_ #2 _dim }
+          }
 %    \end{macrocode}
 %  When the key \mykey[env]{rightmargin} is active the values must be adjusted.
 %    \begin{macrocode}
-    \dim_compare:nNnT { \l_@@_rightmargin_vii_dim } > { \c_zero_dim }
-      {
-        \dim_sub:Nn \l_@@_item_width_vii_dim
+        \dim_compare:nNnT { \use:c { l_@@_rightmargin_ #2 _dim } } >
+          { \c_zero_dim }
           {
-            ( \l_@@_rightmargin_vii_dim * \l_@@_tmpa_vii_int )
-            / \l_@@_columns_vii_int
-          }
-        \dim_add:Nn \l_@@_columns_sep_vii_dim
-          {
-            \l_@@_rightmargin_vii_dim
-          }
-      }
-  }
-%    \end{macrocode}
-%  Same implementation for the \myenv*[no-index]{keyans*} environment.
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_starred_columns_set_viii:
-  {
-    \dim_compare:nNnT { \l_@@_columns_sep_viii_dim } = { \c_zero_dim }
-      {
-        \dim_set:Nn \l_@@_columns_sep_viii_dim
-          {
-            ( \l_@@_labelwidth_viii_dim + \l_@@_labelsep_viii_dim )
-            / \l_@@_columns_viii_int
-          }
-      }
-    \int_set:Nn \l_@@_tmpa_viii_int { \l_@@_columns_viii_int - 1 }
-    \dim_set:Nn \l_@@_item_width_viii_dim
-      {
-        ( \linewidth - \l_@@_columns_sep_viii_dim * \l_@@_tmpa_viii_int )
-        / \l_@@_columns_viii_int
-        - \l_@@_labelwidth_viii_dim
-        - \l_@@_labelsep_viii_dim
-      }
-    \dim_compare:nNnT { \l_@@_rightmargin_viii_dim } > { \c_zero_dim }
-      {
-        \dim_sub:Nn \l_@@_item_width_viii_dim
-          {
-            ( \l_@@_rightmargin_viii_dim * \l_@@_tmpa_viii_int )
-            / \l_@@_columns_viii_int
-          }
-        \dim_add:Nn \l_@@_columns_sep_viii_dim
-          {
-            \l_@@_rightmargin_viii_dim
+            \dim_sub:cn { l_@@_item_width_ #2 _dim }
+              {
+                ( \use:c { l_@@_rightmargin_ #2 _dim }
+                  * \use:c { l_@@_tmpa_ #2 _int } )
+                / \use:c { l_@@_columns_ #2 _int }
+              }
+            \dim_add:cn { l_@@_columns_sep_ #2 _dim }
+              {
+                \use:c { l_@@_rightmargin_ #2 _dim }
+              }
           }
       }
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_starred_columns_set:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -14523,116 +14505,74 @@ all the worksheets are as follows:
 %   environment, is set by the functions \myhlc|\@@_starred_joined_item_vii:n| and
 %   \myhlc|\@@_starred_joined_item_viii:n|.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_starred_joined_item_vii:n
+\cs_new_protected:Npn \@@_define_starred_joined_item:nn #1#2
   {
-    \int_set:Nn \l_@@_joined_item_vii_int {#1}
-    \int_compare:nNnT
-      { \l_@@_joined_item_vii_int } > { \l_@@_columns_vii_int }
+    \cs_new_protected:cn { @@_starred_joined_item_ #2 :n }
       {
-        \msg_warning:nnee { enumext } { item-joined }
-          { \int_use:N \l_@@_joined_item_vii_int }
-          { \int_use:N \l_@@_columns_vii_int }
-        \int_set:Nn \l_@@_joined_item_vii_int
+        \int_set:cn { l_@@_joined_item_ #2 _int } {##1}
+        \int_compare:nNnT
+          { \use:c { l_@@_joined_item_ #2 _int } }
+            >
+          { \use:c { l_@@_columns_ #2 _int } }
           {
-            \l_@@_columns_vii_int - \l_@@_item_column_pos_vii_int + 1
+            \msg_warning:nnee { enumext } { item-joined }
+              { \int_use:c { l_@@_joined_item_ #2 _int } }
+              { \int_use:c { l_@@_columns_ #2 _int } }
+            \int_set:cn { l_@@_joined_item_ #2 _int }
+              {
+                \use:c { l_@@_columns_ #2 _int }
+                  - \use:c { l_@@_item_column_pos_ #2 _int } + 1
+              }
           }
-      }
-    \int_compare:nNnT
-      { \l_@@_joined_item_vii_int }
-        >
-      { \l_@@_columns_vii_int - \l_@@_item_column_pos_vii_int + 1 }
-      {
-        \msg_warning:nnee { enumext } { item-joined-columns }
-          { \int_use:N \l_@@_joined_item_vii_int }
+        \int_compare:nNnT
+          { \use:c { l_@@_joined_item_ #2 _int } }
+            >
+          { \use:c { l_@@_columns_ #2 _int }
+            - \use:c { l_@@_item_column_pos_ #2 _int } + 1 }
           {
-            \int_eval:n
-              { \l_@@_columns_vii_int - \l_@@_item_column_pos_vii_int + 1 }
+            \msg_warning:nnee { enumext } { item-joined-columns }
+              { \int_use:c { l_@@_joined_item_ #2 _int } }
+              {
+                \int_eval:n
+                  { \use:c { l_@@_columns_ #2 _int }
+                    - \use:c { l_@@_item_column_pos_ #2 _int } + 1 }
+              }
+            \int_set:cn { l_@@_joined_item_ #2 _int }
+              {
+                \use:c { l_@@_columns_ #2 _int }
+                  - \use:c { l_@@_item_column_pos_ #2 _int } + 1
+              }
           }
-        \int_set:Nn \l_@@_joined_item_vii_int
+        \int_compare:nNnTF { \use:c { l_@@_joined_item_ #2 _int } } > { 1 }
           {
-            \l_@@_columns_vii_int - \l_@@_item_column_pos_vii_int + 1
+            \int_set_eq:cc
+              { l_@@_joined_item_aux_ #2 _int } { l_@@_joined_item_ #2 _int }
+            \int_decr:c { l_@@_joined_item_aux_ #2 _int }
+            \int_add:cn { l_@@_item_column_pos_ #2 _int }
+              { \use:c { l_@@_joined_item_aux_ #2 _int } }
+            \int_gadd:cn { g_@@_item_count_all_ #2 _int }
+              { \use:c { l_@@_joined_item_aux_ #2 _int } }
+            \dim_set:cn { l_@@_joined_width_ #2 _dim }
+              {
+                \use:c { l_@@_item_width_ #2 _dim }
+                  * \use:c { l_@@_joined_item_ #2 _int }
+                + (
+                    \use:c { l_@@_labelwidth_ #2 _dim }
+                      + \use:c { l_@@_labelsep_ #2 _dim }
+                    + \use:c { l_@@_columns_sep_ #2 _dim }
+                  ) * \use:c { l_@@_joined_item_aux_ #2 _int }
+              }
+            \dim_set_eq:Nc \itemwidth { l_@@_joined_width_ #2 _dim }
           }
-      }
-    \int_compare:nNnTF { \l_@@_joined_item_vii_int } > { 1 }
-      {
-        \int_set_eq:NN
-          \l_@@_joined_item_aux_vii_int \l_@@_joined_item_vii_int
-        \int_decr:N \l_@@_joined_item_aux_vii_int
-        \int_add:Nn \l_@@_item_column_pos_vii_int
-          { \l_@@_joined_item_aux_vii_int }
-        \int_gadd:Nn \g_@@_item_count_all_vii_int
-          { \l_@@_joined_item_aux_vii_int }
-        \dim_set:Nn \l_@@_joined_width_vii_dim
           {
-            \l_@@_item_width_vii_dim * \l_@@_joined_item_vii_int
-            + (
-                \l_@@_labelwidth_vii_dim + \l_@@_labelsep_vii_dim
-                + \l_@@_columns_sep_vii_dim
-              ) * \l_@@_joined_item_aux_vii_int
+            \dim_set_eq:cc { l_@@_joined_width_ #2 _dim }
+              { l_@@_item_width_ #2 _dim }
+            \dim_set_eq:Nc \itemwidth { l_@@_item_width_ #2 _dim }
           }
-        \dim_set_eq:NN \itemwidth \l_@@_joined_width_vii_dim
-      }
-      {
-        \dim_set_eq:NN \l_@@_joined_width_vii_dim \l_@@_item_width_vii_dim
-        \dim_set_eq:NN \itemwidth \l_@@_item_width_vii_dim
       }
   }
-%    \end{macrocode}
-%   Same implementation for the \myenv*[no-index]{keyans*} environment.
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_starred_joined_item_viii:n
-  {
-    \int_set:Nn \l_@@_joined_item_viii_int {#1}
-    \int_compare:nNnT { \l_@@_joined_item_viii_int } >
-      { \l_@@_columns_viii_int }
-      {
-        \msg_warning:nnee { enumext } { item-joined }
-          { \int_use:N \l_@@_joined_item_viii_int }
-          { \int_use:N \l_@@_columns_viii_int }
-        \int_set:Nn \l_@@_joined_item_viii_int
-          {
-            \l_@@_columns_viii_int - \l_@@_item_column_pos_viii_int + 1
-          }
-      }
-    \int_compare:nNnT
-      { \l_@@_joined_item_viii_int }
-        >
-      { \l_@@_columns_viii_int - \l_@@_item_column_pos_viii_int + 1 }
-      {
-        \msg_warning:nnee { enumext } { item-joined-columns }
-          { \int_use:N \l_@@_joined_item_viii_int }
-          {
-            \int_eval:n
-              { \l_@@_columns_viii_int - \l_@@_item_column_pos_viii_int + 1 }
-          }
-        \int_set:Nn \l_@@_joined_item_viii_int
-          {
-            \l_@@_columns_viii_int - \l_@@_item_column_pos_viii_int + 1
-          }
-      }
-    \int_compare:nNnTF { \l_@@_joined_item_viii_int } > { 1 }
-      {
-        \int_set_eq:NN
-          \l_@@_joined_item_aux_viii_int \l_@@_joined_item_viii_int
-        \int_decr:N \l_@@_joined_item_aux_viii_int
-        \int_add:Nn \l_@@_item_column_pos_viii_int
-          { \l_@@_joined_item_aux_viii_int }
-        \int_gadd:Nn \g_@@_item_count_all_viii_int
-          { \l_@@_joined_item_aux_viii_int }
-        \dim_set:Nn \l_@@_joined_width_viii_dim
-          {
-            \l_@@_item_width_viii_dim * \l_@@_joined_item_viii_int
-            + ( \l_@@_labelwidth_viii_dim + \l_@@_labelsep_viii_dim
-                + \l_@@_columns_sep_viii_dim
-              )*\l_@@_joined_item_aux_viii_int
-          }
-        \dim_set_eq:NN \itemwidth \l_@@_joined_width_viii_dim
-      }
-      {
-        \dim_set_eq:NN \l_@@_joined_width_viii_dim \l_@@_item_width_viii_dim
-        \dim_set_eq:NN \itemwidth \l_@@_item_width_viii_dim
-      }
-  }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_starred_joined_item:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -14647,25 +14587,30 @@ all the worksheets are as follows:
 %   make a global copy of the variable \myhlc|\l_@@_minipage_right_vii_dim| in
 %   the variable \myhlc|\g_@@_minipage_right_vii_dim|.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_start_mini_vii:
+\cs_new_protected:Npn \@@_define_start_mini:nn #1#2
   {
-    \dim_compare:nNnT { \l_@@_minipage_right_vii_dim } > { \c_zero_dim }
+    \cs_new_protected:cn { @@_start_mini_ #2 : }
       {
-        \dim_set:Nn \l_@@_minipage_left_vii_dim
+        \dim_compare:nNnT { \use:c { l_@@_minipage_right_ #2 _dim } } >
+          { \c_zero_dim }
           {
-            \linewidth
-            - \l_@@_minipage_right_vii_dim
-            - \l_@@_minipage_hsep_vii_dim
+            \dim_set:cn { l_@@_minipage_left_ #2 _dim }
+              {
+                \linewidth
+                - \use:c { l_@@_minipage_right_ #2 _dim }
+                - \use:c { l_@@_minipage_hsep_ #2 _dim }
+              }
+            \bool_set_true:c { l_@@_minipage_active_ #2 _bool }
+            \dim_gset_eq:cc
+              { g_@@_minipage_right_ #2 _dim }
+              { l_@@_minipage_right_ #2 _dim }
+            \use:c { @@_mini_addvspace_ #2 : }
+            \nointerlineskip\noindent
+            \@@_mini_page{ \use:c { l_@@_minipage_left_ #2 _dim } }
           }
-        \bool_set_true:N \l_@@_minipage_active_vii_bool
-        \dim_gset_eq:NN
-          \g_@@_minipage_right_vii_dim
-          \l_@@_minipage_right_vii_dim
-        \@@_mini_addvspace_vii:
-        \nointerlineskip\noindent
-        \@@_mini_page{ \l_@@_minipage_left_vii_dim }
       }
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_start_mini:nn #1 }
 %    \end{macrocode}
 %   The function \myhlc|\@@_stop_mini_vii:| closes the \myhlc|\@@_mini_page|
 %   environment on the \emph{\enquote{left side}}, applies \myhlc|\hfill| and
@@ -14681,23 +14626,27 @@ all the worksheets are as follows:
 %   \myhlc|\@@_mini_page| the function \myhlc|\@@_mini_capture_end:| stores
 %   the space \emph{\enquote{below}}.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_stop_mini_vii:
+\cs_new_protected:Npn \@@_define_stop_mini:nn #1#2
   {
-    \bool_if:NTF \l_@@_minipage_active_vii_bool
+    \cs_new_protected:cn { @@_stop_mini_ #2 : }
       {
-        \@@_stop_list:
-        \@@_stop_store_level_vii:
-        \@@_mini_capture_end:
-        \IfDocumentMetadataT { \tag_resume:n {enumext*} }
-        \end@@_mini_page
-        \hfill
-        \bool_gset_true:N \g_@@_minipage_active_vii_bool
-      }
-      {
-        \@@_stop_list:
-        \@@_stop_store_level_vii:
+        \bool_if:cTF { l_@@_minipage_active_ #2 _bool }
+          {
+            \@@_stop_list:
+            \use:c { @@_stop_store_level_ #2 : }
+            \@@_mini_capture_end:
+            \IfDocumentMetadataT { \tag_resume:n {#1} }
+            \end@@_mini_page
+            \hfill
+            \bool_gset_true:c { g_@@_minipage_active_ #2 _bool }
+          }
+          {
+            \@@_stop_list:
+            \use:c { @@_stop_store_level_ #2 : }
+          }
       }
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_stop_mini:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -14746,44 +14695,12 @@ all the worksheets are as follows:
 %    \end{macrocode}
 %
 % \begin{macro}[int]{\@@_start_mini_viii:, \@@_stop_mini_viii:}
-%   The implementation of the \mykey[env]{mini-env}, \mykey[env]{mini-right} and
-%   \mykey[env]{mini-right*} keys is identical to the one used in the
-%   \myenv*[no-index]{enumext*} environment.
+%   The functions \myhlc|\@@_start_mini_viii:| and \myhlc|\@@_stop_mini_viii:| for the
+%   \mykey[env]{mini-env}, \mykey[env]{mini-right} and \mykey[env]{mini-right*} keys are
+%   created together with those of the \myenv*[no-index]{enumext*} environment
+%   (\S\ref{subsubsec:mini-env}). Here only the code run at the end of the
+%   environment is added.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_start_mini_viii:
-  {
-    \dim_compare:nNnT { \l_@@_minipage_right_viii_dim } > { \c_zero_dim }
-      {
-        \dim_set:Nn \l_@@_minipage_left_viii_dim
-          {
-            \linewidth
-            - \l_@@_minipage_right_viii_dim
-            - \l_@@_minipage_hsep_viii_dim
-          }
-        \bool_set_true:N \l_@@_minipage_active_viii_bool
-        \dim_gset_eq:NN
-          \g_@@_minipage_right_viii_dim
-          \l_@@_minipage_right_viii_dim
-        \@@_mini_addvspace_viii:
-        \nointerlineskip\noindent
-        \@@_mini_page{ \l_@@_minipage_left_viii_dim }
-      }
-  }
-\cs_new_protected:Nn \@@_stop_mini_viii:
-  {
-    \bool_if:NTF \l_@@_minipage_active_viii_bool
-      {
-        \@@_stop_list:
-        \@@_mini_capture_end:
-        \IfDocumentMetadataT { \tag_resume:n {keyans*} }
-        \end@@_mini_page
-        \hfill
-        \bool_gset_true:N \g_@@_minipage_active_viii_bool
-      }
-      {
-        \@@_stop_list:
-      }
-  }
 \@@_after_env:nn {keyans*}
   {
     \bool_if:NT \g_@@_minipage_active_viii_bool
@@ -15018,28 +14935,39 @@ all the worksheets are as follows:
 %
 % \subsubsection{The command \cs{item} in \env{enumext*}}\label{cmd:item-enumext-starred}
 %
-% \begin{macro}[int]{\@@_first_item_tmp_vii:}
+% \begin{macro}[int]{\@@_first_item_tmp_vii:, \@@_first_item_tmp_viii:}
 %   The \myhlc|\@@_first_item_tmp_vii:| function will remove horizontal space
 %   equal to |\labelwidth| plus |\labelsep| to the left of the \emph{\enquote{first}}
 %   |\item| in the environment at the point of execution of this function,
 %   where it is equal to the \myhlc|\@@_stop_item_tmp_vii:| function inside the
 %   environment body definition.
 %    \begin{macrocode}
-\cs_new_protected_nopar:Nn \@@_first_item_tmp_vii:
+\cs_new_protected:Npn \@@_define_first_item_tmp:nn #1#2
   {
-    \skip_horizontal:n
+    \cs_new_protected_nopar:cn { @@_first_item_tmp_ #2 : }
       {
-        -\l_@@_labelwidth_vii_dim - \l_@@_labelsep_vii_dim
+        \skip_horizontal:n
+          {
+            -\use:c { l_@@_labelwidth_ #2 _dim }
+              - \use:c { l_@@_labelsep_ #2 _dim }
+          }
+        \ignorespaces
       }
-    \ignorespaces
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_first_item_tmp:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}[int]{\@@_start_item_tmp_vii:, \@@_item_peek_args_vii:,
 %                    \@@_joined_item_vii:w, \@@_standard_item_vii:w,
 %                    \@@_starred_item_vii:w, \@@_starred_item_vii_aux_i:w,
-%                    \@@_starred_item_vii_aux_ii:w, \@@_starred_item_vii_aux_iii:w}
+%                    \@@_starred_item_vii_aux_ii:w, \@@_starred_item_vii_aux_iii:w,
+%                    \@@_start_item_tmp_viii:, \@@_item_peek_args_viii:,
+%                    \@@_joined_item_viii:w, \@@_standard_item_viii:w,
+%                    \@@_standard_item_hook_vii:, \@@_standard_item_hook_viii:,
+%                    \@@_item_opt_hook_vii:, \@@_item_opt_hook_viii:,
+%                    \@@_stop_store_level_viii:}
 %   First the function \myhlc|\@@_stop_item_tmp_vii:| is called, which is
 %   redefined later, then the value of
 %   \myhlc|\l_@@_item_column_pos_vii_int|, which counts the items by rows, and
@@ -15048,13 +14976,18 @@ all the worksheets are as follows:
 %   function \myhlc|\@@_item_peek_args_vii:| is called, which handles the
 %   arguments passed to |\item|.
 %    \begin{macrocode}
-\cs_new_protected_nopar:Nn \@@_start_item_tmp_vii:
+\cs_new_protected:Npn \@@_define_start_item_tmp:nn #1#2
   {
-    \@@_stop_item_tmp_vii:
-    \int_incr:N \l_@@_item_column_pos_vii_int
-    \int_gincr:N \g_@@_item_count_all_vii_int
-    \@@_item_peek_args_vii:
+    \cs_new_protected_nopar:cn { @@_start_item_tmp_ #2 : }
+      {
+        \use:c { @@_stop_item_tmp_ #2 : }
+        \int_incr:c { l_@@_item_column_pos_ #2 _int }
+        \int_gincr:c { g_@@_item_count_all_ #2 _int }
+        \use:c { @@_item_peek_args_ #2 : }
+      }
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_start_item_tmp:nn #1 }
 %    \end{macrocode}
 %   The function \myhlc|\@@_item_peek_args_vii:| handles the |\item|\myparg{number}.
 %   It looks for the argument `|(|';
@@ -15062,25 +14995,34 @@ all the worksheets are as follows:
 %   which is in charge of joining the items in the same row; if it is
 %   not present, it sets the default value \textcolor{gray}{\ttfamily(\mydim{1})}.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_item_peek_args_vii:
+\cs_new_protected:Npn \@@_define_item_peek_args:nn #1#2
   {
-    \peek_meaning:NTF (
-      { \@@_joined_item_vii:w }
-      { \@@_joined_item_vii:w (1) }
+    \cs_new_protected:cn { @@_item_peek_args_ #2 : }
+      {
+        \peek_meaning:NTF (
+          { \use:c { @@_joined_item_ #2 :w } }
+          { \use:c { @@_joined_item_ #2 :w } (1) }
+      }
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_item_peek_args:nn #1 }
 %    \end{macrocode}
 %   The function \myhlc|\@@_joined_item_vii:w| first sets the \emph{width} of the box that stores
 %   the content passed to |\item| by calling \myhlc|\@@_starred_joined_item_vii:n|. Then it looks
 %   for the argument `|*|'; if it is present, it calls
 %   \myhlc|\@@_starred_item_vii:w|, otherwise \myhlc|\@@_standard_item_vii:w|.
 %    \begin{macrocode}
-\cs_new_protected:Npn \@@_joined_item_vii:w (#1)
+\cs_new_protected:Npn \@@_define_joined_item:nn #1#2
   {
-    \@@_starred_joined_item_vii:n {#1}
-    \peek_meaning_remove:NTF *
-      { \@@_starred_item_vii:w  }
-      { \@@_standard_item_vii:w }
+    \cs_new_protected:cpn { @@_joined_item_ #2 :w } (##1)
+      {
+        \use:c { @@_starred_joined_item_ #2 :n } {##1}
+        \peek_meaning_remove:NTF *
+          { \use:c { @@_starred_item_ #2 :w }  }
+          { \use:c { @@_standard_item_ #2 :w } }
+      }
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_joined_item:nn #1 }
 %    \end{macrocode}
 %   The function \myhlc|\@@_standard_item_vii:w| will first look for the
 %   argument `|[|', if present it will set the state of the variable
@@ -15094,21 +15036,41 @@ all the worksheets are as follows:
 %   true to execute the enumerated version of |\item| by means of the
 %   function \myhlc|\@@_start_item_vii:w| |[| \myhlc|\l_@@_label_vii_tl| |]|.
 %    \begin{macrocode}
-\cs_new_protected:Npn \@@_standard_item_vii:w
+\cs_new_protected:Npn \@@_define_standard_item:nn #1#2
   {
-    \bool_set_false:N \l_@@_item_starred_vii_bool
-    \peek_meaning:NTF [
+    \cs_new_protected:cpn { @@_standard_item_ #2 :w }
       {
-        \bool_set_eq:NN
-          \l_@@_wrap_label_vii_bool \l_@@_wrap_label_opt_vii_bool
-        \@@_start_item_vii:w
-      }
-      {
-        \bool_set_true:N \l_@@_wrap_label_vii_bool
-        \legacy_if_set_true:n { @noitemarg }
-        \@@_start_item_vii:w [ \l_@@_label_vii_tl ] \ignorespaces
+        \bool_set_false:c { l_@@_item_starred_ #2 _bool }
+        \use:c { @@_standard_item_hook_ #2 : }
+        \peek_meaning:NTF [
+          {
+            \bool_set_eq:cc
+              { l_@@_wrap_label_ #2 _bool } { l_@@_wrap_label_opt_ #2 _bool }
+            \use:c { @@_start_item_ #2 :w }
+          }
+          {
+            \bool_set_true:c { l_@@_wrap_label_ #2 _bool }
+            \legacy_if_set_true:n { @noitemarg }
+            \use:c { @@_start_item_ #2 :w }
+              [ \use:c { l_@@_label_ #2 _tl } ] \ignorespaces
+          }
       }
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_standard_item:nn #1 }
+%    \end{macrocode}
+%   The hooks used by the functions above differ between both environments. In
+%   \myenv*[no-index]{enumext*} they do nothing. In \myenv*[no-index]{keyans*} the hook of
+%   the standard |\item| sets \myhlc|\l_@@_item_wrap_key_bool| to false, the hook of the
+%   starred |\item*| prints its optional argument and the hook of the
+%   \mykey[env]{mini-env} key does nothing.
+%    \begin{macrocode}
+\cs_new_eq:NN \@@_standard_item_hook_vii: \prg_do_nothing:
+\cs_new_protected:Nn \@@_standard_item_hook_viii:
+  { \bool_set_false:N \l_@@_item_wrap_key_bool }
+\cs_new_eq:NN \@@_item_opt_hook_vii: \prg_do_nothing:
+\cs_new_eq:NN \@@_item_opt_hook_viii: \@@_keyans_show_item_opt_viii:
+\cs_new_eq:NN \@@_stop_store_level_viii: \prg_do_nothing:
 %    \end{macrocode}
 %   The function \myhlc|\@@_starred_item_vii:w| together with the specified
 %   auxiliary functions \myhlc|aux_i:w|, \myhlc|aux_ii:w|, and \myhlc|aux_iii:w| execute |\item*|,
@@ -15268,7 +15230,7 @@ all the worksheets are as follows:
 % \begin{macro}[int]{\l_@@_base_depth_int, \l_@@_trivlist_bool,
 %                    \@@_trivlist_orig:,
 %                    \l_@@_outer_labelwidth_dim, \l_@@_outer_labelsep_dim,
-%                    \@@_item_switch:N, \@@_item_switch_vii:,
+%                    \@@_item_switch:N, \@@_item_switch:c, \@@_item_switch_vii:,
 %                    \@@_item_switch_viii:, \@@_nested_save:, \@@_nested_reset:}
 %   First the variables: the depth of lists of the environment, the boolean that
 %   is true inside an environment based on \myhlc|\trivlist| and the values of
@@ -15292,6 +15254,7 @@ all the worksheets are as follows:
       { \@@_item_std:w }
       { #1 }
   }
+\cs_generate_variant:Nn \@@_item_switch:N { c }
 %    \end{macrocode}
 %   The function \myhlc|\@@_nested_save:| is run before the \myenv[no-index]{list} of the
 %   environment is opened and \myhlc|\@@_nested_reset:| is run inside the item,
@@ -15331,10 +15294,12 @@ all the worksheets are as follows:
 %   Finally the definition of |\item| in \myenv*[no-index]{enumext*} and
 %   \myenv*[no-index]{keyans*} respectively.
 %    \begin{macrocode}
-\cs_new_protected_nopar:Nn \@@_item_switch_vii:
-  { \@@_item_switch:N \@@_start_item_tmp_vii: }
-\cs_new_protected_nopar:Nn \@@_item_switch_viii:
-  { \@@_item_switch:N \@@_start_item_tmp_viii: }
+\cs_new_protected:Npn \@@_define_item_switch:nn #1#2
+  {
+    \cs_new_protected_nopar:cn { @@_item_switch_ #2 : }
+      { \@@_item_switch:c { @@_start_item_tmp_ #2 : } }
+  }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_item_switch:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -15347,7 +15312,8 @@ all the worksheets are as follows:
 % \myenv[no-index]{lrbox} environment, that is \myhlc|\hbox_set_to_wd:Nnw| and
 % \myhlc|\hbox_set_end:|, is used instead of the \myenv[no-index]{lrbox} environment.
 %
-% \begin{macro}[int]{\@@_start_item_vii:w, \@@_start_item_box_vii:w, \@@_stop_item_vii:}
+% \begin{macro}[int]{\@@_start_item_vii:w, \@@_start_item_box_vii:w, \@@_stop_item_vii:,
+%                    \@@_start_item_viii:w, \@@_start_item_box_viii:w, \@@_stop_item_viii:}
 %   The function \myhlc|\@@_start_item_vii:w| chooses how the item is built:
 %   if the key \mykey[env]{item-break} is active and the item occupies the
 %   whole row, that is, the number of joined columns is equal to the value of
@@ -15361,37 +15327,41 @@ all the worksheets are as follows:
 %   starts capturing |\item| and \emph{\enquote{item content}} in a \emph{horizontal box}
 %   where the width will be |\itemwidth| plus |\labelwidth| plus |\labelsep|.
 %    \begin{macrocode}
-\cs_new_protected_nopar:Npn \@@_start_item_vii:w [#1]
+\cs_new_protected:Npn \@@_define_start_item:nn #1#2
   {
-    \bool_lazy_and:nnTF
-      { \l_@@_item_break_vii_bool }
+    \cs_new_protected_nopar:cpn { @@_start_item_ #2 :w } [##1]
       {
-        \int_compare_p:nNn
-          { \l_@@_joined_item_vii_int } = { \l_@@_columns_vii_int }
+        \bool_lazy_and:nnTF
+          { \use:c { l_@@_item_break_ #2 _bool } }
+          {
+            \int_compare_p:nNn
+              { \use:c { l_@@_joined_item_ #2 _int } }
+                =
+              { \use:c { l_@@_columns_ #2 _int } }
+          }
+          { \use:c { @@_start_item_break_ #2 :n } {##1} }
+          { \use:c { @@_start_item_box_ #2 :w } [##1] }
       }
-      { \@@_start_item_break_vii:n {#1} }
-      { \@@_start_item_box_vii:w [#1] }
-  }
-\cs_new_protected_nopar:Npn \@@_start_item_box_vii:w [#1]
-  {
-    \cs_set_eq:NN \@@_stop_item_tmp_vii: \@@_stop_item_vii:
-    \hbox_set_to_wd:Nnw \l_@@_item_text_vii_box
+    \cs_new_protected_nopar:cpn { @@_start_item_box_ #2 :w } [##1]
       {
-        \l_@@_joined_width_vii_dim
-        + \l_@@_labelwidth_vii_dim
-        + \l_@@_labelsep_vii_dim
-      }
+        \cs_set_eq:cc { @@_stop_item_tmp_ #2 : } { @@_stop_item_ #2 : }
+        \hbox_set_to_wd:cnw { l_@@_item_text_ #2 _box }
+          {
+            \use:c { l_@@_joined_width_ #2 _dim }
+            + \use:c { l_@@_labelwidth_ #2 _dim }
+            + \use:c { l_@@_labelsep_ #2 _dim }
+          }
 %    \end{macrocode}
 %   Redefine the |\footnote| command.
 %    \begin{macrocode}
-      \@@_renew_footnote_starred:
+          \@@_renew_footnote_starred:
 %    \end{macrocode}
 %   Now the \emph{sockets} for \emph{tagging} \texttt{PDF}
 %   support are inserted and |\item| is run.
 %    \begin{macrocode}
-      \@@_start_list_tag:n {enumext*}
-      \@@_fake_make_label_vii:n {#1}
-      \@@_stop_start_list_tag:
+          \@@_start_list_tag:n {#1}
+          \use:c { @@_fake_make_label_ #2 :n } {##1}
+          \@@_stop_start_list_tag:
 %    \end{macrocode}
 %   Finally the \myenv[no-index]{minipage} environment is opened, the
 %   \emph{\enquote{item content}} is captured, \myhlc|\parindent| takes the value of the
@@ -15411,55 +15381,69 @@ all the worksheets are as follows:
 % \end{important}
 %
 %    \begin{macrocode}
-      \@@_minipage:w [ t ]{ \l_@@_joined_width_vii_dim }
-        \@@_nested_reset:
-        \dim_set_eq:NN \parindent \l_@@_listparindent_vii_dim
-        \skip_set_eq:NN \parskip \l_@@_parsep_vii_skip
-        \@@_unskip_unkern:
-        \@@_unskip_unkern:
-        \skip_horizontal:n { -\l_@@_listparindent_vii_dim } \ignorespaces
-        \tl_use:N \l_@@_fake_item_indent_vii_tl
-        \tl_use:N \l_@@_after_list_args_vii_tl
+          \@@_minipage:w [ t ]{ \use:c { l_@@_joined_width_ #2 _dim } }
+            \@@_nested_reset:
+            \dim_set_eq:Nc \parindent { l_@@_listparindent_ #2 _dim }
+            \skip_set_eq:Nc \parskip { l_@@_parsep_ #2 _skip }
+            \@@_unskip_unkern:
+            \@@_unskip_unkern:
+            \skip_horizontal:n { -\use:c { l_@@_listparindent_ #2 _dim } }
+            \ignorespaces
+            \tl_use:c { l_@@_fake_item_indent_ #2 _tl }
+            \bool_if:cT { l_@@_item_starred_ #2 _bool }
+              {
+                \use:c { @@_item_opt_hook_ #2 : }
+              }
+            \tl_use:c { l_@@_after_list_args_ #2 _tl }
+      }
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_start_item:nn #1 }
 %    \end{macrocode}
 %   The \myhlc|\@@_stop_item_vii:| function will finish fetching |\item|
 %   and \emph{\enquote{item content}} by closing the \myenv[no-index]{minipage}
 %   environment, the \emph{sockets} for \emph{tagging} \texttt{PDF} and the
 %   \emph{horizontal box}.
 %    \begin{macrocode}
-\cs_new_protected_nopar:Nn \@@_stop_item_vii:
+\cs_new_protected:Npn \@@_define_stop_item:nn #1#2
   {
-      \@@_endminipage:
-    \@@_stop_list_tag:n {enumext*}
-    \hbox_set_end:
+    \cs_new_protected_nopar:cn { @@_stop_item_ #2 : }
+      {
+          \@@_endminipage:
+        \@@_stop_list_tag:n {#1}
+        \hbox_set_end:
 %    \end{macrocode}
 %   Here the \emph{warnings} are reduced a bit by setting the value
 %   of \myhlc|\hbadness| to \mydim{10000}, print |\item| and \emph{\enquote{item content}}
 %   from the \emph{horizontal box}.
 %    \begin{macrocode}
-    \int_set:Nn \hbadness { 10000 }
-    \box_use_drop:N \l_@@_item_text_vii_box
+        \int_set:Nn \hbadness { 10000 }
+        \box_use_drop:c { l_@@_item_text_ #2 _box }
 %    \end{macrocode}
 %   Finally apply the \emph{vertical space} between rows set by \mykey[env]{itemsep}
 %   key passed to |\parsep| using |\par\noindent| and \emph{horizontal space}
 %   between columns set by \mykey[env]{columns-sep} key using \myhlc|\skip_horizontal:N|.
 %    \begin{macrocode}
-    \int_compare:nNnTF
-      { \l_@@_item_column_pos_vii_int } = { \l_@@_columns_vii_int }
-      {
-        \par\noindent
-        \int_zero:N \l_@@_item_column_pos_vii_int
-      }
-      {
-        \skip_horizontal:N \l_@@_columns_sep_vii_dim
+        \int_compare:nNnTF
+          { \use:c { l_@@_item_column_pos_ #2 _int } }
+            =
+          { \use:c { l_@@_columns_ #2 _int } }
+          {
+            \par\noindent
+            \int_zero:c { l_@@_item_column_pos_ #2 _int }
+          }
+          {
+            \skip_horizontal:c { l_@@_columns_sep_ #2 _dim }
+          }
       }
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_stop_item:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
 % \subsubsection{Items without \env{minipage}: the \mykey{item-break} key}\label{subsec:item-break-impl}
 %
-% \begin{macro}[int]{\@@_start_item_break_vii:n, \@@_stop_item_break_vii:}
+% \begin{macro}[int]{\@@_start_item_break_vii:n, \@@_stop_item_break_vii:,
+%                    \@@_start_item_break_viii:n, \@@_stop_item_break_viii:}
 %   When the key \mykey[env]{item-break} is active and the item occupies the
 %   whole row, the \mymeta{content} is NOT captured in a \emph{horizontal box}:
 %   it flows as the text of the list, so it can be broken between pages. The
@@ -15494,39 +15478,55 @@ all the worksheets are as follows:
 % \end{important}
 %
 %    \begin{macrocode}
-\cs_new_protected_nopar:Nn \@@_start_item_break_vii:n
+\cs_new_protected:Npn \@@_define_item_break:nn #1#2
   {
-    \cs_set_eq:NN \@@_stop_item_tmp_vii: \@@_stop_item_break_vii:
-    \group_begin:
-      \@@_renew_footnote_starred:
-      \dim_add:Nn \@totalleftmargin
-        { \l_@@_labelwidth_vii_dim + \l_@@_labelsep_vii_dim }
-      \dim_sub:Nn \linewidth
-        { \l_@@_labelwidth_vii_dim + \l_@@_labelsep_vii_dim }
-      \parshape \c_one_int \@totalleftmargin \linewidth
-      \skip_horizontal:n
-        { -\l_@@_labelwidth_vii_dim - \l_@@_labelsep_vii_dim }
-      \@@_start_list_tag:n {enumext*}
-      \@@_fake_make_label_vii:n {#1}
-      \@@_nested_reset:
-      \@@_stop_start_break_tag:
-      \dim_set_eq:NN \parindent \l_@@_listparindent_vii_dim
-      \skip_set_eq:NN \parskip \l_@@_parsep_vii_skip
-      \tl_use:N \l_@@_fake_item_indent_vii_tl
-      \tl_use:N \l_@@_after_list_args_vii_tl
+    \cs_new_protected_nopar:cn { @@_start_item_break_ #2 :n }
+      {
+        \cs_set_eq:cc { @@_stop_item_tmp_ #2 : }
+          { @@_stop_item_break_ #2 : }
+        \group_begin:
+          \@@_renew_footnote_starred:
+          \dim_add:Nn \@totalleftmargin
+            {
+              \use:c { l_@@_labelwidth_ #2 _dim }
+              + \use:c { l_@@_labelsep_ #2 _dim }
+            }
+          \dim_sub:Nn \linewidth
+            {
+              \use:c { l_@@_labelwidth_ #2 _dim }
+              + \use:c { l_@@_labelsep_ #2 _dim }
+            }
+          \parshape \c_one_int \@totalleftmargin \linewidth
+          \skip_horizontal:n
+            {
+              -\use:c { l_@@_labelwidth_ #2 _dim }
+              - \use:c { l_@@_labelsep_ #2 _dim }
+            }
+          \@@_start_list_tag:n {#1}
+          \use:c { @@_fake_make_label_ #2 :n } {##1}
+          \@@_nested_reset:
+          \@@_stop_start_break_tag:
+          \dim_set_eq:Nc \parindent { l_@@_listparindent_ #2 _dim }
+          \skip_set_eq:Nc \parskip { l_@@_parsep_ #2 _skip }
+          \tl_use:c { l_@@_fake_item_indent_ #2 _tl }
+          \bool_if:cT { l_@@_item_starred_ #2 _bool }
+            { \use:c { @@_item_opt_hook_ #2 : } }
+          \tl_use:c { l_@@_after_list_args_ #2 _tl }
+      }
+    \cs_new_protected_nopar:cn { @@_stop_item_break_ #2 : }
+      {
+        \@@_stop_item_break_tag:n {#1}
+        \par
+        \group_end:
+        \int_zero:c { l_@@_item_column_pos_ #2 _int }
+        \noindent
+      }
   }
-\cs_new_protected_nopar:Nn \@@_stop_item_break_vii:
-  {
-    \@@_stop_item_break_tag:n {enumext*}
-    \par
-    \group_end:
-    \int_zero:N \l_@@_item_column_pos_vii_int
-    \noindent
-  }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_item_break:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_remove_extra_parsep_vii:}
+% \begin{macro}[int]{\@@_remove_extra_parsep_vii:, \@@_remove_extra_parsep_viii:}
 %   Remove the extra \emph{vertical space} equal to |\parsep=\itemsep| when the
 %   total number of |\item| is divisible by the number of |\item| in the last
 %   row of the environment. Here the removal of the last \mymeta{skip} with
@@ -15539,22 +15539,28 @@ all the worksheets are as follows:
 %   A zero skip is added after it and, finally, the counter of \emph{all} the
 %   items is reset to zero.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_remove_extra_parsep_vii:
+\cs_new_protected:Npn \@@_define_remove_extra_parsep:nn #1#2
   {
-    \int_compare:nNnT
+    \cs_new_protected:cn { @@_remove_extra_parsep_ #2 : }
       {
-        \int_mod:nn
-          {  \g_@@_item_count_all_vii_int } { \l_@@_columns_vii_int }
-      }
-      =
-      { 0 }
-      {
-        \para_end:
-        \skip_vertical:n { -\l_@@_itemsep_vii_skip }
-        \skip_vertical:N \c_zero_skip
-        \int_gzero:N \g_@@_item_count_all_vii_int
+        \int_compare:nNnT
+          {
+            \int_mod:nn
+              { \use:c { g_@@_item_count_all_ #2 _int } }
+              { \use:c { l_@@_columns_ #2 _int } }
+          }
+          =
+          { 0 }
+          {
+            \para_end:
+            \skip_vertical:n { -\use:c { l_@@_itemsep_ #2 _skip } }
+            \skip_vertical:N \c_zero_skip
+            \int_gzero:c { g_@@_item_count_all_ #2 _int }
+          }
       }
   }
+\clist_map_inline:Nn \c_@@_star_envs_clist
+  { \@@_define_remove_extra_parsep:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -15712,99 +15718,6 @@ all the worksheets are as follows:
 % |\item*|, |\item*|\myoarg{content}, |\item|\myparg{number}|*| and
 % |\item|\myparg{number}|*|\myoarg{content} commands.
 %
-% \begin{macro}[int]{\@@_first_item_tmp_viii:}
-%   The \myhlc|\@@_first_item_tmp_viii:| function will remove horizontal space
-%   equal to |\labelwidth| plus |\labelsep| to the left of the \emph{\enquote{first}}
-%   |\item| in the environment at the point of execution of this function,
-%   where it is equal to the \myhlc|\@@_stop_item_tmp_viii:| function inside the
-%   environment body definition.
-%    \begin{macrocode}
-\cs_new_protected_nopar:Nn \@@_first_item_tmp_viii:
-  {
-    \skip_horizontal:n
-      {
-        -\l_@@_labelwidth_viii_dim - \l_@@_labelsep_viii_dim
-      }
-    \ignorespaces
-  }
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}[int]{\@@_start_item_tmp_viii:, \@@_item_peek_args_viii:,
-%                    \@@_joined_item_viii:w, \@@_standard_item_viii:w}
-%   First the function \myhlc|\@@_stop_item_tmp_viii:| is called, which is
-%   redefined later, then the value of
-%   \myhlc|\l_@@_item_column_pos_viii_int|, which counts the items by rows, and
-%   the value of \myhlc|\g_@@_item_count_all_viii_int|, which counts the
-%   total of items in the environment, are incremented. After that the
-%   function \myhlc|\@@_item_peek_args_viii:| is called, which handles the
-%   arguments passed to |\item|.
-%    \begin{macrocode}
-\cs_new_protected_nopar:Nn \@@_start_item_tmp_viii:
-  {
-    \@@_stop_item_tmp_viii:
-    \int_incr:N \l_@@_item_column_pos_viii_int
-    \int_gincr:N \g_@@_item_count_all_viii_int
-    \@@_item_peek_args_viii:
-  }
-%    \end{macrocode}
-%   The function \myhlc|\@@_item_peek_args_viii:| handles the |\item|\myparg{number}.
-%   It looks for the argument `|(|'; if it is
-%   present, it calls the function \myhlc|\@@_joined_item_viii:w| \myparg{number},
-%   which is in charge of joining the items in the same row; if it is
-%   not present, it sets the default value \textcolor{gray}{\ttfamily(\mydim{1})}.
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_item_peek_args_viii:
-  {
-    \peek_meaning:NTF (
-      { \@@_joined_item_viii:w }
-      { \@@_joined_item_viii:w (1) }
-  }
-%    \end{macrocode}
-%   The function \myhlc|\@@_joined_item_viii:w| first sets the \emph{width} of the box that stores
-%   the content passed to |\item| by calling \myhlc|\@@_starred_joined_item_viii:n|. Then it looks
-%   for the argument `|*|'; if it is present, it calls
-%   \myhlc|\@@_starred_item_viii:w|, otherwise \myhlc|\@@_standard_item_viii:w|.
-%    \begin{macrocode}
-\cs_new_protected:Npn \@@_joined_item_viii:w (#1)
-  {
-    \@@_starred_joined_item_viii:n {#1}
-    \peek_meaning_remove:NTF *
-      { \@@_starred_item_viii:w }
-      { \@@_standard_item_viii:w }
-  }
-%    \end{macrocode}
-%   The function \myhlc|\@@_standard_item_viii:w| will first look for the
-%   argument `|[|', if present it will set the state of the variable
-%   \myhlc|\l_@@_wrap_label_viii_bool| equal to the state of the variable
-%   \myhlc|\l_@@_wrap_label_opt_viii_bool| handled by the key
-%   \mykey[env]{wrap-label*} and finally execute the \emph{non-enumerated}
-%   version |\item|\myoarg{custom} by means of the function
-%   \myhlc|\@@_start_item_viii:w|; otherwise it sets the value of the
-%   variable \myhlc|\l_@@_wrap_label_viii_bool| handled by the
-%   \mykey[env]{wrap-label} key to true and set the switch \myhlc|\if@noitemarg| to
-%   true to execute the enumerated version of |\item| by means of the
-%   function \myhlc|\@@_start_item_viii:w| |[| \myhlc|\l_@@_label_viii_tl| |]|.
-%    \begin{macrocode}
-\cs_new_protected:Npn \@@_standard_item_viii:w
-  {
-    \bool_set_false:N \l_@@_item_starred_viii_bool
-    \bool_set_false:N \l_@@_item_wrap_key_bool
-    \peek_meaning:NTF [
-      {
-        \bool_set_eq:NN \l_@@_wrap_label_viii_bool
-          \l_@@_wrap_label_opt_viii_bool
-        \@@_start_item_viii:w
-      }
-      {
-        \bool_set_true:N \l_@@_wrap_label_viii_bool
-        \legacy_if_set_true:n { @noitemarg }
-        \@@_start_item_viii:w [ \l_@@_label_viii_tl ] \ignorespaces
-      }
-  }
-%    \end{macrocode}
-% \end{macro}
-%
 % \begin{macro}[int]{\@@_starred_item_viii:w, \@@_starred_item_viii_aux_i:w,
 %                    \@@_starred_item_viii_aux_ii:w, \@@_keyans_starred_item_star:}
 %   The function \myhlc|\@@_starred_item_viii:w| together with the specified
@@ -15952,131 +15865,10 @@ all the worksheets are as follows:
 %
 % \subsubsection{Real definition of \cs{item} in \env{keyans*}}
 %
-% \begin{macro}[int]{\@@_start_item_viii:w, \@@_start_item_box_viii:w, \@@_stop_item_viii:}
-%    The implementation at this point is very similar to that of the \myenv*[no-index]{enumext*}
-%    environment. The function \myhlc|\@@_start_item_viii:w| chooses between
-%    \myhlc|\@@_start_item_break_viii:n| and \myhlc|\@@_start_item_box_viii:w| in the same way.
-%    \begin{macrocode}
-\cs_new_protected_nopar:Npn \@@_start_item_viii:w [#1]
-  {
-    \bool_lazy_and:nnTF
-      { \l_@@_item_break_viii_bool }
-      {
-        \int_compare_p:nNn
-          { \l_@@_joined_item_viii_int } = { \l_@@_columns_viii_int }
-      }
-      { \@@_start_item_break_viii:n {#1} }
-      { \@@_start_item_box_viii:w [#1] }
-  }
-\cs_new_protected_nopar:Npn \@@_start_item_box_viii:w [#1]
-  {
-    \cs_set_eq:NN \@@_stop_item_tmp_viii: \@@_stop_item_viii:
-    \hbox_set_to_wd:Nnw \l_@@_item_text_viii_box
-      {
-        \l_@@_joined_width_viii_dim
-        + \l_@@_labelwidth_viii_dim
-        + \l_@@_labelsep_viii_dim
-      }
-      \@@_renew_footnote_starred:
-      \@@_start_list_tag:n {keyans*}
-      \@@_fake_make_label_viii:n {#1}
-      \@@_stop_start_list_tag:
-      \@@_minipage:w [ t ]{ \l_@@_joined_width_viii_dim }
-        \@@_nested_reset:
-        \dim_set_eq:NN \parindent \l_@@_listparindent_viii_dim
-        \skip_set_eq:NN \parskip \l_@@_parsep_viii_skip
-        \@@_unskip_unkern:
-        \@@_unskip_unkern:
-        \skip_horizontal:n { -\l_@@_listparindent_viii_dim } \ignorespaces
-        \tl_use:N \l_@@_fake_item_indent_viii_tl
-        \bool_if:NT \l_@@_item_starred_viii_bool
-          {
-            \@@_keyans_show_item_opt_viii:
-          }
-        \tl_use:N \l_@@_after_list_args_viii_tl
-  }
-\cs_new_protected_nopar:Nn \@@_stop_item_viii:
-  {
-      \@@_endminipage:
-    \@@_stop_list_tag:n {keyans*}
-    \hbox_set_end:
-    \int_set:Nn \hbadness { 10000 }
-    \box_use_drop:N \l_@@_item_text_viii_box
-    \int_compare:nNnTF
-      { \l_@@_item_column_pos_viii_int } = { \l_@@_columns_viii_int }
-      {
-        \par\noindent
-        \int_zero:N \l_@@_item_column_pos_viii_int
-      }
-      {
-        \skip_horizontal:N \l_@@_columns_sep_viii_dim
-      }
-  }
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}[int]{\@@_start_item_break_viii:n, \@@_stop_item_break_viii:}
-%   For the \myenv*[no-index]{keyans*} environment the implementation is the same as
-%   \myhlc|\@@_start_item_break_vii:n| and \myhlc|\@@_stop_item_break_vii:|. The item option shown
-%   by \myhlc|\item*| is placed at the beginning of the \mymeta{content}.
-%    \begin{macrocode}
-\cs_new_protected_nopar:Nn \@@_start_item_break_viii:n
-  {
-    \cs_set_eq:NN \@@_stop_item_tmp_viii: \@@_stop_item_break_viii:
-    \group_begin:
-      \@@_renew_footnote_starred:
-      \dim_add:Nn \@totalleftmargin
-        { \l_@@_labelwidth_viii_dim + \l_@@_labelsep_viii_dim }
-      \dim_sub:Nn \linewidth
-        { \l_@@_labelwidth_viii_dim + \l_@@_labelsep_viii_dim }
-      \parshape \c_one_int \@totalleftmargin \linewidth
-      \skip_horizontal:n
-        { -\l_@@_labelwidth_viii_dim - \l_@@_labelsep_viii_dim }
-      \@@_start_list_tag:n {keyans*}
-      \@@_fake_make_label_viii:n {#1}
-      \@@_nested_reset:
-      \@@_stop_start_break_tag:
-      \dim_set_eq:NN \parindent \l_@@_listparindent_viii_dim
-      \skip_set_eq:NN \parskip \l_@@_parsep_viii_skip
-      \tl_use:N \l_@@_fake_item_indent_viii_tl
-      \bool_if:NT \l_@@_item_starred_viii_bool
-        { \@@_keyans_show_item_opt_viii: }
-      \tl_use:N \l_@@_after_list_args_viii_tl
-  }
-\cs_new_protected_nopar:Nn \@@_stop_item_break_viii:
-  {
-    \@@_stop_item_break_tag:n {keyans*}
-    \par
-    \group_end:
-    \int_zero:N \l_@@_item_column_pos_viii_int
-    \noindent
-  }
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}[int]{\@@_remove_extra_parsep_viii:}
-%    The implementation at this point is very similar to that of the
-%    \myenv*[no-index]{enumext*} environment.
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_remove_extra_parsep_viii:
-  {
-    \int_compare:nNnT
-      {
-        \int_mod:nn
-          { \g_@@_item_count_all_viii_int }
-          { \l_@@_columns_viii_int }
-      }
-      =
-      { 0 }
-      {
-        \para_end:
-        \skip_vertical:n { -\l_@@_itemsep_viii_skip }
-        \skip_vertical:N \c_zero_skip
-        \int_gzero:N \g_@@_item_count_all_viii_int
-      }
-  }
-%    \end{macrocode}
-% \end{macro}
+% The functions that implement |\item| in \myenv*[no-index]{keyans*}, from
+% \myhlc|\@@_first_item_tmp_viii:| to \myhlc|\@@_remove_extra_parsep_viii:|, are the same
+% as in \myenv*[no-index]{enumext*} and are created together with them
+% (\S\ref{cmd:item-enumext-starred}).
 %
 % \subsection{The command \cs{getkeyans}}\label{cmd:getkeyans}
 %
