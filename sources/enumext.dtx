@@ -4655,9 +4655,11 @@ all the worksheets are as follows:
 % are common to the different levels of the environments are described
 % using a capital \enquote{\texttt{\textcolor{keyname}{X}}}.
 %
-% The temporary function \myhlc|\@@_tmp:n| is used in
-% different parts of the package code for variable creation or execution
-% of other functions that are grouped into this one.
+% The variables and keys that each environment needs are created by functions
+% named \myhlc|\@@_new_vars_...:n| and \myhlc|\@@_define_keys_...:nn|, which
+% take the \mymeta{suffix} (and the \mymeta{family} of the keys) and are mapped
+% over the constants of section~\ref{subsec:variables}. The temporary function
+% \myhlc|\@@_tmp:n| is used only inside other functions.
 %
 % All variables and functions defined in this package are private and
 % are NOT intended to work or be used by another package or module.
@@ -4828,11 +4830,11 @@ all the worksheets are as follows:
 %   \mykey{series} keys (\S\ref{key:series}) and the environments.
 %    \begin{macrocode}
 \bool_new:N \l_@@_resume_count_bool
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_resume:n
   {
     \bool_new:c { l_@@_resume_count_ #1 _bool }
   }
-\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_vars_resume:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4845,12 +4847,12 @@ all the worksheets are as follows:
 %   \myhlc|\l_@@_fake_item_indent_X_tl| is used by \mykey{itemindent} key
 %   (\S\ref{subsubsec:fake-indent}).
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_start:n
   {
     \int_new:c { l_@@_start_ #1 _int           }
     \tl_new:c  { l_@@_fake_item_indent_ #1 _tl }
   }
-\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_new_vars_start:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4868,19 +4870,19 @@ all the worksheets are as follows:
 %   \myhlc|\l_@@_align_label_pos_X_str| are used by the \mykey{align} key
 %   (\S\ref{key:label}).
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_wrap_label:n
   {
     \bool_new:c { l_@@_wrap_label_ #1 _bool     }
     \bool_new:c { l_@@_wrap_label_opt_ #1 _bool }
     \tl_new:c   { l_@@_label_fill_left_ #1 _tl  }
     \tl_new:c   { l_@@_label_fill_right_ #1 _tl }
   }
-\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_tmp:n {#1} }
-\cs_set_protected:Nn \@@_tmp:n
+\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_new_vars_wrap_label:n {#1} }
+\cs_new_protected:Nn \@@_new_vars_align_label_pos:n
   {
     \str_new:c { l_@@_align_label_pos_ #1 _str }
   }
-\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_new_vars_align_label_pos:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4896,13 +4898,13 @@ all the worksheets are as follows:
 %   dimension \myhlc|\l_@@_leftmargin_X_dim| is used and set by the function
 %   \myhlc|\@@_calc_hspace:NNNNNNN| (\S\ref{subsubsec:leftmargin}).
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_leftmargin:n
   {
     \bool_new:c { l_@@_leftmargin_tmp_ #1 _bool }
     \dim_new:c  { l_@@_leftmargin_tmp_ #1 _dim  }
     \dim_new:c  { l_@@_leftmargin_ #1 _dim      }
   }
-\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_new_vars_leftmargin:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4922,12 +4924,12 @@ all the worksheets are as follows:
 % }
 %   Internal variables used by \mykey{columns} key (\S\ref{subsec:vspace-multicols}).
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_multicols:n
   {
     \skip_new:c { l_@@_multicols_above_ #1 _skip }
     \skip_new:c { l_@@_multicols_below_ #1 _skip }
   }
-\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_new_vars_multicols:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4943,12 +4945,12 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \int_new:N  \g_@@_minipage_stat_int
 \skip_new:N \g_@@_minipage_right_skip
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_minipage:n
   {
     \dim_new:c  { l_@@_minipage_left_ #1 _dim    }
     \bool_new:c { l_@@_minipage_active_ #1 _bool }
   }
-\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_new_vars_minipage:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4968,7 +4970,7 @@ all the worksheets are as follows:
 %   environments. The key \mykey[env]{item-break} (\S\ref{subsec:set-item-break}) sets the boolean
 %   \myhlc|\l_@@_item_break_X_bool|.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_starred:n
   {
     \bool_new:c { l_@@_item_starred_ #1 _bool    }
     \bool_new:c { l_@@_item_break_ #1 _bool      }
@@ -4981,7 +4983,7 @@ all the worksheets are as follows:
     \bool_new:c { g_@@_minipage_center_ #1 _bool }
     \dim_new:c  { g_@@_minipage_right_ #1 _dim   }
   }
-\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_new_vars_starred:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5069,11 +5071,11 @@ all the worksheets are as follows:
 \str_new:N  \l_@@_mark_position_str
 \str_new:N  \l_@@_mark_position_v_str
 \str_new:N  \l_@@_mark_position_viii_str
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_print_keyans:n
   {
     \tl_new:c { l_@@_print_keyans_ #1 _tl }
   }
-\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_vars_print_keyans:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5113,11 +5115,11 @@ all the worksheets are as follows:
 \tl_new:N \l_@@_newlabel_arg_one_tl
 \tl_new:N \l_@@_newlabel_arg_two_tl
 \tl_new:N \l_@@_write_aux_file_tl
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_label_copy:n
   {
     \tl_new:c { l_@@_label_copy_ #1 _tl }
   }
-\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_new_vars_label_copy:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5983,11 +5985,11 @@ all the worksheets are as follows:
 %   \myhlc|\@@_define_counter:Nn| (\S\ref{subsec:counters}) and then modified by the function
 %   \myhlc|\@@_label_style:Nnn| used by \mykey{label} key (\S\ref{key:label-ref}).
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_counter:n
   {
     \tl_new:c { l_@@_counter_ #1 _tl }
   }
-\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_new_vars_counter:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -6088,7 +6090,7 @@ all the worksheets are as follows:
 %  the \emph{\enquote{integer variables}} for the keys \mykey[env]{resume}
 %  and \mykey[env]{resume*}.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_counter_resume:n
   {
     \cs_if_exist:cTF { c@ @@_resume_ #1 _int }
       { \msg_fatal:nne { enumext } { counters }{ @@_resume_ #1 _int } }
@@ -6096,7 +6098,7 @@ all the worksheets are as follows:
         \newcounter { @@_resume_ #1 _int }
       }
   }
-\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_counter_resume:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6288,7 +6290,7 @@ all the worksheets are as follows:
 %   Defines the key \mykey[env]{mode-box} only for the \emph{\enquote{first level}}
 %   of \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} environments.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_define_keys_mode_box:n
   {
     \keys_define:nn { enumext /  #1 }
       {
@@ -6297,7 +6299,7 @@ all the worksheets are as follows:
         mode-box .value_forbidden:n = true,
       }
   }
-\clist_map_inline:nn { level-1, enumext* } { \@@_tmp:n {#1} }
+\clist_map_inline:nn { level-1, enumext* } { \@@_define_keys_mode_box:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6306,7 +6308,7 @@ all the worksheets are as follows:
 %   \mykey[env]{wrap-label} and \mykey[env]{wrap-label*} keys for \myenv*[no-index]{enumext}
 %   and \myenv*[no-index]{keyans} environments.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_label:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -6333,7 +6335,7 @@ all the worksheets are as follows:
         wrap-label* .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_label:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6342,7 +6344,7 @@ all the worksheets are as follows:
 %   and \emph{\enquote{non starred}} environments. For compatibility with
 %   \emph{tagged} \texttt{PDF} it is necessary to set \myhlc|\l_@@_align_label_pos_X_str|.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_align:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -6382,10 +6384,10 @@ all the worksheets are as follows:
   {
     {level-1}{i}, {level-2}{ii}, {level-3}{iii}, {level-4}{iv}, {keyans}{v}
   }
-  { \@@_tmp:nn #1 }
+  { \@@_define_keys_align:nn #1 }
 %    \end{macrocode}
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_align_star:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -6406,7 +6408,7 @@ all the worksheets are as follows:
             { align } { left,~right,~ center } { \exp_not:n {##1} },
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_keys_align_star:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6429,14 +6431,14 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \tl_new:N \l_@@_ref_key_arg_tl
 \tl_new:N \l_@@_ref_the_count_tl
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_the_counter:n
   {
     \tl_new:c  { l_@@_renew_counter_ #1 _tl }
     \tl_new:c  { l_@@_the_counter_ #1 _tl   }
     \tl_set:ce { l_@@_the_counter_ #1 _tl   }
       { \exp_not:c { the \tl_use:c { l_@@_counter_ #1 _tl } } }
   }
-\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_new_vars_the_counter:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -6517,7 +6519,7 @@ all the worksheets are as follows:
 %   \myenv*[no-index]{enumext} environment, along with the default values for
 %   \mykey[env]{labelwidth}, \mykey[env]{widest} and \mykey[env]{ref} keys.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nnn
+\cs_new_protected:Nn \@@_define_keys_label_default:nnn
   {
     \tl_const:cn { c_@@_default_label_ #2 _tl } {#3}
     \keys_define:nn { enumext / #1 }
@@ -6534,10 +6536,10 @@ all the worksheets are as follows:
         ref   .value_required:n = true,
       }
   }
-\@@_tmp:nnn { level-1 } {   i } { \arabic*.}
-\@@_tmp:nnn { level-2 } {  ii } { (\alph*) }
-\@@_tmp:nnn { level-3 } { iii } { \roman*. }
-\@@_tmp:nnn { level-4 } {  iv } { \Alph*.  }
+\@@_define_keys_label_default:nnn { level-1 } {   i } { \arabic*.}
+\@@_define_keys_label_default:nnn { level-2 } {  ii } { (\alph*) }
+\@@_define_keys_label_default:nnn { level-3 } { iii } { \roman*. }
+\@@_define_keys_label_default:nnn { level-4 } {  iv } { \Alph*.  }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6588,7 +6590,7 @@ all the worksheets are as follows:
 %    \myenv*[no-index]{keyans*} environments, along with the default value for
 %    \mykey[env]{labelwidth} key and \mykey[env]{ref} key.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nnn
+\cs_new_protected:Nn \@@_define_keys_label_default_star:nnn
   {
     \tl_const:cn { c_@@_default_label_ #2 _tl } {#3}
     \keys_define:nn { enumext / #1 }
@@ -6605,8 +6607,8 @@ all the worksheets are as follows:
         ref   .value_required:n = true,
       }
   }
-\@@_tmp:nnn { enumext* } {  vii } { \arabic*.}
-\@@_tmp:nnn { keyans*  } { viii } { \Alph*) }
+\@@_define_keys_label_default_star:nnn { enumext* } {  vii } { \arabic*.}
+\@@_define_keys_label_default_star:nnn { keyans*  } { viii } { \Alph*) }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6939,7 +6941,7 @@ all the worksheets are as follows:
 %    \myenv*[no-index]{keyans*} environments.
 %
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_start:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -6969,7 +6971,7 @@ all the worksheets are as follows:
         widest .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_start:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6983,7 +6985,7 @@ all the worksheets are as follows:
 %   breaks that can break the flow of the \myenv[no-index]{list}, so it's a good
 %   idea to have some \mymeta{keys} to access these.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_penalties:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -6998,7 +7000,7 @@ all the worksheets are as follows:
         endpenalty   .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_penalties:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7011,7 +7013,7 @@ all the worksheets are as follows:
 %   \myenv*[no-index]{keyans*} environments.
 %
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nnnnnn
+\cs_new_protected:Nn \@@_define_keys_vspace:nnnnnn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -7038,23 +7040,23 @@ all the worksheets are as follows:
 %    Now the values are set based on the standard \myclass{article} class in
 %    \mydim{10pt}.
 %    \begin{macrocode}
-\@@_tmp:nnnnnn { level-1 } { i } { 8.0pt plus 2.0pt minus 4.0pt }
+\@@_define_keys_vspace:nnnnnn { level-1 } { i } { 8.0pt plus 2.0pt minus 4.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt } { 4.0pt plus 2.0pt minus 1.0pt }
   { 4.0pt plus 2.0pt minus 1.0pt }
-\@@_tmp:nnnnnn { level-2 } { ii } { 4.0pt plus 2.0pt minus 1.0pt }
+\@@_define_keys_vspace:nnnnnn { level-2 } { ii } { 4.0pt plus 2.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt } { 2.0pt plus 1.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt }
-\@@_tmp:nnnnnn { level-3 } { iii } { 2.0pt plus 1.0pt minus 1.0pt }
+\@@_define_keys_vspace:nnnnnn { level-3 } { iii } { 2.0pt plus 1.0pt minus 1.0pt }
   { 1.0pt minus 1.0pt }{ 0pt }{ 2.0pt plus 1.0pt minus 1.0pt }
-\@@_tmp:nnnnnn { level-4 } { iv } { 2.0pt plus 1.0pt minus 1.0pt }
+\@@_define_keys_vspace:nnnnnn { level-4 } { iv } { 2.0pt plus 1.0pt minus 1.0pt }
   { 1.0pt minus 1.0pt }{ 0pt }{ 2.0pt plus 1.0pt minus 1.0pt }
-\@@_tmp:nnnnnn { keyans  } { v }{ 4.0pt plus 2.0pt minus 1.0pt }
+\@@_define_keys_vspace:nnnnnn { keyans  } { v }{ 4.0pt plus 2.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt }{ 2.0pt plus 1.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt }
-\@@_tmp:nnnnnn { enumext* } { vii } { 8.0pt plus 2.0pt minus 4.0pt }
+\@@_define_keys_vspace:nnnnnn { enumext* } { vii } { 8.0pt plus 2.0pt minus 4.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt } { 4.0pt plus 2.0pt minus 1.0pt }
   { 4.0pt plus 2.0pt minus 1.0pt }
-\@@_tmp:nnnnnn { keyans* } { viii } { 4.0pt plus 2.0pt minus 1.0pt }
+\@@_define_keys_vspace:nnnnnn { keyans* } { viii } { 4.0pt plus 2.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt } { 2.0pt plus 1.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt }
 %    \end{macrocode}
@@ -7167,7 +7169,7 @@ all the worksheets are as follows:
 %    and \mykey[env]{list-indent} keys for \myenv*[no-index]{enumext}, \myenv*[no-index]{enumext*}, \myenv*[no-index]{keyans} and
 %    \myenv*[no-index]{keyans*} environments.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_hspace:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -7191,13 +7193,13 @@ all the worksheets are as follows:
   {
     {level-1}{i}, {level-2}{ii}, {level-3}{iii}, {level-4}{iv}, {keyans}{v}
   }
-  { \@@_tmp:nn #1 }
+  { \@@_define_keys_hspace:nn #1 }
 %    \end{macrocode}
 %
 % For \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} environments the situation
 % is a bit different, the \mykey{list-indent} key behaves like the \mykey{list-offset} key.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_hspace_star:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -7217,7 +7219,7 @@ all the worksheets are as follows:
   {
     {enumext*}{vii}, {keyans*}{viii}
   }
-  { \@@_tmp:nn #1 }
+  { \@@_define_keys_hspace_star:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7301,7 +7303,7 @@ all the worksheets are as follows:
 %    values of the \emph{\enquote{vertical}} and \emph{\enquote{horizontal}}
 %    parameters calculated and used.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_show_length:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -7310,7 +7312,7 @@ all the worksheets are as follows:
         show-length .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_show_length:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7322,7 +7324,7 @@ all the worksheets are as follows:
 %    \myhlc|\l_@@_item_break_X_bool|, which is |false| by default, and is
 %    used when each \myhlc|\item| starts (\S\ref{env:starred}).
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_item_break:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -7331,7 +7333,7 @@ all the worksheets are as follows:
         item-break .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_keys_item_break:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7341,7 +7343,7 @@ all the worksheets are as follows:
 %    Define and set \mykey[env,foreachkeyans]{before}, \mykey[env]{before*}, \mykey[env,foreachkeyans]{after} and \mykey[env]{first} keys
 %    for \myenv*[no-index]{enumext}, \myenv*[no-index]{enumext*}, \myenv*[no-index]{keyans} and \myenv*[no-index]{keyans*} environments.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_before_after:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -7355,7 +7357,7 @@ all the worksheets are as follows:
         first   .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_before_after:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7480,7 +7482,7 @@ all the worksheets are as follows:
 %    and \mykey[env]{columns} keys for \myenv*[no-index]{enumext}, \myenv*[no-index]{enumext*}, \myenv*[no-index]{keyans} and
 %    \myenv*[no-index]{keyans*} environments.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_mini:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -7496,7 +7498,7 @@ all the worksheets are as follows:
         columns     .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_mini:nn #1 }
 %    \end{macrocode}
 %
 % For \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} environments the situation
@@ -7504,7 +7506,7 @@ all the worksheets are as follows:
 % keys \mykey[env]{mini-right} and \mykey[env]{mini-right*} are added to implement support for
 % \myenv[no-index]{minipage} environment.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_mini_star:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -7518,7 +7520,7 @@ all the worksheets are as follows:
         mini-right* .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_keys_mini_star:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8276,12 +8278,12 @@ all the worksheets are as follows:
 %   \myhlc|\l_@@_vspace_b_star_X_bool| are used by \mykey{above},
 %   \mykey{above*}, \mykey{below} and \mykey{below*} keys.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_above_below:n
   {
     \bool_new:c { l_@@_vspace_a_star_ #1 _bool }
     \bool_new:c { l_@@_vspace_b_star_ #1 _bool }
   }
-\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_new_vars_above_below:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -8289,7 +8291,7 @@ all the worksheets are as follows:
 %     Define \mykey[env]{above}, \mykey[env]{above*}, \mykey[env]{below} and \mykey[env]{below*} keys for
 %     \myenv*[no-index]{enumext} and \myenv*[no-index]{keyans} environments.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_above_below:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -8311,7 +8313,7 @@ all the worksheets are as follows:
         below* .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_above_below:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8480,13 +8482,13 @@ all the worksheets are as follows:
 %   \mykey{series} keys (\S\ref{key:series}).
 %    \begin{macrocode}
 \tl_new:N \l_@@_series_name_tl
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_series:n
   {
     \bool_new:c { l_@@_resume_series_ #1 _bool   }
     \bool_new:c { l_@@_resume_star_key_ #1 _bool }
     \tl_new:c   { g_@@_resume_last_keys_ #1 _tl  }
   }
-\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_vars_series:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -8534,7 +8536,7 @@ all the worksheets are as follows:
 %   be later processed by the function \myhlc|\@@_parse_series:n| in the definition
 %   of the environments \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*}.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_series:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -8575,7 +8577,7 @@ all the worksheets are as follows:
   {
     {level-1}{i}, {level-2}{ii}, {level-3}{iii}, {level-4}{iv},{enumext*}{vii},
   }
-  { \@@_tmp:nn #1 }
+  { \@@_define_keys_series:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9235,7 +9237,7 @@ all the worksheets are as follows:
 %     Defines the keys \mykey[env]{reset} and \mykey[env]{reset*} for the \emph{\enquote{all levels}}
 %     of \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*}.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_define_keys_reset:n
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -9245,7 +9247,7 @@ all the worksheets are as follows:
         reset* .value_forbidden:n = true,
       }
   }
-\clist_map_inline:nn {level-1, level-2, level-3, level-4} { \@@_tmp:n {#1} }
+\clist_map_inline:nn {level-1, level-2, level-3, level-4} { \@@_define_keys_reset:n {#1} }
 \keys_define:nn { enumext / enumext* }
   {
     reset  .code:n = { \@@_starred_reset_key: },
@@ -9412,7 +9414,7 @@ all the worksheets are as follows:
 %     Defines the key \mykey[env]{save-ans} only for the \emph{\enquote{first level}}
 %     of \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*}.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_define_keys_save_ans:n
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -9420,7 +9422,7 @@ all the worksheets are as follows:
         save-ans .value_required:n = true,
       }
   }
-\clist_map_inline:nn { level-1, enumext* } { \@@_tmp:n {#1} }
+\clist_map_inline:nn { level-1, enumext* } { \@@_define_keys_save_ans:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9574,7 +9576,7 @@ all the worksheets are as follows:
 %    Defines the keys \mykey[env]{check-ans} and \mykey[env]{no-store} for all
 %    levels of \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} environments.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_define_keys_check_ans:n
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -9593,7 +9595,7 @@ all the worksheets are as follows:
   {
     level-1, level-2, level-3, level-4, enumext*
   }
-  { \@@_tmp:n {#1} }
+  { \@@_define_keys_check_ans:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9828,12 +9830,12 @@ all the worksheets are as follows:
 %   Internal variables used by \mykey{save-key} key (\S\ref{key:save-key}) and
 %   the \emph{\enquote{storing structure}}.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_save_key:n
   {
     \tl_new:c   { l_@@_store_save_key_ #1 _tl   }
     \bool_new:c { l_@@_store_save_key_ #1 _bool }
   }
-\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_vars_save_key:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -9851,7 +9853,7 @@ all the worksheets are as follows:
 %   \mykey[env]{wrap-ans*}, \mykey[env]{wrap-opt}, \mykey[env]{save-sep}, \mykey[env]{show-ans}
 %   and \mykey[env]{show-pos} are added.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_marks:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -9891,7 +9893,7 @@ all the worksheets are as follows:
         show-pos  .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_ans_envs_clist { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_ans_envs_clist { \@@_define_keys_marks:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9907,7 +9909,7 @@ all the worksheets are as follows:
 %   \myenv*[no-index]{keyans} and \myenv*[no-index]{keyans*} only at the \emph{first level}
 %   of \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*}.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_define_keys_mark_ref:n
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -9989,7 +9991,7 @@ all the worksheets are as follows:
         save-sep  .value_required:n = true,
       }
   }
-\clist_map_inline:nn { level-1, enumext* } { \@@_tmp:n {#1} }
+\clist_map_inline:nn { level-1, enumext* } { \@@_define_keys_mark_ref:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -10049,7 +10051,7 @@ all the worksheets are as follows:
 %   Now define the key \mykey[env]{save-key} for all levels of
 %   \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} environments.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_define_keys_save_key:n
   {
     \keys_define:nn { enumext / enumext* }
       {
@@ -10062,7 +10064,7 @@ all the worksheets are as follows:
         save-key .value_required:n = true,
       }
   }
-\clist_map_inline:nn { level-1, level-2, level-3, level-4 } { \@@_tmp:n {#1} }
+\clist_map_inline:nn { level-1, level-2, level-3, level-4 } { \@@_define_keys_save_key:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -11888,7 +11890,7 @@ all the worksheets are as follows:
 %   Define and set \mykey[env,anskey,anskey*]{item-sym*} and \mykey[env,anskey,anskey*]{item-pos*} keys for
 %   \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*}.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:nn
+\cs_new_protected:Nn \@@_define_keys_item_sym:nn
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -11903,7 +11905,7 @@ all the worksheets are as follows:
   {
     {level-1}{i}, {level-2}{ii}, {level-3}{iii}, {level-4}{iv}, {enumext*}{vii}
   }
-  { \@@_tmp:nn #1 }
+  { \@@_define_keys_item_sym:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12013,7 +12015,7 @@ all the worksheets are as follows:
 %   and \myenv*[no-index]{keyanspic} environments. Here it is necessary to set
 %   \myhlc|\l_@@_envir_name_tl| in case an |unknown| key is passed using |\setenumext|.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_define_keys_unknown_ans:n
   {
     \keys_define:nn { enumext / #1 }
       {
@@ -12024,7 +12026,7 @@ all the worksheets are as follows:
           },
       }
   }
-\clist_map_inline:nn { keyans, keyans*, keyanspic } { \@@_tmp:n {#1} }
+\clist_map_inline:nn { keyans, keyans*, keyanspic } { \@@_define_keys_unknown_ans:n {#1} }
 %    \end{macrocode}
 %  Internal functions for handling |unknown| key.
 %    \begin{macrocode}
@@ -12090,7 +12092,7 @@ all the worksheets are as follows:
 %                    \@@_standard_unknown_keys:Vn}
 %   Defines and sets the key |unknown| for \myenv*[no-index]{enumext} environment.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_define_keys_unknown_level:n
   {
     \keys_define:nn { enumext / level-#1 }
       {
@@ -12102,7 +12104,7 @@ all the worksheets are as follows:
           },
       }
   }
-\clist_map_inline:nn {1, 2, 3, 4} { \@@_tmp:n {#1} }
+\clist_map_inline:nn {1, 2, 3, 4} { \@@_define_keys_unknown_level:n {#1} }
 %    \end{macrocode}
 %   Internal functions for handling |unknown| key.
 %    \begin{macrocode}
@@ -12329,11 +12331,11 @@ all the worksheets are as follows:
 %   The function \myhlc|\@@_calc_hspace:NNNNNNN| sets the dimension \myhlc|\l_@@_itemindent_X_dim|
 %   (\S\ref{subsubsec:leftmargin}).
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_itemindent:n
   {
     \dim_new:c { l_@@_itemindent_ #1 _dim }
   }
-\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_new_vars_itemindent:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -12640,7 +12642,7 @@ all the worksheets are as follows:
 %   The function \myhlc|\@@_list_numbering:n| (\S\ref{subsubsec:list-numbering}) is also called
 %   to store the numbering style of the level.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_define_list_arg_two:n
   {
     \cs_new_protected:cpn { @@_list_arg_two_ #1 : }
       {
@@ -12687,7 +12689,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_define_list_arg_two:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12710,7 +12712,7 @@ all the worksheets are as follows:
 % \end{important}
 %
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_define_list_arg_two_star:n
   {
     \cs_new_protected:cpn { @@_list_arg_two_ #1 : }
       {
@@ -12751,7 +12753,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_define_list_arg_two_star:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12763,11 +12765,11 @@ all the worksheets are as follows:
 %   Internal variables used by the \emph{\enquote{storing structure}} of
 %   the \myenv*[no-index]{enumext} environment when it is nested.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_upper_level:n
   {
     \bool_new:c { l_@@_store_upper_level_ #1 _bool }
   }
-\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_vars_upper_level:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -14398,7 +14400,7 @@ all the worksheets are as follows:
 %   \mykey{mini-env}, \mykey{mini-right} and \mykey{mini-right*} (\S\ref{subsubsec:mini-env}) use
 %   the boolean \myhlc|\g_@@_minipage_active_X_bool| and the box \myhlc|\l_@@_miniright_code_X_box|.
 %    \begin{macrocode}
-\cs_set_protected:Nn \@@_tmp:n
+\cs_new_protected:Nn \@@_new_vars_joined_item:n
   {
     \int_new:c  { l_@@_joined_item_ #1 _int      }
     \int_new:c  { l_@@_joined_item_aux_ #1 _int  }
@@ -14407,7 +14409,7 @@ all the worksheets are as follows:
     \bool_new:c { g_@@_minipage_active_ #1 _bool }
     \box_new:c  { l_@@_miniright_code_ #1 _box   }
   }
-\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_new_vars_joined_item:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
