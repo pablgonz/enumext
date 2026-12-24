@@ -4719,6 +4719,48 @@ all the worksheets are as follows:
 % appear in either place are created by means of \myhlc|\keys_define:nn| or some
 % function described below.
 %
+% \subsubsection{Constants}
+%
+% \begin{variable}[int]{\c_@@_all_envs_clist, \c_@@_star_envs_clist, \c_@@_ans_envs_clist}
+%    An internal |clist-var| constant with the environments that have their own keys,
+%    in pairs \mymeta{family}\mymeta{suffix}.
+%    \begin{macrocode}
+\clist_const:Nn \c_@@_all_envs_clist
+  {
+    {level-1}{i}, {level-2}{ii}, {level-3}{iii}, {level-4}{iv},
+    {keyans}{v}, {enumext*}{vii}, {keyans*}{viii}
+  }
+%    \end{macrocode}
+%    The same pairs for the starred environments and for the environments
+%    of answers.
+%    \begin{macrocode}
+\clist_const:Nn \c_@@_star_envs_clist { {enumext*}{vii}, {keyans*}{viii} }
+\clist_const:Nn \c_@@_ans_envs_clist  { {keyans}{v}, {keyans*}{viii} }
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{variable}[int]{\c_@@_suffix_all_clist, \c_@@_suffix_keys_clist,
+%   \c_@@_suffix_enum_clist, \c_@@_suffix_nostar_clist, \c_@@_suffix_levels_clist,
+%   \c_@@_suffix_star_clist, \c_@@_suffix_first_clist}
+%    Internal |clist-var| constants with the suffixes of the groups of environments
+%    used when variables, keys and functions are defined: all the environments
+%    (\texttt{all}), those with keys (\texttt{keys}, all except
+%    \myenv*[no-index]{keyanspic}), the \myenv*[no-index]{enumext} levels and
+%    \myenv*[no-index]{enumext*} (\texttt{enum}), the environments without
+%    star (\texttt{nostar}), the \myenv*[no-index]{enumext} levels (\texttt{levels}),
+%    the starred environments (\texttt{star}) and the first level of each
+%    environment (\texttt{first}).
+%    \begin{macrocode}
+\clist_const:Nn \c_@@_suffix_all_clist    { i, ii, iii, iv, v, vi, vii, viii }
+\clist_const:Nn \c_@@_suffix_keys_clist   { i, ii, iii, iv, v, vii, viii }
+\clist_const:Nn \c_@@_suffix_enum_clist   { i, ii, iii, iv, vii }
+\clist_const:Nn \c_@@_suffix_nostar_clist { i, ii, iii, iv, v }
+\clist_const:Nn \c_@@_suffix_levels_clist { i, ii, iii, iv }
+\clist_const:Nn \c_@@_suffix_star_clist   { vii, viii }
+\clist_const:Nn \c_@@_suffix_first_clist  { i, v, vi, vii, viii }
+%    \end{macrocode}
+% \end{variable}
+%
 % \subsubsection{Nesting levels and state of the environments}
 %
 % \begin{variable}[int]{
@@ -4790,7 +4832,7 @@ all the worksheets are as follows:
   {
     \bool_new:c { l_@@_resume_count_ #1 _bool }
   }
-\clist_map_inline:nn { i, ii, iii, iv, vii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4808,7 +4850,7 @@ all the worksheets are as follows:
     \int_new:c { l_@@_start_ #1 _int           }
     \tl_new:c  { l_@@_fake_item_indent_ #1 _tl }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v, vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4833,12 +4875,12 @@ all the worksheets are as follows:
     \tl_new:c   { l_@@_label_fill_left_ #1 _tl  }
     \tl_new:c   { l_@@_label_fill_right_ #1 _tl }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v, vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_tmp:n {#1} }
 \cs_set_protected:Nn \@@_tmp:n
   {
     \str_new:c { l_@@_align_label_pos_ #1 _str }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4860,7 +4902,7 @@ all the worksheets are as follows:
     \dim_new:c  { l_@@_leftmargin_tmp_ #1 _dim  }
     \dim_new:c  { l_@@_leftmargin_ #1 _dim      }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v, vi, vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4885,7 +4927,7 @@ all the worksheets are as follows:
     \skip_new:c { l_@@_multicols_above_ #1 _skip }
     \skip_new:c { l_@@_multicols_below_ #1 _skip }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4906,7 +4948,7 @@ all the worksheets are as follows:
     \dim_new:c  { l_@@_minipage_left_ #1 _dim    }
     \bool_new:c { l_@@_minipage_active_ #1 _bool }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v, vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4939,7 +4981,7 @@ all the worksheets are as follows:
     \bool_new:c { g_@@_minipage_center_ #1 _bool }
     \dim_new:c  { g_@@_minipage_right_ #1 _dim   }
   }
-\clist_map_inline:nn { vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5031,7 +5073,7 @@ all the worksheets are as follows:
   {
     \tl_new:c { l_@@_print_keyans_ #1 _tl }
   }
-\clist_map_inline:nn { i, ii, iii, iv, vii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5075,20 +5117,7 @@ all the worksheets are as follows:
   {
     \tl_new:c { l_@@_label_copy_ #1 _tl }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v, vi, vii, viii } { \@@_tmp:n {#1} }
-%    \end{macrocode}
-% \end{variable}
-%
-% \subsubsection{Constants}
-%
-% \begin{variable}[int]{\c_@@_all_envs_clist}
-%    An internal |clist-var| variable to run with \myhlc|\@@_tmp:n|.
-%    \begin{macrocode}
-\clist_const:Nn \c_@@_all_envs_clist
-  {
-    {level-1}{i}, {level-2}{ii}, {level-3}{iii}, {level-4}{iv},
-    {keyans}{v}, {enumext*}{vii}, {keyans*}{viii}
-  }
+\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5958,7 +5987,7 @@ all the worksheets are as follows:
   {
     \tl_new:c { l_@@_counter_ #1 _tl }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v, vi, vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -6067,7 +6096,7 @@ all the worksheets are as follows:
         \newcounter { @@_resume_ #1 _int }
       }
   }
-\clist_map_inline:nn {i,ii,iii,iv,vii} { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6377,7 +6406,7 @@ all the worksheets are as follows:
             { align } { left,~right,~ center } { \exp_not:n {##1} },
       }
   }
-\clist_map_inline:nn { {enumext*}{vii}, {keyans*}{viii} } { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_tmp:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6407,7 +6436,7 @@ all the worksheets are as follows:
     \tl_set:ce { l_@@_the_counter_ #1 _tl   }
       { \exp_not:c { the \tl_use:c { l_@@_counter_ #1 _tl } } }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v, vi, vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -6420,7 +6449,7 @@ all the worksheets are as follows:
 %   when it is the last of them. They are used by the \mykey[env]{label} key so that the
 %   order of these keys does not matter.
 %    \begin{macrocode}
-\clist_map_inline:nn { i, ii, iii, iv, v, vii, viii }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist
   { \dim_new:c { l_@@_labelwidth_ #1 _dim } }
 \bool_new:N \l_@@_labelwidth_set_bool
 \tl_new:N   \l_@@_widest_value_tl
@@ -7302,7 +7331,7 @@ all the worksheets are as follows:
         item-break .value_required:n = true,
       }
   }
-\clist_map_inline:nn { {enumext*}{vii}, {keyans*}{viii} } { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_tmp:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7489,7 +7518,7 @@ all the worksheets are as follows:
         mini-right* .value_required:n = true,
       }
   }
-\clist_map_inline:nn { {enumext*}{vii}, {keyans*}{viii} } { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_tmp:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8252,7 +8281,7 @@ all the worksheets are as follows:
     \bool_new:c { l_@@_vspace_a_star_ #1 _bool }
     \bool_new:c { l_@@_vspace_b_star_ #1 _bool }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v, vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -8457,7 +8486,7 @@ all the worksheets are as follows:
     \bool_new:c { l_@@_resume_star_key_ #1 _bool }
     \tl_new:c   { g_@@_resume_last_keys_ #1 _tl  }
   }
-\clist_map_inline:nn { i, ii, iii, iv, vii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -9142,14 +9171,14 @@ all the worksheets are as follows:
 \cs_generate_variant:Nn \@@_reset_count_resume:nn { e }
 \cs_new_protected:Nn \@@_reset_count_resume_all:n
   {
-    \clist_map_inline:nn { i,ii,iii,iv,vii }
+    \clist_map_inline:Nn \c_@@_suffix_enum_clist
       {
         \@@_reset_count_resume:nn {##1} {#1}
       }
   }
 \cs_new_protected:Nn \@@_reset_count_resume_levels:n
   {
-    \clist_map_inline:nn { i,ii,iii,iv }
+    \clist_map_inline:Nn \c_@@_suffix_levels_clist
       {
         \@@_reset_count_resume:nn {##1} {#1}
       }
@@ -9804,7 +9833,7 @@ all the worksheets are as follows:
     \tl_new:c   { l_@@_store_save_key_ #1 _tl   }
     \bool_new:c { l_@@_store_save_key_ #1 _bool }
   }
-\clist_map_inline:nn { i, ii, iii, iv, vii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -9862,7 +9891,7 @@ all the worksheets are as follows:
         show-pos  .value_required:n = true,
       }
   }
-\clist_map_inline:nn { {keyans}{v}, {keyans*}{viii} } { \@@_tmp:nn #1 }
+\clist_map_inline:Nn \c_@@_ans_envs_clist { \@@_tmp:nn #1 }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -10313,7 +10342,7 @@ all the worksheets are as follows:
         \tl_remove_once:cn { l_@@_label_copy_ ##1 _tl } { . }
         \tl_reverse:c { l_@@_label_copy_ ##1 _tl }
       }
-    \clist_map_inline:nn { i, ii, iii, iv, vii } { \@@_tmp:n {##1} }
+    \clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {##1} }
     \cs_set:Nn \@@_tmp:n
       { . \tl_use:c { l_@@_label_copy_ \int_to_roman:n {##1} _tl } }
 %    \end{macrocode}
@@ -11337,7 +11366,7 @@ all the worksheets are as follows:
             \tl_remove_once:cn { l_@@_label_copy_ ##1 _tl } { . }
             \tl_reverse:c { l_@@_label_copy_ ##1 _tl }
           }
-        \clist_map_inline:nn { i, v, vi, vii, viii } { \@@_tmp:n {##1} }
+        \clist_map_inline:Nn \c_@@_suffix_first_clist { \@@_tmp:n {##1} }
         \@@_keyans_store_ref_aux_i:
       }
   }
@@ -12304,7 +12333,7 @@ all the worksheets are as follows:
   {
     \dim_new:c { l_@@_itemindent_ #1 _dim }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v, vi, vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_all_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -12658,7 +12687,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:nn { i, ii, iii, iv, v } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_nostar_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12722,7 +12751,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:nn { vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12738,7 +12767,7 @@ all the worksheets are as follows:
   {
     \bool_new:c { l_@@_store_upper_level_ #1 _bool }
   }
-\clist_map_inline:nn { i, ii, iii, iv, vii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
@@ -14378,7 +14407,7 @@ all the worksheets are as follows:
     \bool_new:c { g_@@_minipage_active_ #1 _bool }
     \box_new:c  { l_@@_miniright_code_ #1 _box   }
   }
-\clist_map_inline:nn { vii, viii } { \@@_tmp:n {#1} }
+\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_tmp:n {#1} }
 %    \end{macrocode}
 % \end{variable}
 %
