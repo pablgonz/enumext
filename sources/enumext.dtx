@@ -4664,6 +4664,10 @@ all the worksheets are as follows:
 % inside functions named \myhlc|\@@_define_...:nn| that take the \mymeta{family} and
 % the \mymeta{suffix} and are mapped over \myhlc|\c_@@_star_envs_clist|; where they
 % differ, they call a hook with the \mymeta{suffix} in its name.
+% The functions that create the variables and keys of a level of
+% \myenv*[no-index]{enumext} are also registered, so that the levels of other list
+% environments can be created with \myhlc|\@@_new_list_levels:nnn|
+% (\S\ref{subsubsec:level-generators}).
 %
 % All variables and functions defined in this package are private and
 % are NOT intended to work or be used by another package or module.
@@ -4767,6 +4771,126 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{variable}
 %
+% \subsubsection{Generators for the levels of a list}\label{subsubsec:level-generators}
+%
+% \begin{macro}[int]{\g_@@_level_generators_tl, \@@_register_level_generator:nN}
+%    Each function that creates the variables or the keys of a level of
+%    \myenv*[no-index]{enumext} is registered in \myhlc|\g_@@_level_generators_tl|
+%    together with the arguments it takes: |s| (the \mymeta{suffix}), |p| (the
+%    \mymeta{family} and the \mymeta{suffix}), |f| (the \mymeta{family}), |f1| (the
+%    \mymeta{family}, only for the first level), |fn| (the \mymeta{family} and the
+%    number of the level) or |pd| (the \mymeta{family}, the \mymeta{suffix} and the
+%    default values of the level, see \myhlc|\@@_level_defaults:Nnn|). They are run once for the levels of
+%    \myenv*[no-index]{enumext} when the package is loaded and can be run again for
+%    the levels of other list environments.
+%    \begin{macrocode}
+\tl_new:N \g_@@_level_generators_tl
+\cs_new_protected:Npn \@@_register_level_generator:nN #1#2
+  {
+    \tl_gput_right:Nn \g_@@_level_generators_tl
+      { \@@_run_level_generator:nN {#1} #2 }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_new_level:nnn, \@@_run_level_generator:nN}
+%    The function \myhlc|\@@_new_level:nnn|\marg{family}\marg{suffix}\marg{number}
+%    runs all the registered functions for one level.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_new_level:nnn #1#2#3
+  {
+    \cs_set_protected:Npn \@@_run_level_generator:nN ##1##2
+      {
+        \str_case:nn {##1}
+          {
+            { s }  { ##2 {#2} }
+            { p }  { ##2 {#1} {#2} }
+            { f }  { ##2 {#1} }
+            { f1 } { \int_compare:nNnT {#3} = { 1 } { ##2 {#1} } }
+            { fn } { ##2 {#1} {#3} }
+            { pd }
+              {
+                \use:e
+                  {
+                    \exp_not:N ##2 {#1} {#2}
+                    \exp_not:v
+                      {
+                        c_@@_defaults_ \cs_to_str:N ##2 _
+                        \int_eval:n { \int_min:nn {#3} { 4 } } _tl
+                      }
+                  }
+              }
+          }
+      }
+    \g_@@_level_generators_tl
+  }
+\cs_new_protected:Npn \@@_run_level_generator:nN #1#2 { }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_level_defaults:Nnn}
+%    The function \myhlc|\@@_level_defaults:Nnn|\marg{function}\marg{n}\marg{values}
+%    runs a function of kind |pd| for the level \mymeta{n} of \myenv*[no-index]{enumext}
+%    with its default \mymeta{values} and keeps them, so that the level \mymeta{n} of
+%    another list environment gets the same default values (the levels after the
+%    fourth get those of the fourth).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_level_defaults:Nnn #1#2#3
+  {
+    \tl_const:cn { c_@@_defaults_ \cs_to_str:N #1 _ #2 _tl } {#3}
+    \use:e
+      {
+        \exp_not:N #1 { level-#2 }
+          { \clist_item:Nn \c_@@_enumext_suffix_clist {#2} }
+        \exp_not:n {#3}
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_new_list_levels:nnn}
+%    The function \myhlc|\@@_new_list_levels:nnn| creates the levels of a list
+%    environment. Its arguments are the \mymeta{name} of the environment, the list of
+%    \mymeta{suffixes} and the list of \mymeta{counters}. Each level gets one
+%    \mymeta{suffix} and the \mymeta{counter} in the same position, and its keys go in the
+%    family |enumext/|\mymeta{name}|/level-|\mymeta{n}.
+%
+%    There is an error if the environment already has levels or if both lists do not
+%    have the same length. The counters are checked by \myhlc|\@@_define_counter:Nn|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_new_list_levels:nnn #1#2#3
+  {
+    \clist_if_exist:cTF { c_@@_ #1 _suffix_clist }
+      { \msg_error:nnn { enumext } { list-levels-exist } {#1} }
+      {
+        \int_compare:nNnTF { \clist_count:n {#2} } = { \clist_count:n {#3} }
+          {
+            \clist_const:cn { c_@@_ #1 _suffix_clist } {#2}
+            \tl_const:cn { c_@@_ #1 _family_tl } { #1 / level- }
+            \int_step_inline:nn { \clist_count:n {#2} }
+              {
+                \tl_new:c { l_@@_counter_ \clist_item:nn {#2} {##1} _tl }
+                \@@_define_counter:ce
+                  { l_@@_counter_ \clist_item:nn {#2} {##1} _tl }
+                  { \clist_item:nn {#3} {##1} }
+                \@@_new_level:een
+                  { #1 / level-##1 } { \clist_item:nn {#2} {##1} } {##1}
+              }
+          }
+          { \msg_error:nnn { enumext } { list-levels-counters } {#1} }
+      }
+  }
+\cs_generate_variant:Nn \@@_new_level:nnn { een }
+\msg_new:nnn { enumext } { list-levels-exist }
+  { The~list~environment~'#1'~already~has~levels~\msg_line_context:. }
+\msg_new:nnn { enumext } { list-levels-counters }
+  {
+    The~list~environment~'#1'~needs~one~counter~for~each~level~
+    \msg_line_context:.
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsubsection{Nesting levels and state of the environments}
 %
 % \begin{variable}[int]{
@@ -4839,6 +4963,7 @@ all the worksheets are as follows:
     \bool_new:c { l_@@_resume_count_ #1 _bool }
   }
 \clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_vars_resume:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_resume:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4857,6 +4982,7 @@ all the worksheets are as follows:
     \tl_new:c  { l_@@_fake_item_indent_ #1 _tl }
   }
 \clist_map_inline:Nn \c_@@_suffix_keys_clist { \@@_new_vars_start:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_start:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4883,12 +5009,14 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_keys_clist
   { \@@_new_vars_wrap_label:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_wrap_label:n
 \cs_new_protected:Nn \@@_new_vars_align_label_pos:n
   {
     \str_new:c { l_@@_align_label_pos_ #1 _str }
   }
 \clist_map_inline:Nn \c_@@_suffix_nostar_clist
   { \@@_new_vars_align_label_pos:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_align_label_pos:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4912,6 +5040,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_all_clist
   { \@@_new_vars_leftmargin:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_leftmargin:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4938,6 +5067,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_nostar_clist
   { \@@_new_vars_multicols:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_multicols:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -4960,6 +5090,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_keys_clist
   { \@@_new_vars_minipage:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_minipage:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5086,6 +5217,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_enum_clist
   { \@@_new_vars_print_keyans:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_print_keyans:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5131,6 +5263,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_all_clist
   { \@@_new_vars_label_copy:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_label_copy:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5200,15 +5333,18 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\l_@@_list_name_tl, \c_@@_enumext_suffix_clist}
+% \begin{macro}[int]{\l_@@_list_name_tl, \c_@@_enumext_suffix_clist,
+%                    \c_@@_enumext_family_tl}
 %    The name of the list environment whose levels are being used and the
 %    \mymeta{suffix} of each of its levels, in order. For now the only list
 %    environment with levels is \myenv*[no-index]{enumext}, with the suffixes
-%    |i| to |iv|.
+%    |i| to |iv|, whose keys are in the families |enumext/level-1| to
+%    |enumext/level-4|.
 %    \begin{macrocode}
 \tl_new:N \l_@@_list_name_tl
 \tl_set:Nn \l_@@_list_name_tl { enumext }
 \clist_const:Ne \c_@@_enumext_suffix_clist { \c_@@_suffix_levels_clist }
+\tl_const:Nn \c_@@_enumext_family_tl { level- }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -5239,7 +5375,7 @@ all the worksheets are as follows:
   }
 \cs_new:Nn \@@_level_family:n
   {
-    \l_@@_list_name_tl / level-#1
+    enumext / \tl_use:c { c_@@_ \l_@@_list_name_tl _family_tl } #1
   }
 %    \end{macrocode}
 % \end{macro}
@@ -6057,7 +6193,7 @@ all the worksheets are as follows:
 %
 % \subsubsection{Internal functions for the counters}
 %
-% \begin{macro}[int]{\@@_define_counter:Nn, enumXi, enumXii, enumXiii,
+% \begin{macro}[int]{\@@_define_counter:Nn, \@@_define_counter:ce, enumXi, enumXii, enumXiii,
 %                    enumXiv, enumXv, enumXvi, enumXvii, enumXviii}
 %   To create the necessary \emph{\enquote{counters}}, the function first
 %   checks that they are not already defined by the user or a package
@@ -6079,6 +6215,7 @@ all the worksheets are as follows:
         \newcounter {#2}
       }
   }
+\cs_generate_variant:Nn \@@_define_counter:Nn { ce }
 %    \end{macrocode}
 %   The counters created here are \icounter[no-index]{enumXi}, \icounter[no-index]{enumXii},
 %   \icounter[no-index]{enumXiii} and \icounter[no-index]{enumXiv} for \myenv*[no-index]{enumext}
@@ -6145,6 +6282,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_enum_clist
   { \@@_new_counter_resume:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_counter_resume:n
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6346,6 +6484,7 @@ all the worksheets are as follows:
       }
   }
 \clist_map_inline:nn { level-1, enumext* } { \@@_define_keys_mode_box:n {#1} }
+\@@_register_level_generator:nN { f1 } \@@_define_keys_mode_box:n
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6382,6 +6521,7 @@ all the worksheets are as follows:
       }
   }
 \clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_label:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_label:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -6431,6 +6571,7 @@ all the worksheets are as follows:
     {level-1}{i}, {level-2}{ii}, {level-3}{iii}, {level-4}{iv}, {keyans}{v}
   }
   { \@@_define_keys_align:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_align:nn
 %    \end{macrocode}
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_define_keys_align_star:nn
@@ -6487,6 +6628,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_all_clist
   { \@@_new_vars_the_counter:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_the_counter:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -6499,8 +6641,13 @@ all the worksheets are as follows:
 %   when it is the last of them. They are used by the \mykey[env]{label} key so that the
 %   order of these keys does not matter.
 %    \begin{macrocode}
+\cs_new_protected:Nn \@@_new_vars_labelwidth:n
+  {
+    \dim_new:c { l_@@_labelwidth_ #1 _dim }
+  }
 \clist_map_inline:Nn \c_@@_suffix_keys_clist
-  { \dim_new:c { l_@@_labelwidth_ #1 _dim } }
+  { \@@_new_vars_labelwidth:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_labelwidth:n
 \bool_new:N \l_@@_labelwidth_set_bool
 \tl_new:N   \l_@@_widest_value_tl
 %    \end{macrocode}
@@ -6584,10 +6731,15 @@ all the worksheets are as follows:
         ref   .value_required:n = true,
       }
   }
-\@@_define_keys_label_default:nnn { level-1 } {   i } { \arabic*.}
-\@@_define_keys_label_default:nnn { level-2 } {  ii } { (\alph*) }
-\@@_define_keys_label_default:nnn { level-3 } { iii } { \roman*. }
-\@@_define_keys_label_default:nnn { level-4 } {  iv } { \Alph*.  }
+\@@_level_defaults:Nnn \@@_define_keys_label_default:nnn
+  { 1 } { { \arabic*.} }
+\@@_level_defaults:Nnn \@@_define_keys_label_default:nnn
+  { 2 } { { (\alph*) } }
+\@@_level_defaults:Nnn \@@_define_keys_label_default:nnn
+  { 3 } { { \roman*. } }
+\@@_level_defaults:Nnn \@@_define_keys_label_default:nnn
+  { 4 } { { \Alph*.  } }
+\@@_register_level_generator:nN { pd } \@@_define_keys_label_default:nnn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7020,6 +7172,7 @@ all the worksheets are as follows:
       }
   }
 \clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_start:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_start:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7050,6 +7203,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_all_envs_clist
   { \@@_define_keys_penalties:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_penalties:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7089,16 +7243,27 @@ all the worksheets are as follows:
 %    Now the values are set based on the standard \myclass{article} class in
 %    \mydim{10pt}.
 %    \begin{macrocode}
-\@@_define_keys_vspace:nnnnnn { level-1 } { i } { 8.0pt plus 2.0pt minus 4.0pt }
-  { 2.0pt plus 1.0pt minus 1.0pt } { 4.0pt plus 2.0pt minus 1.0pt }
-  { 4.0pt plus 2.0pt minus 1.0pt }
-\@@_define_keys_vspace:nnnnnn { level-2 } { ii } { 4.0pt plus 2.0pt minus 1.0pt }
-  { 2.0pt plus 1.0pt minus 1.0pt } { 2.0pt plus 1.0pt minus 1.0pt }
-  { 2.0pt plus 1.0pt minus 1.0pt }
-\@@_define_keys_vspace:nnnnnn { level-3 } { iii } { 2.0pt plus 1.0pt minus 1.0pt }
-  { 1.0pt minus 1.0pt }{ 0pt }{ 2.0pt plus 1.0pt minus 1.0pt }
-\@@_define_keys_vspace:nnnnnn { level-4 } { iv } { 2.0pt plus 1.0pt minus 1.0pt }
-  { 1.0pt minus 1.0pt }{ 0pt }{ 2.0pt plus 1.0pt minus 1.0pt }
+\@@_level_defaults:Nnn \@@_define_keys_vspace:nnnnnn { 1 }
+  {
+    { 8.0pt plus 2.0pt minus 4.0pt } { 2.0pt plus 1.0pt minus 1.0pt }
+    { 4.0pt plus 2.0pt minus 1.0pt } { 4.0pt plus 2.0pt minus 1.0pt }
+  }
+\@@_level_defaults:Nnn \@@_define_keys_vspace:nnnnnn { 2 }
+  {
+    { 4.0pt plus 2.0pt minus 1.0pt } { 2.0pt plus 1.0pt minus 1.0pt }
+    { 2.0pt plus 1.0pt minus 1.0pt } { 2.0pt plus 1.0pt minus 1.0pt }
+  }
+\@@_level_defaults:Nnn \@@_define_keys_vspace:nnnnnn { 3 }
+  {
+    { 2.0pt plus 1.0pt minus 1.0pt } { 1.0pt minus 1.0pt }
+    { 0pt } { 2.0pt plus 1.0pt minus 1.0pt }
+  }
+\@@_level_defaults:Nnn \@@_define_keys_vspace:nnnnnn { 4 }
+  {
+    { 2.0pt plus 1.0pt minus 1.0pt } { 1.0pt minus 1.0pt }
+    { 0pt } { 2.0pt plus 1.0pt minus 1.0pt }
+  }
+\@@_register_level_generator:nN { pd } \@@_define_keys_vspace:nnnnnn
 \@@_define_keys_vspace:nnnnnn { keyans  } { v }{ 4.0pt plus 2.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt }{ 2.0pt plus 1.0pt minus 1.0pt }
   { 2.0pt plus 1.0pt minus 1.0pt }
@@ -7122,16 +7287,21 @@ all the worksheets are as follows:
 % \mykey{topsep}, \mykey{above} and \mykey{above}|*| equal to \mydim{0pt} for
 % the \emph{\enquote{first level}} of the nested \myenv*[no-index]{enumext} environment.
 %
-% \begin{macro}[int]{base-fix}
+% \begin{macro}[int]{base-fix, \@@_define_keys_base_fix:n}
 %   Defines the key \mykey[env]{base-fix} only for the \emph{\enquote{first level}}
 %   of \myenv*[no-index]{enumext} environment.
 %    \begin{macrocode}
-\keys_define:nn { enumext / level-1 }
+\cs_new_protected:Nn \@@_define_keys_base_fix:n
   {
-    base-fix .bool_set:N = \l_@@_base_line_fix_bool,
-    base-fix .initial:n = false,
-    base-fix .value_forbidden:n = true,
+    \keys_define:nn { enumext / #1 }
+      {
+        base-fix .bool_set:N = \l_@@_base_line_fix_bool,
+        base-fix .initial:n = false,
+        base-fix .value_forbidden:n = true,
+      }
   }
+\@@_define_keys_base_fix:n { level-1 }
+\@@_register_level_generator:nN { f1 } \@@_define_keys_base_fix:n
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7245,6 +7415,7 @@ all the worksheets are as follows:
     {level-1}{i}, {level-2}{ii}, {level-3}{iii}, {level-4}{iv}, {keyans}{v}
   }
   { \@@_define_keys_hspace:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_hspace:nn
 %    \end{macrocode}
 %
 % For \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} environments the situation
@@ -7359,6 +7530,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_all_envs_clist
   { \@@_define_keys_show_length:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_show_length:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7406,6 +7578,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_all_envs_clist
   { \@@_define_keys_before_after:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_before_after:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7539,6 +7712,7 @@ all the worksheets are as follows:
       }
   }
 \clist_map_inline:Nn \c_@@_all_envs_clist { \@@_define_keys_mini:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_mini:nn
 %    \end{macrocode}
 %
 % For \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} environments the situation
@@ -8304,6 +8478,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_keys_clist
   { \@@_new_vars_above_below:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_above_below:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -8335,6 +8510,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_all_envs_clist
   { \@@_define_keys_above_below:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_above_below:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8496,6 +8672,7 @@ all the worksheets are as follows:
     \tl_new:c   { g_@@_resume_last_keys_ #1 _tl  }
   }
 \clist_map_inline:Nn \c_@@_suffix_enum_clist { \@@_new_vars_series:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_series:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -8585,6 +8762,7 @@ all the worksheets are as follows:
     {level-1}{i}, {level-2}{ii}, {level-3}{iii}, {level-4}{iv},{enumext*}{vii},
   }
   { \@@_define_keys_series:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_series:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9256,6 +9434,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:nn {level-1, level-2, level-3, level-4}
   { \@@_define_keys_reset:n {#1} }
+\@@_register_level_generator:nN { f } \@@_define_keys_reset:n
 \keys_define:nn { enumext / enumext* }
   {
     reset  .code:n = { \@@_starred_reset_key: },
@@ -9432,6 +9611,7 @@ all the worksheets are as follows:
       }
   }
 \clist_map_inline:nn { level-1, enumext* } { \@@_define_keys_save_ans:n {#1} }
+\@@_register_level_generator:nN { f1 } \@@_define_keys_save_ans:n
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9605,6 +9785,7 @@ all the worksheets are as follows:
     level-1, level-2, level-3, level-4, enumext*
   }
   { \@@_define_keys_check_ans:n {#1} }
+\@@_register_level_generator:nN { f } \@@_define_keys_check_ans:n
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9835,6 +10016,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_enum_clist
   { \@@_new_vars_save_key:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_save_key:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -9991,6 +10173,7 @@ all the worksheets are as follows:
       }
   }
 \clist_map_inline:nn { level-1, enumext* } { \@@_define_keys_mark_ref:n {#1} }
+\@@_register_level_generator:nN { f1 } \@@_define_keys_mark_ref:n
 %    \end{macrocode}
 % \end{macro}
 %
@@ -10065,6 +10248,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:nn { level-1, level-2, level-3, level-4 }
   { \@@_define_keys_save_key:n {#1} }
+\@@_register_level_generator:nN { f } \@@_define_keys_save_key:n
 %    \end{macrocode}
 % \end{macro}
 %
@@ -11906,6 +12090,7 @@ all the worksheets are as follows:
     {level-1}{i}, {level-2}{ii}, {level-3}{iii}, {level-4}{iv}, {enumext*}{vii}
   }
   { \@@_define_keys_item_sym:nn #1 }
+\@@_register_level_generator:nN { p } \@@_define_keys_item_sym:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12093,19 +12278,21 @@ all the worksheets are as follows:
 %                    \@@_standard_unknown_keys:Vn}
 %   Defines and sets the key |unknown| for \myenv*[no-index]{enumext} environment.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_define_keys_unknown_level:n
+\cs_new_protected:Nn \@@_define_keys_unknown_level:nn
   {
-    \keys_define:nn { enumext / level-#1 }
+    \keys_define:nn { enumext / #1 }
       {
         unknown .code:n =
           {
-            \int_set:Nn \l_@@_level_int {#1}
-            \tl_set:Ne \l_@@_envir_name_tl { enumext }
+            \int_set:Nn \l_@@_level_int {#2}
+            \tl_set:Ne \l_@@_envir_name_tl { \l_@@_list_name_tl }
             \@@_standard_unknown_keys:n {##1}
           },
       }
   }
-\int_step_function:nN { \@@_max_depth: } \@@_define_keys_unknown_level:n
+\int_step_inline:nn { \@@_max_depth: }
+  { \@@_define_keys_unknown_level:nn { level-#1 } {#1} }
+\@@_register_level_generator:nN { fn } \@@_define_keys_unknown_level:nn
 %    \end{macrocode}
 %   Internal functions for handling |unknown| key.
 %    \begin{macrocode}
@@ -12338,6 +12525,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_all_clist
   { \@@_new_vars_itemindent:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_itemindent:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -12693,6 +12881,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_nostar_clist
   { \@@_define_list_arg_two:n {#1} }
+\@@_register_level_generator:nN { s } \@@_define_list_arg_two:n
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12775,6 +12964,7 @@ all the worksheets are as follows:
   }
 \clist_map_inline:Nn \c_@@_suffix_enum_clist
   { \@@_new_vars_upper_level:n {#1} }
+\@@_register_level_generator:nN { s } \@@_new_vars_upper_level:n
 %    \end{macrocode}
 % \end{variable}
 %
