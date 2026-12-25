@@ -1789,6 +1789,8 @@
 % other way round. Its levels are set with |\setenumext| (\S\ref{sec:setenumext}),
 % using the \mymarg{name} followed by the levels, or only the \mymarg{name} for
 % all of them. The levels can go beyond the six of \hologo{LaTeX}.
+% With the \mykey{inline} key (\S\ref{subsec:keys-inline}) the environment is
+% typeset inside the paragraph.
 %
 % \begin{important}*
 % The storage system does not work inside the environments created with
@@ -2614,6 +2616,61 @@
 % \keyexampcmd{mini-right\textcolor{star}{*}}{content}{not used}[env]
 %
 % Same as above, but \emph{without} starting with |\centering|.
+%
+% \subsection{Keys for inline lists}\label{subsec:keys-inline}
+%
+% \keyexampcmd{inline}{true \textnormal{\textcolor{gray}{\textbar}} false}{false}[env]
+% This key typesets the level inside the paragraph instead of as a display
+% list. It is available for all levels of \myenv*[no-index]{enumext} and of the
+% environments created with |\newenumext| (\S\ref{sec:newenumext}), also with
+% |\setenumext|, for example |\setenumext[enumext,3]{inline}|. Without value it
+% is the same as |inline=true|.
+%
+% \keyexampcmd{itemjoin}{code}{space}[env]
+% Sets the material placed between two items.
+%
+% \keyexampcmd{itemjoin\textcolor{star}{*}}{code}{empty}[env]
+% Sets the material placed before the last item. If it is empty, the value of
+% \mykey{itemjoin} is used.
+%
+% \keyexampcmd{afterlabel}{code}{\textbackslash{}nobreakspace}[env]
+% Sets the material placed after the label of each item.
+%
+% The keys for the \mymeta{label}, \mykey{start}, \mykey{series},
+% \mykey{resume}, \mykey{ref}, \mykey{font} and \mykey{wrap-label} work as usual.
+% The keys for the vertical and horizontal spaces, the keys for
+% \myenv[no-index]{multicols} and \myenv[no-index]{minipage}, the keys
+% \mykey{before}, \mykey{after}, \mykey{first} and \mykey{base-fix} do nothing in
+% an inline list and give an error if they are passed together with
+% \mykey{inline}.
+%
+% \begin{important}*
+% The items of an inline list are part of the paragraph: only other inline lists
+% can be nested in them, |\item*| gives an error and the storage system does not
+% work inside them. In tagged \texttt{PDF} the list is placed between two
+% \texttt{text-block} structures of the paragraph and the separators are
+% artifacts.
+% \end{important}
+%
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=single]
+The colours are
+\begin{enumext}[inline,label=\alph*),itemjoin={,~},itemjoin*={, and~}]
+  \item red \item green \item blue
+\end{enumext}
+and that is all.
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% The colours are
+% \begin{enumext}[inline,label=\alph*),itemjoin={,~},itemjoin*={, and~}]
+%   \item red \item green \item blue
+% \end{enumext}
+% and that is all.
 %
 % \section{The storage system}\label{sec:storage-system}
 %
@@ -5412,7 +5469,8 @@ all the worksheets are as follows:
 % \subsubsection{General utility functions}
 %
 % \begin{macro}[int]{\keys_precompile:neN, \seq_use:NV, \keys_set:en, \keys_set:ev,
-%                    \str_if_in:vnT, \str_if_in:vnF, \str_if_in:vvT, \str_if_in:vvF}
+%                    \str_if_in:vnT, \str_if_in:vnF, \str_if_in:vvT, \str_if_in:vvF,
+%                    \str_if_in:vvTF}
 %    Non-standard kernel variants used by the |\printkeyans| command
 %    (\S\ref{cmd:printkeyans}) and |\foreachkeyans| command (\S\ref{cmd:foreachkeyans}),
 %    by the functions that set the keys of each level and by the functions that look
@@ -5421,7 +5479,7 @@ all the worksheets are as follows:
 \cs_generate_variant:Nn \keys_precompile:nnN { neN }
 \cs_generate_variant:Nn \seq_use:Nn { NV }
 \cs_generate_variant:Nn \keys_set:nn { en, ev }
-\prg_generate_conditional_variant:Nnn \str_if_in:nn { v, vv } { T, F }
+\prg_generate_conditional_variant:Nnn \str_if_in:nn { v, vv } { T, F, TF }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -13065,6 +13123,293 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{variable}
 %
+% \subsubsection{Lists inside the paragraph: the \texttt{inline} key}\label{subsubsec:inline}
+%
+% With the \mykey{inline} key a level of \myenv*[no-index]{enumext}, or of an
+% environment created with |\newenumext|, is typeset inside the paragraph
+% instead of with the \myenv[no-index]{list} environment. Each item is built in
+% a box that is released when the next item arrives, so the separator before
+% the last item (\mykey{itemjoin*}) can be different. For tagging the
+% \texttt{text-block} of the paragraph is closed, the list structure
+% (\texttt{L}, \texttt{LI}, \texttt{Lbl}, \texttt{LBody}) is opened by hand
+% and a new \texttt{text-block} is opened after the list; the separators are
+% artifacts.
+%
+% \begin{variable}[int]{\l_@@_inline_X_bool, \l_@@_itemjoin_X_tl,
+%                       \l_@@_itemjoin_last_X_tl, \l_@@_afterlabel_X_tl}
+%   The variables of the \mykey{inline}, \mykey{itemjoin}, \mykey{itemjoin*} and
+%   \mykey{afterlabel} keys for each level.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_new_vars_inline:n
+  {
+    \bool_new:c { l_@@_inline_ #1 _bool }
+    \tl_new:c { l_@@_itemjoin_ #1 _tl }
+    \tl_new:c { l_@@_itemjoin_last_ #1 _tl }
+    \tl_new:c { l_@@_afterlabel_ #1 _tl }
+  }
+\@@_register_level_generator:nN { s } \@@_new_vars_inline:n
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}[int]{inline, itemjoin, itemjoin*, afterlabel}
+%   The keys for the levels: \mykey{inline} is a boolean key, \mykey{itemjoin}
+%   is the separator between the items (a space by default), \mykey{itemjoin*}
+%   the one before the last item (the same as \mykey{itemjoin} if it is empty)
+%   and \mykey{afterlabel} the material after the label (|\nobreakspace| by
+%   default).
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_define_keys_inline:nn
+  {
+    \keys_define:nn { enumext / #1 }
+      {
+        inline     .bool_set:c = { l_@@_inline_ #2 _bool },
+        inline     .default:n = true,
+        inline     .initial:n = false,
+        itemjoin   .tl_set:c = { l_@@_itemjoin_ #2 _tl },
+        itemjoin   .initial:n = { ~ },
+        itemjoin*  .tl_set:c = { l_@@_itemjoin_last_ #2 _tl },
+        afterlabel .tl_set:c = { l_@@_afterlabel_ #2 _tl },
+        afterlabel .initial:n = { \nobreakspace },
+      }
+  }
+\@@_register_level_generator:nN { p } \@@_define_keys_inline:nn
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{inline-nested, inline-key, inline-item-star}
+%   Messages for the \mykey{inline} key.
+%    \begin{macrocode}
+\msg_new:nnnn { enumext } { inline-nested }
+  {
+    The~environment~'#1'~can't~be~used~inside~a~list~with~the~
+    key~'inline'~\msg_line_context:.
+  }
+  {
+    The~items~of~a~list~with~the~key~'inline'~are~part~of~a~paragraph,~
+    only~lists~with~the~key~'inline'~can~be~nested~in~them.
+  }
+\msg_new:nnnn { enumext } { inline-key }
+  {
+    The~key~'#1'~can't~be~used~together~with~the~key~'inline'~
+    \msg_line_context:.
+  }
+  {
+    The~list~is~typeset~inside~the~paragraph,~so~the~keys~for~vertical~
+    and~horizontal~spaces,~columns~and~minipage~do~nothing.
+  }
+\msg_new:nnnn { enumext } { inline-item-star }
+  {
+    The~command~'\iow_char:N\\item*'~can't~be~used~in~a~list~with~
+    the~key~'inline'~\msg_line_context:.
+  }
+  {
+    Use~'\iow_char:N\\item'~or~'\iow_char:N\\item[label]'.
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\c_@@_inline_forbidden_clist, \@@_inline_check:n,
+%                    \@@_inline_key:n, \@@_inline_key:nn, \@@_inline_nested_check:,
+%                    \@@_inline_force:}
+%   The keys that do nothing in a list with the \mykey{inline} key give an
+%   error when they are passed together with it. Inside such a list another
+%   list with the \mykey{inline} key can be used; a level of
+%   \myenv*[no-index]{enumext} or of a \texttt{\textbackslash newenumext} environment without
+%   it gives an error and is typeset inline, the other environments give an
+%   error.
+%    \begin{macrocode}
+\clist_const:Nn \c_@@_inline_forbidden_clist
+  {
+    topsep, partopsep, parsep, itemsep, noitemsep, nosep, above, above*,
+    below, below*, before, before*, after, first, list-offset, list-indent,
+    labelwidth, labelsep, widest, align, itemindent, rightmargin,
+    listparindent, columns, columns-sep, mini-env, mini-right, mini-right*,
+    base-fix
+  }
+\cs_new_protected:Nn \@@_inline_check:n
+  { \keyval_parse:NNn \@@_inline_key:n \@@_inline_key:nn {#1} }
+\cs_new_protected:Nn \@@_inline_key:n
+  {
+    \clist_if_in:NeT \c_@@_inline_forbidden_clist { \tl_trim_spaces:n {#1} }
+      { \msg_error:nne { enumext } { inline-key } { \tl_trim_spaces:n {#1} } }
+  }
+\cs_new_protected:Nn \@@_inline_key:nn { \@@_inline_key:n {#1} }
+\bool_new:N \l_@@_inline_active_bool
+\cs_new_protected:Nn \@@_inline_nested_check:
+  {
+    \bool_if:NT \l_@@_inline_active_bool
+      { \msg_error:nne { enumext } { inline-nested } { \@currenvir } }
+  }
+\cs_new_protected:Nn \@@_inline_force:
+  {
+    \bool_lazy_and:nnT
+      { \l_@@_inline_active_bool }
+      { ! \bool_if_p:c { l_@@_inline_ \@@_level: _bool } }
+      {
+        \msg_error:nne { enumext } { inline-nested } { \@currenvir }
+        \bool_set_true:c { l_@@_inline_ \@@_level: _bool }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_inline_begin:, \@@_inline_end:, \@@_inline_item:n,
+%                    \@@_inline_close:, \@@_inline_flush:n, \@@_inline_artifact:n}
+%   The engine for the \mykey{inline} key. The storage system is disabled inside
+%   the list, as in the environments created with |\newenumext|. The functions
+%   \myhlc|\@@_inline_struct_begin:n|, \myhlc|\@@_inline_mc_begin:n| and the
+%   others are the functions of \mypkg[no-index]{tagpdf} when |\DocumentMetadata|
+%   is used and do nothing otherwise.
+%    \begin{macrocode}
+\IfDocumentMetadataTF
+  {
+    \cs_generate_variant:Nn \tag_struct_begin:n { e }
+    \cs_new_eq:NN \@@_inline_struct_begin:e \tag_struct_begin:e
+    \cs_new_eq:NN \@@_inline_struct_begin:n \tag_struct_begin:n
+    \cs_new_eq:NN \@@_inline_struct_end: \tag_struct_end:
+    \cs_new_eq:NN \@@_inline_mc_begin:n \tag_mc_begin:n
+    \cs_new_eq:NN \@@_inline_mc_end: \tag_mc_end:
+    \cs_new_eq:NN \@@_inline_mc_end_push: \tag_mc_end_push:
+    \cs_new_eq:NN \@@_inline_mc_begin_pop:n \tag_mc_begin_pop:n
+  }
+  {
+    \cs_new_eq:NN \@@_inline_struct_begin:e \use_none:n
+    \cs_new_eq:NN \@@_inline_struct_begin:n \use_none:n
+    \cs_new_eq:NN \@@_inline_struct_end: \prg_do_nothing:
+    \cs_new_eq:NN \@@_inline_mc_begin:n \use_none:n
+    \cs_new_eq:NN \@@_inline_mc_end: \prg_do_nothing:
+    \cs_new_eq:NN \@@_inline_mc_end_push: \prg_do_nothing:
+    \cs_new_eq:NN \@@_inline_mc_begin_pop:n \use_none:n
+  }
+\box_new:N  \l_@@_inline_cur_box
+\box_new:N  \l_@@_inline_prev_box
+\bool_new:N \l_@@_inline_open_bool
+\bool_new:N \l_@@_inline_prev_bool
+\bool_new:N \l_@@_inline_had_bool
+\tl_new:N   \l_@@_inline_tag_tl
+\cs_new_protected:Nn \@@_inline_artifact:n
+  { \@@_inline_mc_begin:n { artifact } #1 \@@_inline_mc_end: }
+\cs_new_protected:Nn \@@_inline_close:
+  {
+    \bool_if:NT \l_@@_inline_open_bool
+      {
+            \unskip
+            \@@_inline_mc_end:
+          \@@_inline_struct_end:
+        \@@_inline_struct_end:
+        \hbox_set_end:
+        \bool_set_false:N \l_@@_inline_open_bool
+      }
+  }
+\cs_new_protected:Nn \@@_inline_flush:n
+  {
+    \bool_if:NT \l_@@_inline_prev_bool
+      {
+        \hbox_unpack_drop:N \l_@@_inline_prev_box
+        \tl_if_empty:nF {#1} { \@@_inline_artifact:n {#1} }
+      }
+  }
+\cs_new_protected:Nn \@@_inline_begin:
+  {
+    \bool_set_true:N \l_@@_inline_active_bool
+    \bool_set_false:N \l_@@_check_answers_bool
+    \bool_set_false:N \l_@@_store_active_bool
+    \tl_clear:N \l_@@_store_name_tl
+    \@@_counter_set:vn { l_@@_counter_ \@@_level: _tl }
+      { \int_eval:n { \int_use:c { l_@@_start_ \@@_level: _int } - 1 } }
+    \@@_standard_ref:
+    \str_if_in:vvTF { l_@@_label_ \@@_level: _tl }
+      { l_@@_counter_ \@@_level: _tl }
+      {
+        \tl_set:Nn \l_@@_inline_tag_tl { enumerate }
+        \@@_list_numbering:n { \@@_level: }
+        \tl_if_empty:NT \l_@@_list_class_tl
+          { \tl_set:Nn \l_@@_list_class_tl { enumerate } }
+      }
+      {
+        \tl_set:Nn \l_@@_inline_tag_tl { itemize }
+        \tl_set:Nn \l_@@_list_class_tl { itemize }
+      }
+    \bool_set_false:N \l_@@_inline_open_bool
+    \bool_set_false:N \l_@@_inline_prev_bool
+    \bool_set_false:N \l_@@_inline_had_bool
+    \mode_leave_vertical:
+    \@@_inline_mc_end_push:
+    \@@_inline_struct_end:
+    \@@_inline_struct_begin:e
+      {
+        tag = \l_@@_inline_tag_tl ,
+        attribute-class = \l_@@_list_class_tl
+      }
+    \RenewDocumentCommand \item { s o }
+      {
+        \bool_if:NT ##1
+          { \msg_error:nn { enumext } { inline-item-star } }
+        \@@_inline_item:n {##2}
+      }
+    \ignorespaces
+  }
+\cs_new_protected:Nn \@@_inline_item:n
+  {
+    \@@_inline_close:
+    \@@_inline_flush:n
+      { \tl_use:c { l_@@_itemjoin_ \@@_level: _tl } }
+    \box_set_eq:NN \l_@@_inline_prev_box \l_@@_inline_cur_box
+    \bool_set_eq:NN \l_@@_inline_prev_bool \l_@@_inline_had_bool
+    \bool_set_true:N \l_@@_inline_had_bool
+    \tl_if_novalue:nT {#1}
+      { \@@_counter_refstep:v { l_@@_counter_ \@@_level: _tl } }
+    \hbox_set:Nw \l_@@_inline_cur_box
+      \bool_set_true:N \l_@@_inline_open_bool
+      \@@_inline_struct_begin:n { tag = LI }
+        \@@_inline_struct_begin:n { tag = Lbl }
+          \@@_inline_mc_begin:n { }
+            \group_begin:
+              \tl_use:c { l_@@_label_font_style_ \@@_level: _tl }
+              \tl_if_novalue:nTF {#1}
+                {
+                  \use:c { @@_wrapper_label_ \@@_level: :n }
+                    { \tl_use:c { l_@@_label_ \@@_level: _tl } }
+                }
+                {
+                  \bool_if:cTF { l_@@_wrap_label_opt_ \@@_level: _bool }
+                    { \use:c { @@_wrapper_label_ \@@_level: :n } {#1} }
+                    {#1}
+                }
+            \group_end:
+          \@@_inline_mc_end:
+        \@@_inline_struct_end:
+        \@@_inline_artifact:n
+          { \tl_use:c { l_@@_afterlabel_ \@@_level: _tl } }
+        \@@_inline_struct_begin:n { tag = LBody }
+          \@@_inline_mc_begin:n { }
+            \ignorespaces
+  }
+\cs_new_protected:Nn \@@_inline_end:
+  {
+    \unskip
+    \@@_inline_close:
+    \tl_if_empty:cTF { l_@@_itemjoin_last_ \@@_level: _tl }
+      {
+        \@@_inline_flush:n
+          { \tl_use:c { l_@@_itemjoin_ \@@_level: _tl } }
+      }
+      {
+        \@@_inline_flush:n
+          { \tl_use:c { l_@@_itemjoin_last_ \@@_level: _tl } }
+      }
+    \bool_if:NT \l_@@_inline_had_bool
+      { \hbox_unpack_drop:N \l_@@_inline_cur_box }
+    \@@_inline_struct_end:
+    \@@_inline_struct_begin:n { tag = text-block }
+    \@@_inline_mc_begin_pop:n { }
+    \bool_set_false:N \l_@@_standard_bool
+    \@@_standard_save_counter:
+  }
+\prg_generate_conditional_variant:Nnn \clist_if_in:Nn { Ne } { T }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsubsection{The levels of \env{enumext}}\label{subsubsec:enumext-levels}
 %
 % \begin{macro}[int]{enumXi, enumXii, enumXiii, enumXiv}
@@ -13444,20 +13789,30 @@ all the worksheets are as follows:
   {
     \@@_safe_exec:
     \@@_parse_keys:n {#1}
-    \@@_before_list:
-    \@@_start_store_level:
-    \@@_start_list:nn
-      { \tl_use:c { l_@@_label_ \@@_level: _tl } }
+    \@@_inline_force:
+    \bool_if:cTF { l_@@_inline_ \@@_level: _bool }
       {
-        \use:c { @@_list_arg_two_ \@@_level: : }
-        \@@_before_keys_exec:
+        \@@_inline_check:n {#1}
+        \@@_inline_begin:
       }
-    \legacy_if_set_true:n { @nmbrlist }
-    \@@_set_item_width:
-    \@@_after_args_exec:
+      {
+        \@@_before_list:
+        \@@_start_store_level:
+        \@@_start_list:nn
+          { \tl_use:c { l_@@_label_ \@@_level: _tl } }
+          {
+            \use:c { @@_list_arg_two_ \@@_level: : }
+            \@@_before_keys_exec:
+          }
+        \legacy_if_set_true:n { @nmbrlist }
+        \@@_set_item_width:
+        \@@_after_args_exec:
+      }
   }
   {
-    \@@_second_part:
+    \bool_if:cTF { l_@@_inline_ \@@_level: _bool }
+      { \@@_inline_end: }
+      { \@@_second_part: }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -13506,6 +13861,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_keyans_safe_exec:
   {
+    \@@_inline_nested_check:
     \@@_enumext_view:
     \bool_lazy_or:nnF { \l_@@_store_active_bool } { \@@_in_keyans_p: }
       {
@@ -14174,6 +14530,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_keyans_pic_safe_exec:
   {
+    \@@_inline_nested_check:
     \@@_enumext_view:
     \int_incr:N \l_@@_keyans_pic_level_int
     \int_compare:nNnT { \l_@@_keyans_pic_level_int } > { 1 }
@@ -15113,6 +15470,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_safe_exec_vii:
   {
+    \@@_inline_nested_check:
     \@@_enumext_view:
     \@@_is_not_nested:
     \@@_internal_mini_page:
@@ -15945,6 +16303,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_safe_exec_viii:
   {
+    \@@_inline_nested_check:
     \@@_enumext_view:
     \bool_lazy_or:nnF { \l_@@_store_active_bool } { \@@_in_keyans_p: }
       {
@@ -17102,23 +17461,33 @@ all the worksheets are as follows:
           { \@@_level_family:n { \int_use:N \l_@@_level_int } } {#2}
         \@@_parse_series:n {#2}
       }
-    \cs_set:Npn \@toodeep { \global \advance \@listdepth \@ne }
-    \@@_ensure_block_level:n { \int_eval:n { \@listdepth + 1 } }
-    \@@_before_list:
-    \@@_start_list:nn
-      { \tl_use:c { l_@@_label_ \@@_level: _tl } }
+    \@@_inline_force:
+    \bool_if:cTF { l_@@_inline_ \@@_level: _bool }
       {
-        \use:c { @@_list_arg_two_ \@@_level: : }
-        \@@_before_keys_exec:
+        \tl_if_novalue:nF {#2} { \@@_inline_check:n {#2} }
+        \@@_inline_begin:
       }
-    \str_if_eq:vnT { c_@@_ #1 _base_tl } { enumerate }
-      { \legacy_if_set_true:n { @nmbrlist } }
-    \@@_set_item_width:
-    \@@_after_args_exec:
+      {
+        \cs_set:Npn \@toodeep { \global \advance \@listdepth \@ne }
+        \@@_ensure_block_level:n { \int_eval:n { \@listdepth + 1 } }
+        \@@_before_list:
+        \@@_start_list:nn
+          { \tl_use:c { l_@@_label_ \@@_level: _tl } }
+          {
+            \use:c { @@_list_arg_two_ \@@_level: : }
+            \@@_before_keys_exec:
+          }
+        \str_if_eq:vnT { c_@@_ #1 _base_tl } { enumerate }
+          { \legacy_if_set_true:n { @nmbrlist } }
+        \@@_set_item_width:
+        \@@_after_args_exec:
+      }
   }
 \cs_new_protected:Npn \@@_new_env_end:
   {
-    \@@_second_part:
+    \bool_if:cTF { l_@@_inline_ \@@_level: _bool }
+      { \@@_inline_end: }
+      { \@@_second_part: }
   }
 \cs_new_protected:Npn \@@_ensure_block_level:n #1
   {

@@ -1,0 +1,118 @@
+% test-026.lvt -- listas en linea con la clave inline (sin etiquetado)
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-026
+%             l3build check test-026
+%
+% Test de regresion de la clave inline de enumext y de los entornos de
+% \newenumext: itemjoin, itemjoin*, afterlabel, etiquetas, start, resume,
+% \ref, listas en linea anidadas y los mensajes de error. El caso con
+% etiquetado esta en test-027.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\newenumext{pasos}
+\setenumext[pasos]{inline, label=(\alph*), itemjoin={,~}, itemjoin*={~and~}}
+
+\begin{document}
+
+\newcommand\BOXTEST[2]
+  {%
+    \TEST{#1}
+      {%
+        \setbox0=\vbox{\hsize=250pt \parindent=0pt #2}%
+        \showbox0
+      }%
+  }
+
+\START
+
+\TYPE{=== A. Listas en linea ===}
+
+% 1. Lista en linea por defecto dentro de un parrafo.
+\BOXTEST{[1] inline por defecto}
+  {
+    Before
+    \begin{enumext}[inline]
+      \item one
+      \item two
+    \end{enumext}
+    after.
+  }
+
+% 2. Separadores y etiqueta propia.
+\BOXTEST{[2] itemjoin, itemjoin* y afterlabel}
+  {
+    Colours:
+    \begin{enumext}[inline, label=\alph*), itemjoin={;~}, itemjoin*={; or~},
+      afterlabel={~}]
+      \item red
+      \item green
+      \item blue
+    \end{enumext}.
+  }
+
+% 3. Entorno de \newenumext en linea por \setenumext.
+\BOXTEST{[3] newenumext con inline}
+  {
+    Steps
+    \begin{pasos}
+      \item open
+      \item fill
+      \item close
+    \end{pasos}.
+  }
+
+% 4. Nivel en linea dentro de un nivel normal, con lista en linea anidada.
+\BOXTEST{[4] inline anidado}
+  {
+    \begin{enumext}
+      \item Outer
+        \begin{enumext}[inline, label=\roman*.]
+          \item x
+            \begin{enumext}[inline, label=\Alph*.]
+              \item p
+            \end{enumext}
+          \item y
+        \end{enumext}
+        end.
+    \end{enumext}
+  }
+
+\TYPE{=== B. start, resume, ref y wrap-label ===}
+
+\begin{enumext}[inline, start=3]
+  \item three\label{i:three}
+  \item four
+\end{enumext}
+\begin{enumext}[inline, resume]
+  \item five
+\end{enumext}
+\TYPE{counter: \the\value{enumXi}}
+\begin{enumext}[inline, font=\bfseries, wrap-label={[#1]}]
+  \item w
+  \item[*] custom
+\end{enumext}
+
+\TYPE{=== C. Errores ===}
+
+\ExplSyntaxOn
+\TEST { [5]~key~with~inline }
+  { \begin{enumext}[inline, topsep=2pt, columns=2] \item a \end{enumext} }
+\TEST { [6]~item~star }
+  { \begin{enumext}[inline] \item* a \end{enumext} }
+\TEST { [7]~nested~list~without~inline }
+  {
+    \begin{enumext}[inline]
+      \item a \begin{enumext} \item b \end{enumext}
+    \end{enumext}
+  }
+\ExplSyntaxOff
+
+\END

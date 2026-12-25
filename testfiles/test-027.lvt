@@ -1,0 +1,79 @@
+% test-027.lvt -- estructura etiquetada de las listas en linea
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-027
+%             l3build check test-027
+%
+% Test de regresion del etiquetado (tagged PDF) de la clave inline: la lista
+% queda como hermana de los text-block dentro del semantic-para, con
+% ListNumbering segun la etiqueta, y los separadores son artefactos. Los
+% casos sin etiquetado estan en test-026.
+\input{regression-test}
+
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\usepackage{hyperref}
+\hypersetup
+  {
+    pdfdisplaydoctitle = true,
+    pdftitle           = {test-027: tagged inline lists},
+  }
+\newenumext[base=itemize]{puntos}
+\setenumext[puntos]{inline}
+\begin{document}
+
+\section*{Inline lists}
+
+% Estructura: text-block, L (Decimal), text-block.
+1. The colours are
+\begin{enumext}[inline, itemjoin*={, and~}]
+  \item red
+  \item green
+  \item blue
+\end{enumext}
+and the paragraph continues.
+
+% Estructura: la lista empieza el parrafo.
+\begin{enumext}[inline, label=\alph*)]
+  \item one
+  \item two
+\end{enumext}
+start the paragraph.
+
+% Estructura: L sin contador (Unordered).
+3. Points:
+\begin{puntos}
+  \item a
+  \item b
+\end{puntos}
+end.
+
+% Estructura: lista en linea en un item de una lista normal.
+\begin{enumext}
+  \item Outer with
+    \begin{enumext}[inline, label=\roman*.]
+      \item x
+      \item y
+    \end{enumext}
+    inside.
+\end{enumext}
+
+\START
+
+\SHOWPDFTAGS
+
+\OMIT
+
+\end{document}

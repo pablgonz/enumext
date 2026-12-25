@@ -1,0 +1,286 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+=== A. Listas en linea ===
+============================================================
+TEST 1: [1] inline por defecto
+============================================================
+> \box...=
+\vbox(7.05+0.11)x250.0, direction TLT
+.\hbox(7.05+0.11)x250.0, glue set 136.20999fil, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(0.0+0.0)x0.0, direction TLT
+..\TU/lmr/m/n/10 B
+..\TU/lmr/m/n/10 e
+..\discretionary (penalty 50)
+...< \TU/lmr/m/n/10 -
+..\TU/lmr/m/n/10 f
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 r
+..\TU/lmr/m/n/10 e
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 1
+..\TU/lmr/m/n/10 .
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 n
+..\TU/lmr/m/n/10 e
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 2
+..\TU/lmr/m/n/10 .
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 t
+..\kern-0.28 (font)
+..\TU/lmr/m/n/10 w
+..\kern-0.28 (font)
+..\TU/lmr/m/n/10 o
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 a
+..\TU/lmr/m/n/10 f
+..\discretionary (penalty 50)
+...< \TU/lmr/m/n/10 -
+..\TU/lmr/m/n/10 t
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 r
+..\TU/lmr/m/n/10 .
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+! OK.
+<argument> ...o \end {enumext} after. }\showbox 0 
+l. ...  }
+============================================================
+============================================================
+TEST 2: [2] itemjoin, itemjoin* y afterlabel
+============================================================
+> \box...=
+\vbox(7.5+2.5)x250.0, direction TLT
+.\hbox(7.5+2.5)x250.0, glue set 89.83fil, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(0.0+0.0)x0.0, direction TLT
+..\TU/lmr/m/n/10 C
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 l
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 u
+..\TU/lmr/m/n/10 r
+..\TU/lmr/m/n/10 s
+..\TU/lmr/m/n/10 :
+..\glue(\spaceskip) 4.44 plus 3.32999 minus 0.555
+..\TU/lmr/m/n/10 a
+..\TU/lmr/m/n/10 )
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 r
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 d
+..\TU/lmr/m/n/10 ;
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 b
+..\TU/lmr/m/n/10 )
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 g
+..\TU/lmr/m/n/10 r
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 n
+..\TU/lmr/m/n/10 ;
+..\glue(\spaceskip) 3.33 plus 2.49748 minus 0.73999
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 r
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 c
+..\TU/lmr/m/n/10 )
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 b
+..\TU/lmr/m/n/10 l
+..\TU/lmr/m/n/10 u
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 .
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+! OK.
+<argument> ...em blue \end {enumext}. }\showbox 0 
+l. ...  }
+============================================================
+============================================================
+TEST 3: [3] newenumext con inline
+============================================================
+> \box...=
+\vbox(7.5+2.5)x250.0, direction TLT
+.\hbox(7.5+2.5)x250.0, glue set 90.72fil, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(0.0+0.0)x0.0, direction TLT
+..\TU/lmr/m/n/10 S
+..\TU/lmr/m/n/10 t
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 p
+..\TU/lmr/m/n/10 s
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 (
+..\TU/lmr/m/n/10 a
+..\TU/lmr/m/n/10 )
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 p
+..\kern0.28 (font)
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 n
+..\TU/lmr/m/n/10 ,
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 (
+..\TU/lmr/m/n/10 b
+..\TU/lmr/m/n/10 )
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 ﬁ
+..\TU/lmr/m/n/10 l
+..\TU/lmr/m/n/10 l
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 a
+..\TU/lmr/m/n/10 n
+..\TU/lmr/m/n/10 d
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 (
+..\TU/lmr/m/n/10 c
+..\TU/lmr/m/n/10 )
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 c
+..\TU/lmr/m/n/10 l
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 s
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 .
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+! OK.
+<argument> ...tem close \end {pasos}. }\showbox 0 
+l. ...  }
+============================================================
+============================================================
+TEST 4: [4] inline anidado
+============================================================
+> \box...=
+\vbox(29.21+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 10.0 plus 4.0 minus 5.0
+.\glue -10.0 plus -4.0 minus -5.0
+.\glue 6.0 plus 2.0 minus 4.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(7.16+2.05)x333.88702, glue set 226.34703fil, shifted 11.11298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(6.66+0.0)x0.0, direction TLT
+...\glue 0.0
+...\glue -7.78
+...\glue -3.33298
+...\hbox(6.66+0.0)x7.78, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 1
+....\TU/lmr/m/n/10 .
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 O
+..\TU/lmr/m/n/10 u
+..\TU/lmr/m/n/10 t
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 r
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 i
+..\TU/lmr/m/n/10 .
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 x
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 A
+..\TU/lmr/m/n/10 .
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 p
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 i
+..\TU/lmr/m/n/10 i
+..\TU/lmr/m/n/10 .
+..\penalty 10000
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 y
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 n
+..\TU/lmr/m/n/10 d
+..\TU/lmr/m/n/10 .
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 10.0 plus 3.0 minus 5.0
+! OK.
+<argument> ...xt} end. \end {enumext} }\showbox 0 
+l. ...  }
+============================================================
+=== B. start, resume, ref y wrap-label ===
+counter: 5
+=== C. Errores ===
+============================================================
+TEST 5: [5] key with inline
+============================================================
+! Package enumext Error: The key 'topsep' can't be used together with the key 'inline' on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......p=2pt, columns=2] \item a \end{enumext} }
+The list is typeset inside the paragraph, so the keys for vertical and horizontal spaces, columns and minipage do nothing.
+! Package enumext Error: The key 'columns' can't be used together with the key 'inline' on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......p=2pt, columns=2] \item a \end{enumext} }
+The list is typeset inside the paragraph, so the keys for vertical and horizontal spaces, columns and minipage do nothing.
+============================================================
+============================================================
+TEST 6: [6] item star
+============================================================
+! Package enumext Error: The command '\item*' can't be used in a list with the key 'inline' on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......enumext}[inline] \item* a \end{enumext} }
+Use '\item' or '\item[label]'.
+============================================================
+============================================================
+TEST 7: [7] nested list without inline
+============================================================
+! Package enumext Error: The environment 'enumext' can't be used inside a list with the key 'inline' on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ...  }
+The items of a list with the key 'inline' are part of a paragraph, only lists with the key 'inline' can be nested in them.
+============================================================
