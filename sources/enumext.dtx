@@ -2641,8 +2641,8 @@
 % The keys for the vertical and horizontal spaces, the keys for
 % \myenv[no-index]{multicols} and \myenv[no-index]{minipage}, the keys
 % \mykey{before}, \mykey{after}, \mykey{first} and \mykey{base-fix} do nothing in
-% an inline list and give an error if they are passed together with
-% \mykey{inline}.
+% an inline list; if they are passed together with \mykey{inline} in the
+% optional argument they give a warning.
 %
 % \begin{important}*
 % The items of an inline list are part of the paragraph: only other inline lists
@@ -13188,14 +13188,10 @@ all the worksheets are as follows:
     The~items~of~a~list~with~the~key~'inline'~are~part~of~a~paragraph,~
     only~lists~with~the~key~'inline'~can~be~nested~in~them.
   }
-\msg_new:nnnn { enumext } { inline-key }
+\msg_new:nnn { enumext } { inline-key }
   {
-    The~key~'#1'~can't~be~used~together~with~the~key~'inline'~
+    The~key~'#1'~does~nothing~with~the~key~'inline'~and~is~ignored~
     \msg_line_context:.
-  }
-  {
-    The~list~is~typeset~inside~the~paragraph,~so~the~keys~for~vertical~
-    and~horizontal~spaces,~columns~and~minipage~do~nothing.
   }
 \msg_new:nnnn { enumext } { inline-item-star }
   {
@@ -13211,8 +13207,8 @@ all the worksheets are as follows:
 % \begin{macro}[int]{\c_@@_inline_forbidden_clist, \@@_inline_check:n,
 %                    \@@_inline_key:n, \@@_inline_key:nn, \@@_inline_nested_check:,
 %                    \@@_inline_force:}
-%   The keys that do nothing in a list with the \mykey{inline} key give an
-%   error when they are passed together with it. Inside such a list another
+%   The keys that do nothing in a list with the \mykey{inline} key give a
+%   warning when they are passed together with it in the optional argument. Inside such a list another
 %   list with the \mykey{inline} key can be used; a level of
 %   \myenv*[no-index]{enumext} or of a \texttt{\textbackslash newenumext} environment without
 %   it gives an error and is typeset inline, the other environments give an
@@ -13231,7 +13227,7 @@ all the worksheets are as follows:
 \cs_new_protected:Nn \@@_inline_key:n
   {
     \clist_if_in:NeT \c_@@_inline_forbidden_clist { \tl_trim_spaces:n {#1} }
-      { \msg_error:nne { enumext } { inline-key } { \tl_trim_spaces:n {#1} } }
+      { \msg_warning:nne { enumext } { inline-key } { \tl_trim_spaces:n {#1} } }
   }
 \cs_new_protected:Nn \@@_inline_key:nn { \@@_inline_key:n {#1} }
 \bool_new:N \l_@@_inline_active_bool

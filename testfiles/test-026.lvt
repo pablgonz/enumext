@@ -103,7 +103,7 @@
 \TYPE{=== C. Errores ===}
 
 \ExplSyntaxOn
-\TEST { [5]~key~with~inline }
+\TEST { [5]~key~with~inline~(warning) }
   { \begin{enumext}[inline, topsep=2pt, columns=2] \item a \end{enumext} }
 \TEST { [6]~item~star }
   { \begin{enumext}[inline] \item* a \end{enumext} }

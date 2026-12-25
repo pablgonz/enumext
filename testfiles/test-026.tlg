@@ -253,18 +253,10 @@ l. ...  }
 counter: 5
 === C. Errores ===
 ============================================================
-TEST 5: [5] key with inline
+TEST 5: [5] key with inline (warning)
 ============================================================
-! Package enumext Error: The key 'topsep' can't be used together with the key 'inline' on line ....
-For immediate help type H <return>.
- ...                                              
-l. ......p=2pt, columns=2] \item a \end{enumext} }
-The list is typeset inside the paragraph, so the keys for vertical and horizontal spaces, columns and minipage do nothing.
-! Package enumext Error: The key 'columns' can't be used together with the key 'inline' on line ....
-For immediate help type H <return>.
- ...                                              
-l. ......p=2pt, columns=2] \item a \end{enumext} }
-The list is typeset inside the paragraph, so the keys for vertical and horizontal spaces, columns and minipage do nothing.
+Package enumext Warning: The key 'topsep' does nothing with the key 'inline' and is ignored on line ....
+Package enumext Warning: The key 'columns' does nothing with the key 'inline' and is ignored on line ....
 ============================================================
 ============================================================
 TEST 6: [6] item star
