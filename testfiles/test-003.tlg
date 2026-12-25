@@ -23,10 +23,9 @@ TEST 1: [1] topsep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -54,10 +53,9 @@ TEST 1: [1] topsep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -97,10 +95,9 @@ TEST 2: [2] itemsep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -128,10 +125,9 @@ TEST 2: [2] itemsep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -159,10 +155,9 @@ TEST 2: [2] itemsep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.22)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 3
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -204,10 +199,9 @@ TEST 3: [3] parsep con dos parrafos
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -297,10 +291,9 @@ TEST 3: [3] parsep con dos parrafos
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -377,10 +370,9 @@ TEST 4: [4] partopsep tras una linea en blanco
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -408,10 +400,9 @@ TEST 4: [4] partopsep tras una linea en blanco
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -488,10 +479,9 @@ TEST 5: [5] partopsep sin linea en blanco
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -519,10 +509,9 @@ TEST 5: [5] partopsep sin linea en blanco
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -560,10 +549,9 @@ TEST 6: [6] noitemsep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -591,10 +579,9 @@ TEST 6: [6] noitemsep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -633,10 +620,9 @@ TEST 7: [7] nosep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -665,10 +651,9 @@ TEST 7: [7] nosep
 ...\glue -16.11
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 (
 ....\TU/lmr/m/n/10 a
 ....\TU/lmr/m/n/10 )
@@ -705,10 +690,9 @@ TEST 7: [7] nosep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1036,10 +1020,9 @@ TEST 10: [10] above* y below*
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1067,10 +1050,9 @@ TEST 10: [10] above* y below*
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1114,10 +1096,9 @@ TEST 11: [11] parsep y itemsep con valores elasticos
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1145,10 +1126,9 @@ TEST 11: [11] parsep y itemsep con valores elasticos
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1189,10 +1169,9 @@ TEST 12: [12] beginpenalty, midpenalty y endpenalty
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1220,10 +1199,9 @@ TEST 12: [12] beginpenalty, midpenalty y endpenalty
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1251,10 +1229,9 @@ TEST 12: [12] beginpenalty, midpenalty y endpenalty
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.22)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 3
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1296,10 +1273,9 @@ TEST 13: [13] penalizaciones prohibitivas
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1327,10 +1303,9 @@ TEST 13: [13] penalizaciones prohibitivas
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1517,10 +1492,9 @@ TEST 15: [15] list-indent
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1548,10 +1522,9 @@ TEST 15: [15] list-indent
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1591,10 +1564,9 @@ TEST 16: [16] list-indent=0pt: la etiqueta forma parte del texto
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1760,10 +1732,9 @@ TEST 16: [16] list-indent=0pt: la etiqueta forma parte del texto
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1803,10 +1774,9 @@ TEST 17: [17] list-offset negativo
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1834,10 +1804,9 @@ TEST 17: [17] list-offset negativo
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1877,10 +1846,9 @@ TEST 18: [18] itemindent en enumext
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2047,10 +2015,9 @@ TEST 18: [18] itemindent en enumext
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2091,10 +2058,9 @@ TEST 19: [19] rightmargin en enumext
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2260,10 +2226,9 @@ TEST 19: [19] rightmargin en enumext
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2303,10 +2268,9 @@ TEST 20: [20] listparindent en enumext
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2395,10 +2359,9 @@ TEST 20: [20] listparindent en enumext
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2581,10 +2544,9 @@ TEST 22: [22] widest con entero
 ...\glue -21.68
 ...\glue -3.33298
 ...\hbox(6.57+0.0)x21.68, glue set 16.12fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 i
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2612,10 +2574,9 @@ TEST 22: [22] widest con entero
 ...\glue -21.68
 ...\glue -3.33298
 ...\hbox(6.57+0.0)x21.68, glue set 13.34fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 i
 ....\TU/lmr/m/n/10 i
 ....\TU/lmr/m/n/10 .
@@ -2656,10 +2617,9 @@ TEST 23: [23] widest con cadena
 ...\glue -21.68
 ...\glue -3.33298
 ...\hbox(6.57+0.0)x21.68, glue set 16.12fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 i
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2687,10 +2647,9 @@ TEST 23: [23] widest con cadena
 ...\glue -21.68
 ...\glue -3.33298
 ...\hbox(6.57+0.0)x21.68, glue set 13.34fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 i
 ....\TU/lmr/m/n/10 i
 ....\TU/lmr/m/n/10 .
@@ -2732,10 +2691,9 @@ TEST 24: [24] align=center y align=right
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x42.67912, glue set 17.44957fill, direction TLT
 ....\glue 0.0 plus 1.0fill
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2764,10 +2722,9 @@ TEST 24: [24] align=center y align=right
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x42.67912, glue set 17.44957fill, direction TLT
 ....\glue 0.0 plus 1.0fill
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2802,10 +2759,9 @@ TEST 24: [24] align=center y align=right
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x42.67912, glue set 34.89912fill, direction TLT
 ....\glue 0.0 plus 1.0fill
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ...\glue 3.33298
@@ -2833,10 +2789,9 @@ TEST 24: [24] align=center y align=right
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x42.67912, glue set 34.89912fill, direction TLT
 ....\glue 0.0 plus 1.0fill
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ...\glue 3.33298
@@ -2876,10 +2831,9 @@ TEST 25: [25] mode-box
 ...\glue -3.33298
 ...\hbox(6.55+0.0)x28.45274, direction TLT
 ....\hbox(6.55+0.0)x28.45274, glue set 19.51274fil, direction TLT
-.....\glue 0.0
 .....\hbox(0.0+0.0)x0.0, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
-.....\glue 0.0
+......\kern0.0
 .....\TU/lmr/bx/n/10 1
 .....\TU/lmr/bx/n/10 .
 .....\kern0.0 (italic)
@@ -2909,10 +2863,9 @@ TEST 25: [25] mode-box
 ...\glue -3.33298
 ...\hbox(6.55+0.0)x28.45274, direction TLT
 ....\hbox(6.55+0.0)x28.45274, glue set 19.51274fil, direction TLT
-.....\glue 0.0
 .....\hbox(0.0+0.0)x0.0, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
-.....\glue 0.0
+......\kern0.0
 .....\TU/lmr/bx/n/10 2
 .....\TU/lmr/bx/n/10 .
 .....\kern0.0 (italic)
@@ -2995,10 +2948,9 @@ TEST 26: [26] base-fix en enumext dentro de enumext*
 ......\glue -7.78
 ......\glue -3.33298
 ......\hbox(6.66+0.0)x7.78, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 1
 .......\TU/lmr/m/n/10 .
 .......\glue 0.0 plus 1.0fill
@@ -3040,10 +2992,9 @@ TEST 26: [26] base-fix en enumext dentro de enumext*
 ......\glue -7.78
 ......\glue -3.33298
 ......\hbox(6.66+0.0)x7.78, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 2
 .......\TU/lmr/m/n/10 .
 .......\glue 0.0 plus 1.0fill
@@ -3109,10 +3060,9 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue -5.0
-....\hbox(0.0+0.0)x0.0, direction TLT
+....\hbox(0.0+0.0)x0.0, glue set - 5.0fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 5.0
+.....\kern5.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3140,13 +3090,12 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue -3.33298
-....\hbox(4.65279+0.0)x0.0, glue set - 5.00002fil, direction TLT
+....\hbox(4.65279+0.0)x0.0, glue set - 8.333fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 .....\mathon
 .....\OML/cmm/m/it/10 ?
 .....\mathoff
-....\glue 3.33298
+.....\kern3.33298
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3174,10 +3123,9 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.22)x7.78, direction TLT
-....\glue -3.33298
-....\hbox(0.0+0.0)x0.0, direction TLT
+....\hbox(0.0+0.0)x0.0, glue set - 3.33298fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 3.33298
+.....\kern3.33298
 ....\TU/lmr/m/n/10 3
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3246,13 +3194,12 @@ TEST 28: [28] \string \item * con item-sym* en enumext*
 .....\glue(\rightskip) 0.0
 ..\glue 5.55649
 ..\hbox(6.83+0.11)x169.72176, direction TLT
-...\glue -3.33298
-...\hbox(4.44444+0.0)x0.0, glue set - 5.00002fil, direction TLT
+...\hbox(4.44444+0.0)x0.0, glue set - 8.333fil, direction TLT
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ....\mathon
 ....\OMS/cmsy/m/n/10 ^^O
 ....\mathoff
-...\glue 3.33298
+....\kern3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
@@ -3344,10 +3291,9 @@ after
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3375,10 +3321,9 @@ after
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3503,10 +3448,9 @@ TEST 31: [31] first modifica el cuerpo de la lista
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x8.18001, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/it/10 1
 ....\TU/lmr/m/it/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3534,10 +3478,9 @@ TEST 31: [31] first modifica el cuerpo de la lista
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.22)x8.18001, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/it/10 2
 ....\TU/lmr/m/it/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3577,10 +3520,9 @@ TEST 32: [32] first con niveles interiores
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.55+0.0)x8.94, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/bx/n/10 1
 ....\TU/lmr/bx/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3610,10 +3552,9 @@ TEST 32: [32] first con niveles interiores
 ...\glue -16.11
 ...\glue -3.33298
 ...\hbox(7.5+2.49)x16.11, glue set 1.58fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/bx/n/10 (
 ....\TU/lmr/bx/n/10 a
 ....\TU/lmr/bx/n/10 )
@@ -3677,10 +3618,9 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 ....\glue -7.78
 ....\glue -3.33298
 ....\hbox(6.66+0.0)x7.78, direction TLT
-.....\glue 0.0
 .....\hbox(0.0+0.0)x0.0, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
-.....\glue 0.0
+......\kern0.0
 .....\TU/lmr/m/n/10 1
 .....\TU/lmr/m/n/10 .
 .....\glue 0.0 plus 1.0fill
@@ -3708,10 +3648,9 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 ....\glue -7.78
 ....\glue -3.33298
 ....\hbox(6.66+0.0)x7.78, direction TLT
-.....\glue 0.0
 .....\hbox(0.0+0.0)x0.0, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
-.....\glue 0.0
+......\kern0.0
 .....\TU/lmr/m/n/10 2
 .....\TU/lmr/m/n/10 .
 .....\glue 0.0 plus 1.0fill
@@ -3796,10 +3735,9 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -3827,10 +3765,9 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -3920,10 +3857,9 @@ Overfull \hbox (91.66702pt too wide) in paragraph at lines ...
 ....\glue -7.78
 ....\glue -3.33298
 ....\hbox(6.66+0.0)x7.78, direction TLT
-.....\glue 0.0
 .....\hbox(0.0+0.0)x0.0, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
-.....\glue 0.0
+......\kern0.0
 .....\TU/lmr/m/n/10 1
 .....\TU/lmr/m/n/10 .
 .....\glue 0.0 plus 1.0fill
@@ -3951,10 +3887,9 @@ Overfull \hbox (91.66702pt too wide) in paragraph at lines ...
 ....\glue -7.78
 ....\glue -3.33298
 ....\hbox(6.66+0.0)x7.78, direction TLT
-.....\glue 0.0
 .....\hbox(0.0+0.0)x0.0, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
-.....\glue 0.0
+......\kern0.0
 .....\TU/lmr/m/n/10 2
 .....\TU/lmr/m/n/10 .
 .....\glue 0.0 plus 1.0fill
@@ -4053,10 +3988,9 @@ Overfull \hbox (91.66702pt too wide) in paragraph at lines ...
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -4084,10 +4018,9 @@ Overfull \hbox (91.66702pt too wide) in paragraph at lines ...
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill

@@ -36,10 +36,9 @@ Package enumext Info: Answers in 'kaa' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -202,10 +201,9 @@ Package enumext Info: Answers in 'kaa' (enumext): OK, items = answers.
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -267,10 +265,9 @@ Package enumext Info: Answers in 'kab' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -436,10 +433,9 @@ Package enumext Info: Answers in 'kab' (enumext): OK, items = answers.
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -508,10 +504,9 @@ Package enumext Info: Answers in 'kac' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -640,10 +635,9 @@ Package enumext Info: Answers in 'kac' (enumext): OK, items = answers.
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -711,10 +705,9 @@ Package enumext Info: Answers in 'kad' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -932,10 +925,9 @@ Package enumext Info: Answers in 'kae' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1176,10 +1168,9 @@ Package enumext Info: Answers in 'kaf' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1410,10 +1401,9 @@ Package enumext Info: Answers in 'kag' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1483,13 +1473,12 @@ Package enumext Info: Answers in 'kag' (enumext): OK, items = answers.
 ...\glue -13.06
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x13.06, glue set 2.09fill, direction TLT
-....\glue -3.33298
-....\hbox(4.66+0.0)x0.0, glue set - 13.06fil, direction TLT
+....\hbox(4.66+0.0)x0.0, glue set - 16.39297fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 .....\hbox(4.66+0.0)x13.06, glue set 8.06fil, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 ......\TU/lmr/m/n/10 ∗
-....\glue 3.33298
+.....\kern3.33298
 ....\TU/lmr/m/n/10 B
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -1607,10 +1596,9 @@ Package enumext Info: Answers in 'kah' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1680,15 +1668,14 @@ Package enumext Info: Answers in 'kah' (enumext): OK, items = answers.
 ...\glue -13.06
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x13.06, glue set 2.09fill, direction TLT
-....\glue -6.0
-....\hbox(4.65279+0.0)x0.0, glue set - 13.06fil, direction TLT
+....\hbox(4.65279+0.0)x0.0, glue set - 19.06fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 .....\hbox(4.65279+0.0)x13.06, glue set 8.05998fil, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 ......\mathon
 ......\OML/cmm/m/it/10 ?
 ......\mathoff
-....\glue 6.0
+.....\kern6.0
 ....\TU/lmr/m/n/10 B
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -1802,10 +1789,9 @@ Package enumext Info: Answers in 'kai' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1875,13 +1861,12 @@ Package enumext Info: Answers in 'kai' (enumext): OK, items = answers.
 ...\glue -13.06
 ...\glue -3.33298
 ...\hbox(7.5+2.49)x13.06, glue set 0.41fill, direction TLT
-....\glue -3.33298
-....\hbox(4.66+0.0)x0.0, glue set - 13.06fil, direction TLT
+....\hbox(4.66+0.0)x0.0, glue set - 16.39297fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 .....\hbox(4.66+0.0)x13.06, glue set 8.06fil, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 ......\TU/lmr/m/n/10 ∗
-....\glue 3.33298
+.....\kern3.33298
 ....\TU/lmr/bx/n/10 B
 ....\TU/lmr/bx/n/10 )
 ....\kern0.0 (italic)
@@ -1962,10 +1947,9 @@ Package enumext Info: Answers in 'kaj' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2035,13 +2019,12 @@ Package enumext Info: Answers in 'kaj' (enumext): OK, items = answers.
 ...\glue -13.06
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x13.06, glue set 2.09fill, direction TLT
-....\glue -3.33298
-....\hbox(4.66+0.0)x0.0, glue set - 13.06fil, direction TLT
+....\hbox(4.66+0.0)x0.0, glue set - 16.39297fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 .....\hbox(4.66+0.0)x13.06, glue set 8.06fil, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 ......\TU/lmr/m/n/10 ∗
-....\glue 3.33298
+.....\kern3.33298
 ....\TU/lmr/m/n/10 B
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -2129,10 +2112,9 @@ Package enumext Info: Answers in 'kak' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2202,15 +2184,14 @@ Package enumext Info: Answers in 'kak' (enumext): OK, items = answers.
 ...\glue -13.06
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x13.06, glue set 2.09fill, direction TLT
-....\glue -3.33298
-....\hbox(6.0+2.0)x0.0, glue set - 13.06fil, direction TLT
+....\hbox(6.0+2.0)x0.0, glue set - 16.39297fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 .....\hbox(6.0+2.0)x13.06, glue set 4.092fil, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 ......\TU/lmr/m/n/8 [
 ......\TU/lmr/m/n/8 1
 ......\TU/lmr/m/n/8 ]
-....\glue 3.33298
+.....\kern3.33298
 ....\TU/lmr/m/n/10 B
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -2290,10 +2271,9 @@ Package enumext Info: Answers in 'kal' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2363,15 +2343,14 @@ Package enumext Info: Answers in 'kal' (enumext): OK, items = answers.
 .....\glue(\rightskip) 0.0
 ..\glue 8.19649
 ..\hbox(7.5+2.5)x162.84528, direction TLT
-...\glue -3.33298
-...\hbox(4.65279+0.0)x0.0, glue set - 13.06fil, direction TLT
+...\hbox(4.65279+0.0)x0.0, glue set - 16.39297fil, direction TLT
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ....\hbox(4.65279+0.0)x13.06, glue set 8.05998fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 .....\mathon
 .....\OML/cmm/m/it/10 ?
 .....\mathoff
-...\glue 3.33298
+....\kern3.33298
 ...\hbox(7.5+2.5)x13.06, glue set 2.09fil, direction TLT
 ....\TU/lmr/m/n/10 B
 ....\TU/lmr/m/n/10 )
@@ -2560,10 +2539,9 @@ Package enumext Info: Answers in 'kam' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2893,10 +2871,9 @@ Package enumext Info: Answers in 'kan' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3173,10 +3150,9 @@ Package enumext Info: Answers in 'kao' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3398,10 +3374,9 @@ Package enumext Info: Answers in 'kap' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3635,10 +3610,9 @@ Package enumext Info: Answers in 'kaq' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3926,10 +3900,9 @@ Package enumext Info: Answers in 'kar' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -4052,15 +4025,14 @@ Package enumext Info: Answers in 'kar' (enumext): OK, items = answers.
 .....\hbox(7.5+2.5)x166.94351, shifted 31.77238, direction TLT
 ......\hbox(7.5+2.5)x166.94351, glue set 61.10527fil, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue -3.33298
-.......\hbox(4.65279+0.0)x0.0, glue set - 13.06fil, direction TLT
+.......\hbox(4.65279+0.0)x0.0, glue set - 16.39297fil, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
 ........\hbox(4.65279+0.0)x13.06, glue set 8.05998fil, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
 .........\mathon
 .........\OML/cmm/m/it/10 ?
 .........\mathoff
-.......\glue 3.33298
+........\kern3.33298
 .......\hbox(7.5+2.5)x13.06, glue set 1.045fil, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
 ........\TU/lmr/m/n/10 B
@@ -4171,10 +4143,9 @@ Package enumext Info: Answers in 'kas' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -4297,15 +4268,14 @@ Package enumext Info: Answers in 'kas' (enumext): OK, items = answers.
 .....\hbox(7.5+2.5)x166.94351, shifted 31.77238, direction TLT
 ......\hbox(7.5+2.5)x166.94351, glue set 61.10527fil, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue -3.33298
-.......\hbox(6.0+2.0)x0.0, glue set - 13.06fil, direction TLT
+.......\hbox(6.0+2.0)x0.0, glue set - 16.39297fil, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
 ........\hbox(6.0+2.0)x13.06, glue set 4.092fil, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
 .........\TU/lmr/m/n/8 [
 .........\TU/lmr/m/n/8 1
 .........\TU/lmr/m/n/8 ]
-.......\glue 3.33298
+........\kern3.33298
 .......\hbox(7.5+2.5)x13.06, glue set 1.045fil, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
 ........\TU/lmr/m/n/10 B
@@ -4453,10 +4423,9 @@ Package enumext Info: Answers in 'kat' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -4526,13 +4495,12 @@ Package enumext Info: Answers in 'kat' (enumext): OK, items = answers.
 ...\glue -13.06
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x13.06, glue set 2.09fill, direction TLT
-....\glue -3.33298
-....\hbox(4.66+0.0)x0.0, glue set - 13.06fil, direction TLT
+....\hbox(4.66+0.0)x0.0, glue set - 16.39297fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 .....\hbox(4.66+0.0)x13.06, glue set 8.06fil, direction TLT
 ......\TU/lmr/m/n/10 ∗
 ......\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 3.33298
+.....\kern3.33298
 ....\TU/lmr/m/n/10 B
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -4612,10 +4580,9 @@ Package enumext Info: Answers in 'kau' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -4685,14 +4652,13 @@ Package enumext Info: Answers in 'kau' (enumext): OK, items = answers.
 ...\glue -13.06
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x13.06, glue set 2.09fill, direction TLT
-....\glue -3.33298
-....\hbox(4.66+0.0)x0.0, glue set - 13.06fil, direction TLT
+....\hbox(4.66+0.0)x0.0, glue set - 16.39297fil, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 .....\hbox(4.66+0.0)x13.06, glue set 4.03fil, direction TLT
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 ......\TU/lmr/m/n/10 ∗
 ......\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 3.33298
+.....\kern3.33298
 ....\TU/lmr/m/n/10 B
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -4773,10 +4739,9 @@ Package enumext Info: Answers in 'kav' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -5167,10 +5132,9 @@ Package enumext Info: Answers in 'kaw' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill

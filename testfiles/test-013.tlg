@@ -62,10 +62,9 @@ TEST 1: [1] sin base-fix: el interior baja una linea
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 a
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -93,10 +92,9 @@ TEST 1: [1] sin base-fix: el interior baja una linea
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 b
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -200,10 +198,9 @@ TEST 2: [2] enumext dentro de enumerate estandar
 ...\glue -12.22
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 a
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -231,10 +228,9 @@ TEST 2: [2] enumext dentro de enumerate estandar
 ...\glue -12.22
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 b
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -326,10 +322,9 @@ TEST 3: [3] base-fix fuera de enumext* (se ignora)
 ...\glue -12.22
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 a
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -357,10 +352,9 @@ TEST 3: [3] base-fix fuera de enumext* (se ignora)
 ...\glue -12.22
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 b
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -481,10 +475,9 @@ TEST 4: [4] base-fix, una columna
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 a
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -512,10 +505,9 @@ TEST 4: [4] base-fix, una columna
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 b
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -648,10 +640,9 @@ TEST 5: [5] base-fix, dos columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 a
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -679,10 +670,9 @@ TEST 5: [5] base-fix, dos columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 b
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -712,10 +702,9 @@ TEST 5: [5] base-fix, dos columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 3.89fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 c
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -745,10 +734,9 @@ TEST 5: [5] base-fix, dos columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 d
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -891,10 +879,9 @@ TEST 6: [6] base-fix, tres columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 a
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -924,10 +911,9 @@ TEST 6: [6] base-fix, tres columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 b
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -957,10 +943,9 @@ TEST 6: [6] base-fix, tres columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 3.89fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 c
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -1095,10 +1080,9 @@ TEST 7: [7] base-fix con nosep en el interior
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 a
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -1126,10 +1110,9 @@ TEST 7: [7] base-fix con nosep en el interior
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 b
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -1259,10 +1242,9 @@ TEST 8: [8] base-fix, noitemsep en enumext*
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 a
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -1290,10 +1272,9 @@ TEST 8: [8] base-fix, noitemsep en enumext*
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 b
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -1425,10 +1406,9 @@ TEST 9: [9] base-fix, nosep en enumext*
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 a
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -1458,10 +1438,9 @@ TEST 9: [9] base-fix, nosep en enumext*
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 b
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -1596,10 +1575,9 @@ TEST 10: [10] base-fix, itemsep=10pt en enumext*
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 a
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -1627,10 +1605,9 @@ TEST 10: [10] base-fix, itemsep=10pt en enumext*
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 b
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -1763,10 +1740,9 @@ TEST 11: [11] base-fix, itemsep=10pt y dos columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 a
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -1796,10 +1772,9 @@ TEST 11: [11] base-fix, itemsep=10pt y dos columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 b
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -1934,10 +1909,9 @@ TEST 12: [12] base-fix, parsep=8pt en enumext*
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 a
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -1965,10 +1939,9 @@ TEST 12: [12] base-fix, parsep=8pt en enumext*
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 b
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -2101,10 +2074,9 @@ TEST 13: [13] base-fix, parsep=2pt y dos columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 a
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -2134,10 +2106,9 @@ TEST 13: [13] base-fix, parsep=2pt y dos columnas
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 b
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -2271,10 +2242,9 @@ TEST 14: [14] base-fix, parsep=0pt e itemsep=7pt
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 a
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -2302,10 +2272,9 @@ TEST 14: [14] base-fix, parsep=0pt e itemsep=7pt
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 b
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -2438,10 +2407,9 @@ TEST 15: [15] base-fix con tamano de letra grande
 ......\glue -14.36401
 ......\glue -3.33298
 ......\hbox(9.0+3.012)x14.36401, glue set 3.912fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/12 a
 .......\TU/lmr/m/n/12 )
 .......\glue 0.0 plus 1.0fill
@@ -2469,10 +2437,9 @@ TEST 15: [15] base-fix con tamano de letra grande
 ......\glue -14.36401
 ......\glue -3.33298
 ......\hbox(9.0+3.012)x14.36401, glue set 3.264fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/12 b
 .......\TU/lmr/m/n/12 )
 .......\glue 0.0 plus 1.0fill
@@ -2614,10 +2581,9 @@ TEST 16: [16] base-fix con mini-env en el interior
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 a
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -2645,10 +2611,9 @@ TEST 16: [16] base-fix con mini-env en el interior
 ........\glue -12.22
 ........\glue -3.33298
 ........\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.........\glue 0.0
 .........\hbox(0.0+0.0)x0.0, direction TLT
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
-.........\glue 0.0
+..........\kern0.0
 .........\TU/lmr/m/n/10 b
 .........\TU/lmr/m/n/10 )
 .........\glue 0.0 plus 1.0fill
@@ -2809,10 +2774,9 @@ TEST 17: [17] base-fix, dos listas en el mismo item
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 a
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -2844,10 +2808,9 @@ TEST 17: [17] base-fix, dos listas en el mismo item
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 a
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -2987,10 +2950,9 @@ TEST 18: [18] base-fix con texto antes del entorno
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 a
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill
@@ -3018,10 +2980,9 @@ TEST 18: [18] base-fix con texto antes del entorno
 ......\glue -12.22
 ......\glue -3.33298
 ......\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-.......\glue 0.0
 .......\hbox(0.0+0.0)x0.0, direction TLT
 ........\glue 0.0 plus 1.0fil minus 1.0fil
-.......\glue 0.0
+........\kern0.0
 .......\TU/lmr/m/n/10 b
 .......\TU/lmr/m/n/10 )
 .......\glue 0.0 plus 1.0fill

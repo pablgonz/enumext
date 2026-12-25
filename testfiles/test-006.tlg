@@ -51,10 +51,9 @@ TEST 1: [1] enumext con mini-env, despues de texto, modo vertical
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -82,10 +81,9 @@ TEST 1: [1] enumext con mini-env, despues de texto, modo vertical
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -113,10 +111,9 @@ TEST 1: [1] enumext con mini-env, despues de texto, modo vertical
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -237,10 +234,9 @@ TEST 2: [2] enumext con mini-env, despues de texto, modo horizontal
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -268,10 +264,9 @@ TEST 2: [2] enumext con mini-env, despues de texto, modo horizontal
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -299,10 +294,9 @@ TEST 2: [2] enumext con mini-env, despues de texto, modo horizontal
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -407,10 +401,9 @@ TEST 3: [3] enumext con mini-env, sin texto antes
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -438,10 +431,9 @@ TEST 3: [3] enumext con mini-env, sin texto antes
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -469,10 +461,9 @@ TEST 3: [3] enumext con mini-env, sin texto antes
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -593,10 +584,9 @@ TEST 4: [4] enumext con mini-env, topsep=0pt
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -624,10 +614,9 @@ TEST 4: [4] enumext con mini-env, topsep=0pt
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -655,10 +644,9 @@ TEST 4: [4] enumext con mini-env, topsep=0pt
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -778,10 +766,9 @@ TEST 5: [5] enumext con mini-env, nosep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -809,10 +796,9 @@ TEST 5: [5] enumext con mini-env, nosep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -840,10 +826,9 @@ TEST 5: [5] enumext con mini-env, nosep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -964,10 +949,9 @@ TEST 6: [6] enumext con mini-env, topsep e itemsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -995,10 +979,9 @@ TEST 6: [6] enumext con mini-env, topsep e itemsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -1026,10 +1009,9 @@ TEST 6: [6] enumext con mini-env, topsep e itemsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -1150,10 +1132,9 @@ TEST 7: [7] enumext con mini-env, partopsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -1181,10 +1162,9 @@ TEST 7: [7] enumext con mini-env, partopsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -1212,10 +1192,9 @@ TEST 7: [7] enumext con mini-env, partopsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -1336,10 +1315,9 @@ TEST 8: [8] enumext con mini-env, topsep con estiramiento
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -1367,10 +1345,9 @@ TEST 8: [8] enumext con mini-env, topsep con estiramiento
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -1398,10 +1375,9 @@ TEST 8: [8] enumext con mini-env, topsep con estiramiento
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -1522,10 +1498,9 @@ TEST 9: [9] enumext con mini-env, dos columnas
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.0)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 1
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1553,10 +1528,9 @@ TEST 9: [9] enumext con mini-env, dos columnas
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.0)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 2
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1584,10 +1558,9 @@ TEST 9: [9] enumext con mini-env, dos columnas
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.22)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 3
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1619,10 +1592,9 @@ TEST 9: [9] enumext con mini-env, dos columnas
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.77+0.0)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 4
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1657,10 +1629,9 @@ TEST 9: [9] enumext con mini-env, dos columnas
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.22)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 5
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1690,10 +1661,9 @@ TEST 9: [9] enumext con mini-env, dos columnas
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.22)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 6
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1815,10 +1785,9 @@ TEST 10: [10] enumext con mini-env, tres columnas y miniright*
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.0)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 1
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1846,10 +1815,9 @@ TEST 10: [10] enumext con mini-env, tres columnas y miniright*
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.0)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 2
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1879,10 +1847,9 @@ TEST 10: [10] enumext con mini-env, tres columnas y miniright*
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.22)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 3
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1912,10 +1879,9 @@ TEST 10: [10] enumext con mini-env, tres columnas y miniright*
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.77+0.0)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 4
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1952,10 +1918,9 @@ TEST 10: [10] enumext con mini-env, tres columnas y miniright*
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.22)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 5
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -1985,10 +1950,9 @@ TEST 10: [10] enumext con mini-env, tres columnas y miniright*
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.22)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 6
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -2109,10 +2073,9 @@ TEST 11: [11] enumext con mini-env, dos columnas y topsep=0pt
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.0)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 1
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -2140,10 +2103,9 @@ TEST 11: [11] enumext con mini-env, dos columnas y topsep=0pt
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.0)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 2
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -2171,10 +2133,9 @@ TEST 11: [11] enumext con mini-env, dos columnas y topsep=0pt
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.22)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 3
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -2206,10 +2167,9 @@ TEST 11: [11] enumext con mini-env, dos columnas y topsep=0pt
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.77+0.0)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 4
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -2244,10 +2204,9 @@ TEST 11: [11] enumext con mini-env, dos columnas y topsep=0pt
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.22)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 5
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -2277,10 +2236,9 @@ TEST 11: [11] enumext con mini-env, dos columnas y topsep=0pt
 .......\glue -7.78
 .......\glue -3.33298
 .......\hbox(6.66+0.22)x7.78, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 6
 ........\TU/lmr/m/n/10 .
 ........\glue 0.0 plus 1.0fill
@@ -2376,10 +2334,9 @@ TEST 12: [12] nivel 2 en modo vertical
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2423,10 +2380,9 @@ TEST 12: [12] nivel 2 en modo vertical
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 a
 ......\TU/lmr/m/n/10 )
@@ -2455,10 +2411,9 @@ TEST 12: [12] nivel 2 en modo vertical
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 b
 ......\TU/lmr/m/n/10 )
@@ -2487,10 +2442,9 @@ TEST 12: [12] nivel 2 en modo vertical
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.89fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 c
 ......\TU/lmr/m/n/10 )
@@ -2554,10 +2508,9 @@ TEST 12: [12] nivel 2 en modo vertical
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2627,10 +2580,9 @@ TEST 13: [13] nivel 2 en modo horizontal
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2674,10 +2626,9 @@ TEST 13: [13] nivel 2 en modo horizontal
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 a
 ......\TU/lmr/m/n/10 )
@@ -2706,10 +2657,9 @@ TEST 13: [13] nivel 2 en modo horizontal
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 b
 ......\TU/lmr/m/n/10 )
@@ -2738,10 +2688,9 @@ TEST 13: [13] nivel 2 en modo horizontal
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.89fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 c
 ......\TU/lmr/m/n/10 )
@@ -2805,10 +2754,9 @@ TEST 13: [13] nivel 2 en modo horizontal
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2878,10 +2826,9 @@ TEST 14: [14] nivel 2 al final del padre
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -2925,10 +2872,9 @@ TEST 14: [14] nivel 2 al final del padre
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 a
 ......\TU/lmr/m/n/10 )
@@ -2957,10 +2903,9 @@ TEST 14: [14] nivel 2 al final del padre
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 b
 ......\TU/lmr/m/n/10 )
@@ -2989,10 +2934,9 @@ TEST 14: [14] nivel 2 al final del padre
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.89fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 c
 ......\TU/lmr/m/n/10 )
@@ -3091,10 +3035,9 @@ TEST 15: [15] nivel 3
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3128,10 +3071,9 @@ TEST 15: [15] nivel 3
 ...\glue -16.11
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 (
 ....\TU/lmr/m/n/10 a
 ....\TU/lmr/m/n/10 )
@@ -3177,10 +3119,9 @@ TEST 15: [15] nivel 3
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(6.57+0.0)x16.4, glue set 10.84fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 i
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -3208,10 +3149,9 @@ TEST 15: [15] nivel 3
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(6.57+0.0)x16.4, glue set 8.06fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 i
 ......\TU/lmr/m/n/10 i
 ......\TU/lmr/m/n/10 .
@@ -3240,10 +3180,9 @@ TEST 15: [15] nivel 3
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(6.57+0.0)x16.4, glue set 5.28fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 i
 ......\TU/lmr/m/n/10 i
 ......\TU/lmr/m/n/10 i
@@ -3351,10 +3290,9 @@ TEST 16: [16] nivel 2 con dos columnas
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3397,10 +3335,9 @@ TEST 16: [16] nivel 2 con dos columnas
 .......\glue -16.11
 .......\glue -3.33298
 .......\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 (
 ........\TU/lmr/m/n/10 a
 ........\TU/lmr/m/n/10 )
@@ -3429,10 +3366,9 @@ TEST 16: [16] nivel 2 con dos columnas
 .......\glue -16.11
 .......\glue -3.33298
 .......\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 (
 ........\TU/lmr/m/n/10 b
 ........\TU/lmr/m/n/10 )
@@ -3463,10 +3399,9 @@ TEST 16: [16] nivel 2 con dos columnas
 .......\glue -16.11
 .......\glue -3.33298
 .......\hbox(7.5+2.5)x16.11, glue set 3.89fill, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 (
 ........\TU/lmr/m/n/10 c
 ........\TU/lmr/m/n/10 )
@@ -3497,10 +3432,9 @@ TEST 16: [16] nivel 2 con dos columnas
 .......\glue -16.11
 .......\glue -3.33298
 .......\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-........\glue 0.0
 ........\hbox(0.0+0.0)x0.0, direction TLT
 .........\glue 0.0 plus 1.0fil minus 1.0fil
-........\glue 0.0
+.........\kern0.0
 ........\TU/lmr/m/n/10 (
 ........\TU/lmr/m/n/10 d
 ........\TU/lmr/m/n/10 )
@@ -3607,10 +3541,9 @@ TEST 17: [17] nivel 2 con topsep=0pt y partopsep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -3654,10 +3587,9 @@ TEST 17: [17] nivel 2 con topsep=0pt y partopsep
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 a
 ......\TU/lmr/m/n/10 )
@@ -3686,10 +3618,9 @@ TEST 17: [17] nivel 2 con topsep=0pt y partopsep
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 b
 ......\TU/lmr/m/n/10 )
@@ -3718,10 +3649,9 @@ TEST 17: [17] nivel 2 con topsep=0pt y partopsep
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.89fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 c
 ......\TU/lmr/m/n/10 )
@@ -3850,10 +3780,9 @@ Package enumext Warning: Missing '\miniright' on line ....
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -3881,10 +3810,9 @@ Package enumext Warning: Missing '\miniright' on line ....
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -3912,10 +3840,9 @@ Package enumext Warning: Missing '\miniright' on line ....
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -4000,10 +3927,9 @@ Package enumext Info: Answers in 'kva' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -4228,10 +4154,9 @@ Package enumext Info: Answers in 'kva' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -4314,10 +4239,9 @@ Package enumext Info: Answers in 'kvb' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -4542,10 +4466,9 @@ Package enumext Info: Answers in 'kvb' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -4628,10 +4551,9 @@ Package enumext Info: Answers in 'kvc' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -4858,10 +4780,9 @@ Package enumext Info: Answers in 'kvc' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -4944,10 +4865,9 @@ Package enumext Info: Answers in 'kvd' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -5169,10 +5089,9 @@ Package enumext Info: Answers in 'kvd' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -5255,10 +5174,9 @@ Package enumext Info: Answers in 'kve' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -5483,10 +5401,9 @@ Package enumext Info: Answers in 'kve' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -5569,10 +5486,9 @@ Package enumext Info: Answers in 'kvf' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -5797,10 +5713,9 @@ Package enumext Info: Answers in 'kvf' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -5911,10 +5826,9 @@ Package enumext Info: Answers in 'kvg' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -6146,10 +6060,9 @@ Package enumext Info: Answers in 'kvg' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -6362,10 +6275,9 @@ Package enumext Info: Answers in 'kvh' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -6622,10 +6534,9 @@ Package enumext Info: Answers in 'kvh' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -6710,10 +6621,9 @@ Package enumext Info: Answers in 'kvi' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -8511,10 +8421,9 @@ TEST 36: [36] enumext* con mini-right, anidado en modo vertical
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -8705,10 +8614,9 @@ TEST 36: [36] enumext* con mini-right, anidado en modo vertical
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -8778,10 +8686,9 @@ TEST 37: [37] enumext* con mini-right, anidado en modo horizontal
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -8972,10 +8879,9 @@ TEST 37: [37] enumext* con mini-right, anidado en modo horizontal
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -9045,10 +8951,9 @@ TEST 38: [38] enumext* con mini-right, anidado con topsep=0pt
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -9236,10 +9141,9 @@ TEST 38: [38] enumext* con mini-right, anidado con topsep=0pt
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -9722,10 +9626,9 @@ Package enumext Info: Answers in 'kwa' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -9951,10 +9854,9 @@ Package enumext Info: Answers in 'kwa' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -10037,10 +9939,9 @@ Package enumext Info: Answers in 'kwb' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -10265,10 +10166,9 @@ Package enumext Info: Answers in 'kwb' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -10351,10 +10251,9 @@ Package enumext Info: Answers in 'kwc' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -10576,10 +10475,9 @@ Package enumext Info: Answers in 'kwc' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -10662,10 +10560,9 @@ Package enumext Info: Answers in 'kwd' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -10887,10 +10784,9 @@ Package enumext Info: Answers in 'kwd' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -10973,10 +10869,9 @@ Package enumext Info: Answers in 'kwe' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -11201,10 +11096,9 @@ Package enumext Info: Answers in 'kwe' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -11287,10 +11181,9 @@ Package enumext Info: Answers in 'kwf' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -11515,10 +11408,9 @@ Package enumext Info: Answers in 'kwf' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -11601,10 +11493,9 @@ Package enumext Info: Answers in 'kwg' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -11829,10 +11720,9 @@ Package enumext Info: Answers in 'kwg' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -11915,10 +11805,9 @@ Package enumext Info: Answers in 'kwh' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -12131,10 +12020,9 @@ Package enumext Info: Answers in 'kwh' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -12222,10 +12110,9 @@ TEST 49: [49] multicols sin minipage: enumext, dos columnas
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12253,10 +12140,9 @@ TEST 49: [49] multicols sin minipage: enumext, dos columnas
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12284,10 +12170,9 @@ TEST 49: [49] multicols sin minipage: enumext, dos columnas
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12319,10 +12204,9 @@ TEST 49: [49] multicols sin minipage: enumext, dos columnas
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.77+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 4
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12357,10 +12241,9 @@ TEST 49: [49] multicols sin minipage: enumext, dos columnas
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 5
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12390,10 +12273,9 @@ TEST 49: [49] multicols sin minipage: enumext, dos columnas
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 6
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12476,10 +12358,9 @@ TEST 50: [50] multicols sin minipage: enumext, tres columnas, modo horizontal
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12507,10 +12388,9 @@ TEST 50: [50] multicols sin minipage: enumext, tres columnas, modo horizontal
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12540,10 +12420,9 @@ TEST 50: [50] multicols sin minipage: enumext, tres columnas, modo horizontal
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12573,10 +12452,9 @@ TEST 50: [50] multicols sin minipage: enumext, tres columnas, modo horizontal
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.77+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 4
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12613,10 +12491,9 @@ TEST 50: [50] multicols sin minipage: enumext, tres columnas, modo horizontal
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 5
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12646,10 +12523,9 @@ TEST 50: [50] multicols sin minipage: enumext, tres columnas, modo horizontal
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 6
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12732,10 +12608,9 @@ TEST 51: [51] multicols sin minipage: enumext, dos columnas y topsep=0pt
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12763,10 +12638,9 @@ TEST 51: [51] multicols sin minipage: enumext, dos columnas y topsep=0pt
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12794,10 +12668,9 @@ TEST 51: [51] multicols sin minipage: enumext, dos columnas y topsep=0pt
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12829,10 +12702,9 @@ TEST 51: [51] multicols sin minipage: enumext, dos columnas y topsep=0pt
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.77+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 4
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12867,10 +12739,9 @@ TEST 51: [51] multicols sin minipage: enumext, dos columnas y topsep=0pt
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 5
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12900,10 +12771,9 @@ TEST 51: [51] multicols sin minipage: enumext, dos columnas y topsep=0pt
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 6
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -12987,10 +12857,9 @@ TEST 52: [52] multicols sin minipage: enumext, dos columnas y nosep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13018,10 +12887,9 @@ TEST 52: [52] multicols sin minipage: enumext, dos columnas y nosep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13049,10 +12917,9 @@ TEST 52: [52] multicols sin minipage: enumext, dos columnas y nosep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13084,10 +12951,9 @@ TEST 52: [52] multicols sin minipage: enumext, dos columnas y nosep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.77+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 4
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13122,10 +12988,9 @@ TEST 52: [52] multicols sin minipage: enumext, dos columnas y nosep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 5
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13155,10 +13020,9 @@ TEST 52: [52] multicols sin minipage: enumext, dos columnas y nosep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 6
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13242,10 +13106,9 @@ TEST 53: [53] multicols sin minipage: enumext, dos columnas y partopsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13273,10 +13136,9 @@ TEST 53: [53] multicols sin minipage: enumext, dos columnas y partopsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13304,10 +13166,9 @@ TEST 53: [53] multicols sin minipage: enumext, dos columnas y partopsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13339,10 +13200,9 @@ TEST 53: [53] multicols sin minipage: enumext, dos columnas y partopsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.77+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 4
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13377,10 +13237,9 @@ TEST 53: [53] multicols sin minipage: enumext, dos columnas y partopsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 5
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13410,10 +13269,9 @@ TEST 53: [53] multicols sin minipage: enumext, dos columnas y partopsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 6
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13496,10 +13354,9 @@ TEST 54: [54] multicols sin minipage: enumext, dos columnas e itemsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13527,10 +13384,9 @@ TEST 54: [54] multicols sin minipage: enumext, dos columnas e itemsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13558,10 +13414,9 @@ TEST 54: [54] multicols sin minipage: enumext, dos columnas e itemsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13593,10 +13448,9 @@ TEST 54: [54] multicols sin minipage: enumext, dos columnas e itemsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.77+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 4
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13631,10 +13485,9 @@ TEST 54: [54] multicols sin minipage: enumext, dos columnas e itemsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 5
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13664,10 +13517,9 @@ TEST 54: [54] multicols sin minipage: enumext, dos columnas e itemsep
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.22)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 6
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -13733,10 +13585,9 @@ TEST 55: [55] multicols sin minipage: enumext nivel 2, dos columnas
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -13769,10 +13620,9 @@ TEST 55: [55] multicols sin minipage: enumext nivel 2, dos columnas
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 a
 ......\TU/lmr/m/n/10 )
@@ -13801,10 +13651,9 @@ TEST 55: [55] multicols sin minipage: enumext nivel 2, dos columnas
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 b
 ......\TU/lmr/m/n/10 )
@@ -13835,10 +13684,9 @@ TEST 55: [55] multicols sin minipage: enumext nivel 2, dos columnas
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.89fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 c
 ......\TU/lmr/m/n/10 )
@@ -13869,10 +13717,9 @@ TEST 55: [55] multicols sin minipage: enumext nivel 2, dos columnas
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 d
 ......\TU/lmr/m/n/10 )
@@ -13914,10 +13761,9 @@ TEST 55: [55] multicols sin minipage: enumext nivel 2, dos columnas
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -13987,10 +13833,9 @@ TEST 56: [56] multicols sin minipage: enumext nivel 2, dos columnas y topsep=0pt
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -14023,10 +13868,9 @@ TEST 56: [56] multicols sin minipage: enumext nivel 2, dos columnas y topsep=0pt
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 a
 ......\TU/lmr/m/n/10 )
@@ -14055,10 +13899,9 @@ TEST 56: [56] multicols sin minipage: enumext nivel 2, dos columnas y topsep=0pt
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 b
 ......\TU/lmr/m/n/10 )
@@ -14089,10 +13932,9 @@ TEST 56: [56] multicols sin minipage: enumext nivel 2, dos columnas y topsep=0pt
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.89fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 c
 ......\TU/lmr/m/n/10 )
@@ -14123,10 +13965,9 @@ TEST 56: [56] multicols sin minipage: enumext nivel 2, dos columnas y topsep=0pt
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 d
 ......\TU/lmr/m/n/10 )
@@ -14170,10 +14011,9 @@ TEST 56: [56] multicols sin minipage: enumext nivel 2, dos columnas y topsep=0pt
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -14243,10 +14083,9 @@ TEST 57: [57] multicols sin minipage: enumext nivel 2, tres columnas e itemsep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -14279,10 +14118,9 @@ TEST 57: [57] multicols sin minipage: enumext nivel 2, tres columnas e itemsep
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 a
 ......\TU/lmr/m/n/10 )
@@ -14311,10 +14149,9 @@ TEST 57: [57] multicols sin minipage: enumext nivel 2, tres columnas e itemsep
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 b
 ......\TU/lmr/m/n/10 )
@@ -14345,10 +14182,9 @@ TEST 57: [57] multicols sin minipage: enumext nivel 2, tres columnas e itemsep
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 3.89fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 c
 ......\TU/lmr/m/n/10 )
@@ -14379,10 +14215,9 @@ TEST 57: [57] multicols sin minipage: enumext nivel 2, tres columnas e itemsep
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 (
 ......\TU/lmr/m/n/10 d
 ......\TU/lmr/m/n/10 )
@@ -14430,10 +14265,9 @@ TEST 57: [57] multicols sin minipage: enumext nivel 2, tres columnas e itemsep
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -14516,10 +14350,9 @@ Package enumext Info: Answers in 'kxa' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -14707,10 +14540,9 @@ Package enumext Info: Answers in 'kxa' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -14793,10 +14625,9 @@ Package enumext Info: Answers in 'kxb' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -14994,10 +14825,9 @@ Package enumext Info: Answers in 'kxb' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -15080,10 +14910,9 @@ Package enumext Info: Answers in 'kxc' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -15273,10 +15102,9 @@ Package enumext Info: Answers in 'kxc' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -15359,10 +15187,9 @@ Package enumext Info: Answers in 'kxd' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -15550,10 +15377,9 @@ Package enumext Info: Answers in 'kxd' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -15641,10 +15467,9 @@ TEST 62: [62] enumext de referencia, modo vertical
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -15672,10 +15497,9 @@ TEST 62: [62] enumext de referencia, modo vertical
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -15703,10 +15527,9 @@ TEST 62: [62] enumext de referencia, modo vertical
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.22)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 3
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -15769,10 +15592,9 @@ TEST 63: [63] enumext de referencia, nivel 2
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -15805,10 +15627,9 @@ TEST 63: [63] enumext de referencia, nivel 2
 ...\glue -16.11
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 (
 ....\TU/lmr/m/n/10 a
 ....\TU/lmr/m/n/10 )
@@ -15837,10 +15658,9 @@ TEST 63: [63] enumext de referencia, nivel 2
 ...\glue -16.11
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x16.11, glue set 2.77fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 (
 ....\TU/lmr/m/n/10 b
 ....\TU/lmr/m/n/10 )
@@ -15869,10 +15689,9 @@ TEST 63: [63] enumext de referencia, nivel 2
 ...\glue -16.11
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x16.11, glue set 3.89fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 (
 ....\TU/lmr/m/n/10 c
 ....\TU/lmr/m/n/10 )
@@ -15907,10 +15726,9 @@ TEST 63: [63] enumext de referencia, nivel 2
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -16159,10 +15977,9 @@ Package enumext Info: Answers in 'ky' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -16316,10 +16133,9 @@ Package enumext Info: Answers in 'ky' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -16418,10 +16234,9 @@ TEST 66: [66] enumext con mini-env, \string \miniright y una macro al final
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -16449,10 +16264,9 @@ TEST 66: [66] enumext con mini-env, \string \miniright y una macro al final
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -16566,10 +16380,9 @@ TEST 67: [67] enumext con mini-env, texto y macro al final
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -16597,10 +16410,9 @@ TEST 67: [67] enumext con mini-env, texto y macro al final
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(6.66+0.0)x7.78, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fill
@@ -16880,10 +16692,9 @@ Package enumext Info: Answers in 'kza' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -17039,10 +16850,9 @@ Package enumext Info: Answers in 'kza' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -17125,10 +16935,9 @@ Package enumext Info: Answers in 'kzb' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -17317,10 +17126,9 @@ Package enumext Info: Answers in 'kzb' (enumext): NOT OK, items > answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill

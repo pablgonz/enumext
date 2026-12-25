@@ -23,10 +23,9 @@ TEST 1: [1] enumext con fnsymbol*
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(4.66+0.0)x8.88, glue set 3.88fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 ∗
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -53,10 +52,9 @@ TEST 1: [1] enumext con fnsymbol*
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(7.05+2.16)x8.88, glue set 4.44fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 †
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -83,10 +81,9 @@ TEST 1: [1] enumext con fnsymbol*
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(7.05+2.05)x8.88, glue set 4.44fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 ‡
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -127,10 +124,9 @@ TEST 2: [2] enumext con fnsymbol* y labelwidth explicito
 ...\glue -56.9055
 ...\glue -3.33298
 ...\hbox(4.66+0.0)x56.9055, glue set 51.9055fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 ∗
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -157,10 +153,9 @@ TEST 2: [2] enumext con fnsymbol* y labelwidth explicito
 ...\glue -56.9055
 ...\glue -3.33298
 ...\hbox(7.05+2.16)x56.9055, glue set 52.4655fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 †
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -199,10 +194,9 @@ TEST 3: [3] enumext anidado con fnsymbol*
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(4.66+0.0)x8.88, glue set 3.88fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 ∗
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -231,10 +225,9 @@ TEST 3: [3] enumext anidado con fnsymbol*
 ...\glue -12.77
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x12.77, glue set 3.88fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 ∗
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -260,10 +253,9 @@ TEST 3: [3] enumext anidado con fnsymbol*
 ...\glue -12.77
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x12.77, glue set 4.44fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 †
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -293,10 +285,9 @@ TEST 3: [3] enumext anidado con fnsymbol*
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(7.05+2.16)x8.88, glue set 4.44fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 †
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -490,10 +481,9 @@ Package enumext Info: Answers in 'fnk' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -612,10 +602,9 @@ Package enumext Info: Answers in 'fnk' (enumext): OK, items = answers.
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -664,10 +653,9 @@ TEST 6: [8] enumext con fnsymbol* y start
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(7.05+2.05)x8.88, glue set 4.44fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 ‡
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -694,10 +682,9 @@ TEST 6: [8] enumext con fnsymbol* y start
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(7.15+2.15)x8.88, glue set 4.04001fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 ^^a7
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -736,10 +723,9 @@ TEST 7: [9] enumext con fnsymbol* y widest entero
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(4.66+0.0)x8.88, glue set 3.88fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 ∗
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -766,10 +752,9 @@ TEST 7: [9] enumext con fnsymbol* y widest entero
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(7.05+2.16)x8.88, glue set 4.44fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 †
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -963,10 +948,9 @@ Package enumext Info: Answers in 'fns' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1110,10 +1094,9 @@ Package enumext Info: Answers in 'fns' (enumext): OK, items = answers.
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1161,10 +1144,9 @@ TEST 10: [12] ref distinto de label con fnsymbol*
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(4.66+0.0)x8.88, glue set 3.88fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 ∗
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -1193,10 +1175,9 @@ TEST 10: [12] ref distinto de label con fnsymbol*
 ...\glue -8.88
 ...\glue -3.33298
 ...\hbox(7.05+2.16)x8.88, glue set 4.44fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 †
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -1237,10 +1218,9 @@ TEST 11: [13] ref con fnsymbol*
 ...\glue -5.0
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x5.0, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -1269,10 +1249,9 @@ TEST 11: [13] ref con fnsymbol*
 ...\glue -5.0
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x5.0, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 2
 ....\glue 0.0 plus 1.0fill
 ...\glue 3.33298
@@ -1315,10 +1294,9 @@ TEST 12: [6] enumext con estilo propio
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.55+0.0)x8.53, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/bx/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1346,10 +1324,9 @@ TEST 12: [6] enumext con estilo propio
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.55+0.0)x8.53, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/bx/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1389,10 +1366,9 @@ TEST 13: [7] estilos de paquete siguen igual
 ...\glue -12.22
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x12.22, glue set 3.33fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 a
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -1420,10 +1396,9 @@ TEST 13: [7] estilos de paquete siguen igual
 ...\glue -12.22
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x12.22, glue set 2.77fill, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 b
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fill
@@ -1464,10 +1439,9 @@ TEST 14: [14] enumext con vowel* y start*
 ...\glue -9.45
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x10.0, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
 ....\TU/lmr/m/n/10 i
 ....\TU/lmr/m/n/10 )
@@ -1496,10 +1470,9 @@ TEST 14: [14] enumext con vowel* y start*
 ...\glue -9.45
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x12.22, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
 ....\TU/lmr/m/n/10 o
 ....\TU/lmr/m/n/10 )
@@ -1540,10 +1513,9 @@ TEST 15: [15] enumext con vowel* y widest de la lista
 ...\glue -11.66
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x12.22, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
 ....\TU/lmr/m/n/10 a
 ....\TU/lmr/m/n/10 )
@@ -1572,10 +1544,9 @@ TEST 15: [15] enumext con vowel* y widest de la lista
 ...\glue -11.66
 ...\glue -3.33298
 ...\hbox(7.5+2.5)x11.66, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
 ....\TU/lmr/m/n/10 e
 ....\TU/lmr/m/n/10 )
@@ -1745,10 +1716,9 @@ Package enumext Info: Answers in 'vow' (enumext): OK, items = answers.
 ...\glue -7.78
 ...\glue -3.33298
 ...\hbox(6.66+0.0)x7.78, direction TLT
-....\glue 0.0
 ....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 0.0 plus 1.0fil minus 1.0fil
-....\glue 0.0
+.....\kern0.0
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fill
@@ -1896,10 +1866,9 @@ Package enumext Info: Answers in 'vow' (enumext): OK, items = answers.
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill

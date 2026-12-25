@@ -24,10 +24,9 @@ TEST 1: [A0] enumext
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -57,10 +56,9 @@ TEST 1: [A0] enumext
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -70,10 +68,9 @@ TEST 1: [A0] enumext
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -104,10 +101,9 @@ TEST 1: [A0] enumext
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -118,10 +114,9 @@ TEST 1: [A0] enumext
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -166,10 +161,9 @@ TEST 2: [A1] keyans
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -299,10 +293,9 @@ l. ......enumext*}{\PRINTBOXSTAR{1}{lks}\showbox1 }
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -332,10 +325,9 @@ l. ......enumext*}{\PRINTBOXSTAR{1}{lks}\showbox1 }
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -345,10 +337,9 @@ l. ......enumext*}{\PRINTBOXSTAR{1}{lks}\showbox1 }
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -379,10 +370,9 @@ l. ......enumext*}{\PRINTBOXSTAR{1}{lks}\showbox1 }
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -393,10 +383,9 @@ l. ......enumext*}{\PRINTBOXSTAR{1}{lks}\showbox1 }
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -438,10 +427,9 @@ l. ......1}{\setenumext[enumext,1]{labelwidth=3cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -567,10 +555,9 @@ l. ......1}{\setenumext[enumext,1]{labelwidth=3cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -600,10 +587,9 @@ l. ......1}{\setenumext[enumext,1]{labelwidth=3cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -613,10 +599,9 @@ l. ......1}{\setenumext[enumext,1]{labelwidth=3cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -647,10 +632,9 @@ l. ......1}{\setenumext[enumext,1]{labelwidth=3cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -661,10 +645,9 @@ l. ......1}{\setenumext[enumext,1]{labelwidth=3cm}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -706,10 +689,9 @@ l. ......{B2}{\setenumext[enumext,1]{labelsep=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -835,10 +817,9 @@ l. ......{B2}{\setenumext[enumext,1]{labelsep=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -868,10 +849,9 @@ l. ......{B2}{\setenumext[enumext,1]{labelsep=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -881,10 +861,9 @@ l. ......{B2}{\setenumext[enumext,1]{labelsep=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -915,10 +894,9 @@ l. ......{B2}{\setenumext[enumext,1]{labelsep=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -929,10 +907,9 @@ l. ......{B2}{\setenumext[enumext,1]{labelsep=1cm}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -974,10 +951,9 @@ l. ......3}{\setenumext[enumext,1]{itemindent=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1103,10 +1079,9 @@ l. ......3}{\setenumext[enumext,1]{itemindent=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1136,10 +1111,9 @@ l. ......3}{\setenumext[enumext,1]{itemindent=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1149,10 +1123,9 @@ l. ......3}{\setenumext[enumext,1]{itemindent=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -1183,10 +1156,9 @@ l. ......3}{\setenumext[enumext,1]{itemindent=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -1197,10 +1169,9 @@ l. ......3}{\setenumext[enumext,1]{itemindent=1cm}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1242,10 +1213,9 @@ l. ......}{\setenumext[enumext,1]{list-offset=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1371,10 +1341,9 @@ l. ......}{\setenumext[enumext,1]{list-offset=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1404,10 +1373,9 @@ l. ......}{\setenumext[enumext,1]{list-offset=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1417,10 +1385,9 @@ l. ......}{\setenumext[enumext,1]{list-offset=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -1451,10 +1418,9 @@ l. ......}{\setenumext[enumext,1]{list-offset=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -1465,10 +1431,9 @@ l. ......}{\setenumext[enumext,1]{list-offset=1cm}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1510,10 +1475,9 @@ l. ......}{\setenumext[enumext,1]{rightmargin=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1639,10 +1603,9 @@ l. ......}{\setenumext[enumext,1]{rightmargin=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1672,10 +1635,9 @@ l. ......}{\setenumext[enumext,1]{rightmargin=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1685,10 +1647,9 @@ l. ......}{\setenumext[enumext,1]{rightmargin=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -1719,10 +1680,9 @@ l. ......}{\setenumext[enumext,1]{rightmargin=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -1733,10 +1693,9 @@ l. ......}{\setenumext[enumext,1]{rightmargin=1cm}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1778,10 +1737,9 @@ l. ......\setenumext[enumext,1]{listparindent=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1907,10 +1865,9 @@ l. ......\setenumext[enumext,1]{listparindent=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1940,10 +1897,9 @@ l. ......\setenumext[enumext,1]{listparindent=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -1953,10 +1909,9 @@ l. ......\setenumext[enumext,1]{listparindent=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -1987,10 +1942,9 @@ l. ......\setenumext[enumext,1]{listparindent=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -2001,10 +1955,9 @@ l. ......\setenumext[enumext,1]{listparindent=1cm}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2046,10 +1999,9 @@ l. ......7}{\setenumext[enumext,1]{label=\roman*.}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2175,10 +2127,9 @@ l. ......7}{\setenumext[enumext,1]{label=\roman*.}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2208,10 +2159,9 @@ l. ......7}{\setenumext[enumext,1]{label=\roman*.}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2221,10 +2171,9 @@ l. ......7}{\setenumext[enumext,1]{label=\roman*.}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -2255,10 +2204,9 @@ l. ......7}{\setenumext[enumext,1]{label=\roman*.}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -2269,10 +2217,9 @@ l. ......7}{\setenumext[enumext,1]{label=\roman*.}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2314,10 +2261,9 @@ l. ......t,1]{topsep=1cm, itemsep=1cm, parsep=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2443,10 +2389,9 @@ l. ......t,1]{topsep=1cm, itemsep=1cm, parsep=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2476,10 +2421,9 @@ l. ......t,1]{topsep=1cm, itemsep=1cm, parsep=1cm}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2489,10 +2433,9 @@ l. ......t,1]{topsep=1cm, itemsep=1cm, parsep=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -2523,10 +2466,9 @@ l. ......t,1]{topsep=1cm, itemsep=1cm, parsep=1cm}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -2537,10 +2479,9 @@ l. ......t,1]{topsep=1cm, itemsep=1cm, parsep=1cm}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2582,10 +2523,9 @@ l. ...\LEAK{B9}{\setenumext[enumext,1]{columns=3}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2711,10 +2651,9 @@ l. ...\LEAK{B9}{\setenumext[enumext,1]{columns=3}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2744,10 +2683,9 @@ l. ...\LEAK{B9}{\setenumext[enumext,1]{columns=3}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2757,10 +2695,9 @@ l. ...\LEAK{B9}{\setenumext[enumext,1]{columns=3}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -2791,10 +2728,9 @@ l. ...\LEAK{B9}{\setenumext[enumext,1]{columns=3}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -2805,10 +2741,9 @@ l. ...\LEAK{B9}{\setenumext[enumext,1]{columns=3}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2850,10 +2785,9 @@ l. ......t,1]{align=right, wrap-label=\textbf{#1}}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -2979,10 +2913,9 @@ l. ......t,1]{align=right, wrap-label=\textbf{#1}}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3012,10 +2945,9 @@ l. ......t,1]{align=right, wrap-label=\textbf{#1}}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3025,10 +2957,9 @@ l. ......t,1]{align=right, wrap-label=\textbf{#1}}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -3059,10 +2990,9 @@ l. ......t,1]{align=right, wrap-label=\textbf{#1}}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -3073,10 +3003,9 @@ l. ......t,1]{align=right, wrap-label=\textbf{#1}}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3118,10 +3047,9 @@ l. ......enumext,2]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3247,10 +3175,9 @@ l. ......enumext,2]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3280,10 +3207,9 @@ l. ......enumext,2]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3293,10 +3219,9 @@ l. ......enumext,2]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -3327,10 +3252,9 @@ l. ......enumext,2]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -3341,10 +3265,9 @@ l. ......enumext,2]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3386,10 +3309,9 @@ l. ......numext,3]{labelwidth=3cm, label=\Roman*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3515,10 +3437,9 @@ l. ......numext,3]{labelwidth=3cm, label=\Roman*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3548,10 +3469,9 @@ l. ......numext,3]{labelwidth=3cm, label=\Roman*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3561,10 +3481,9 @@ l. ......numext,3]{labelwidth=3cm, label=\Roman*)}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -3595,10 +3514,9 @@ l. ......numext,3]{labelwidth=3cm, label=\Roman*)}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -3609,10 +3527,9 @@ l. ......numext,3]{labelwidth=3cm, label=\Roman*)}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3654,10 +3571,9 @@ l. ......[enumext*]{labelwidth=3cm, label=\alph*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3783,10 +3699,9 @@ l. ......[enumext*]{labelwidth=3cm, label=\alph*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3816,10 +3731,9 @@ l. ......[enumext*]{labelwidth=3cm, label=\alph*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3829,10 +3743,9 @@ l. ......[enumext*]{labelwidth=3cm, label=\alph*)}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -3863,10 +3776,9 @@ l. ......[enumext*]{labelwidth=3cm, label=\alph*)}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -3877,10 +3789,9 @@ l. ......[enumext*]{labelwidth=3cm, label=\alph*)}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -3922,10 +3833,9 @@ l. ......xt[keyans]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -4051,10 +3961,9 @@ l. ......xt[keyans]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -4084,10 +3993,9 @@ l. ......xt[keyans]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 2
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -4097,10 +4005,9 @@ l. ......xt[keyans]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 4.28398fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 a
 ......\TU/lmr/m/n/9 )
@@ -4131,10 +4038,9 @@ l. ......xt[keyans]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -16.11
 .....\glue -3.33298
 .....\hbox(6.75+2.241)x16.11, glue set 3.77098fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 (
 ......\TU/lmr/m/n/9 b
 ......\TU/lmr/m/n/9 )
@@ -4145,10 +4051,9 @@ l. ......xt[keyans]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -16.4
 .....\glue -3.33298
 .....\hbox(5.913+0.0)x16.4, glue set 11.25198fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 i
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill
@@ -4190,10 +4095,9 @@ l. ......t[keyans*]{labelwidth=3cm, label=\Alph*)}}
 .....\glue -7.78
 .....\glue -3.33298
 .....\hbox(5.994+0.0)x7.78, glue set 0.57999fill, direction TLT
-......\glue 0.0
 ......\hbox(0.0+0.0)x0.0, direction TLT
 .......\glue 0.0 plus 1.0fil minus 1.0fil
-......\glue 0.0
+.......\kern0.0
 ......\TU/lmr/m/n/9 1
 ......\TU/lmr/m/n/9 .
 ......\glue 0.0 plus 1.0fill

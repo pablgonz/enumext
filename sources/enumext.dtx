@@ -10306,15 +10306,14 @@ all the worksheets are as follows:
 \cs_new_protected:Nn \@@_print_keyans_box:NN
   {
     \mode_leave_vertical:
-    \skip_horizontal:n { -\dim_use:N #2 }
     \hbox_overlap_left:n
       {
         \makebox[ \dim_use:N #1 ][ \l_@@_mark_position_str ]
           {
             \tl_use:N \l_@@_mark_answer_sym_tl
           }
+        \tex_kern:D \dim_use:N #2
       }
-    \skip_horizontal:n { \dim_use:N #2 }
   }
 \cs_generate_variant:Nn \@@_print_keyans_box:NN { cc }
 %    \end{macrocode}
@@ -11757,11 +11756,12 @@ all the worksheets are as follows:
     \tl_if_empty:cF { l_@@_item_symbol_ \@@_level: _tl }
       {
         \mode_leave_vertical:
-        \skip_horizontal:n { -\dim_use:c { l_@@_item_symbol_sep_
-          \@@_level: _dim } }
-        \hbox_overlap_left:n { \g_@@_item_symbol_aux_tl }
-        \skip_horizontal:n { \dim_use:c { l_@@_item_symbol_sep_
-          \@@_level: _dim } }
+        \hbox_overlap_left:n
+          {
+            \g_@@_item_symbol_aux_tl
+            \tex_kern:D
+              \dim_use:c { l_@@_item_symbol_sep_ \@@_level: _dim }
+          }
       }
   }
 %    \end{macrocode}
@@ -15164,9 +15164,11 @@ all the worksheets are as follows:
               \g_@@_item_symbol_aux_vii_tl \l_@@_item_symbol_vii_tl
           }
         \mode_leave_vertical:
-        \skip_horizontal:n { -\l_@@_item_symbol_sep_vii_dim }
-        \hbox_overlap_left:n { \g_@@_item_symbol_aux_vii_tl }
-        \skip_horizontal:N \l_@@_item_symbol_sep_vii_dim
+        \hbox_overlap_left:n
+          {
+            \g_@@_item_symbol_aux_vii_tl
+            \tex_kern:D \l_@@_item_symbol_sep_vii_dim
+          }
         \tl_gclear:N \g_@@_item_symbol_aux_vii_tl
       }
     \makebox[ \l_@@_labelwidth_vii_dim ][ \l_@@_align_label_vii_str ]
