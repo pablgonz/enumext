@@ -1769,9 +1769,13 @@
 %
 % The \mymeta{keys} of the optional argument are:
 %
-% \keyexampcmd{base}{enumerate \textnormal{\textcolor{gray}{\textbar}} itemize}{enumerate}[newenumext]
+% \keyexampcmd{base}{enumerate \textnormal{\textcolor{gray}{\textbar}} itemize \textnormal{\textcolor{gray}{\textbar}} description}{enumerate}[newenumext]
 % The base of the list. With |itemize| the levels get the labels of the
-% \myenv[no-index]{itemize} environment of \hologo{LaTeX}.
+% \myenv[no-index]{itemize} environment of \hologo{LaTeX}. With |description|
+% the items take their label from the optional argument of |\item|, in bold
+% face, and the text is indented by |2.5em|, as in the
+% \myenv[no-index]{description} environment; the key \mykey{style}
+% (\S\ref{subsec:keys-style}) gives other layouts.
 %
 % \keyexampcmd{depth}{integer}{4}[newenumext]
 % The number of levels of the environment.
@@ -2671,6 +2675,45 @@ and that is all.
 %   \item red \item green \item blue
 % \end{enumext}
 % and that is all.
+%
+% \subsection{Key for the style of the labels}\label{subsec:keys-style}
+%
+% \keyexampcmd{style}{standard \textnormal{\textcolor{gray}{\textbar}} sameline \textnormal{\textcolor{gray}{\textbar}} nextline}{standard}[env]
+% Sets how the text of the items is placed after the label. It is available
+% for all levels of \myenv*[no-index]{enumext} and of the environments created
+% with |\newenumext|, and it is mainly useful for the base |description|
+% (\S\ref{sec:newenumext}):
+%
+% \begin{enumext}[label=\textbullet, nosep]
+%   \item |standard|: the text follows the label, and a wide label pushes it
+%     to the right.
+%   \item |sameline|: the text starts at \mykey{labelwidth} plus
+%     \mykey{labelsep} from the left margin of the label, so the value of
+%     \mykey{list-indent} is the sum of both. A wide label pushes the text in
+%     its first line.
+%   \item |nextline|: like |sameline|, but if the label is wider than
+%     \mykey{labelwidth} the text starts in the next line.
+% \end{enumext}
+%
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=single]
+\newenumext[base=description]{terms}
+\begin{terms}[style=nextline,labelwidth=6em]
+  \item[Short] A short label.
+  \item[A much longer label] The text starts in the next line.
+\end{terms}
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% \newenumext[base=description]{terms}
+% \begin{terms}[style=nextline,labelwidth=6em]
+%   \item[Short] A short label.
+%   \item[A much longer label] The text starts in the next line.
+% \end{terms}
 %
 % \section{The storage system}\label{sec:storage-system}
 %
@@ -12033,6 +12076,7 @@ all the worksheets are as follows:
         \bool_set_true:c { l_@@_wrap_label_ \@@_level: _bool }
         \@@_item_std:w
           \tl_use:c { l_@@_fake_item_indent_ \@@_level: _tl }
+        \@@_nextline_break:
       }
       {
         \bool_set_eq:cc
@@ -12040,6 +12084,7 @@ all the worksheets are as follows:
           { l_@@_wrap_label_opt_ \@@_level: _bool }
         \@@_item_std:w [#1]
           \tl_use:c { l_@@_fake_item_indent_ \@@_level: _tl }
+        \@@_nextline_break:
       }
   }
 %    \end{macrocode}
@@ -12925,13 +12970,22 @@ all the worksheets are as follows:
 \cs_new_protected:Npn \@@_list_numbering:n #1
   {
     \tl_clear:N \l_@@_list_class_tl
-    \str_if_in:vvT { l_@@_label_ #1 _tl } { l_@@_counter_ #1 _tl }
+    \str_if_in:vvTF { l_@@_label_ #1 _tl } { l_@@_counter_ #1 _tl }
       {
         \@@_list_numbering_check:nnn {#1} { \arabic } { Decimal }
         \@@_list_numbering_check:nnn {#1} { \alph } { LowerAlpha }
         \@@_list_numbering_check:nnn {#1} { \Alph } { UpperAlpha }
         \@@_list_numbering_check:nnn {#1} { \roman } { LowerRoman }
         \@@_list_numbering_check:nnn {#1} { \Roman } { UpperRoman }
+      }
+      {
+        \tl_if_exist:cT { c_@@_ \l_@@_list_name_tl _base_tl }
+          {
+            \str_if_eq:eeT
+              { \tl_use:c { c_@@_ \l_@@_list_name_tl _base_tl } }
+              { description }
+              { \tl_set:Nn \l_@@_list_class_tl { description } }
+          }
       }
   }
 %    \end{macrocode}
@@ -13406,6 +13460,72 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
+% \subsubsection{Styles for the labels: the \texttt{style} key}\label{subsubsec:style}
+%
+% \begin{variable}[int]{\l_@@_label_style_X_tl}
+%   The style of the labels of each level: |standard|, |sameline| or |nextline|.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_new_vars_label_style:n
+  {
+    \tl_new:c { l_@@_label_style_ #1 _tl }
+  }
+\@@_register_level_generator:nN { s } \@@_new_vars_label_style:n
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}[int]{style}
+%   The \mykey{style} key for the levels of \myenv*[no-index]{enumext} and of the
+%   environments created with |\newenumext|.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_define_keys_label_style:nn
+  {
+    \keys_define:nn { enumext / #1 }
+      {
+        style .choices:nn = { standard, sameline, nextline }
+          { \tl_set_eq:cN { l_@@_label_style_ #2 _tl } \l_keys_choice_tl },
+        style .initial:n = standard,
+        style .value_required:n = true,
+      }
+  }
+\@@_register_level_generator:nN { p } \@@_define_keys_label_style:nn
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_label_style_setup:, \@@_nextline_break:}
+%   With the styles |sameline| and |nextline| the text of the items starts at
+%   \mykey{labelwidth} plus \mykey{labelsep} from the left margin of the label,
+%   that is, the value of \mykey{list-indent} is the sum of both. With
+%   |nextline|, if the label is wider than \mykey{labelwidth} the text starts in
+%   the next line: after |\item| the box |\@labels| is wider than |\itemindent|
+%   exactly in that case.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_label_style_setup:
+  {
+    \str_if_eq:veF { l_@@_label_style_ \@@_level: _tl } { standard }
+      {
+        \bool_set_true:c { l_@@_leftmargin_tmp_ \@@_level: _bool }
+        \dim_set:cn { l_@@_leftmargin_tmp_ \@@_level: _dim }
+          {
+            \dim_use:c { l_@@_labelwidth_ \@@_level: _dim }
+            + \dim_use:c { l_@@_labelsep_ \@@_level: _dim }
+          }
+      }
+  }
+\cs_new_protected:Nn \@@_nextline_break:
+  {
+    \str_if_eq:veT { l_@@_label_style_ \@@_level: _tl } { nextline }
+      {
+        \dim_compare:nNnT { \box_wd:N \@labels } > { \itemindent }
+          {
+            \mode_leave_vertical:
+            \nobreak \hfil \break
+          }
+      }
+  }
+\prg_generate_conditional_variant:Nnn \str_if_eq:nn { ve } { T, F }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsubsection{The levels of \env{enumext}}\label{subsubsec:enumext-levels}
 %
 % \begin{macro}[int]{enumXi, enumXii, enumXiii, enumXiv}
@@ -13792,6 +13912,7 @@ all the worksheets are as follows:
         \@@_inline_begin:
       }
       {
+        \@@_label_style_setup:
         \@@_before_list:
         \@@_start_store_level:
         \@@_start_list:nn
@@ -17210,7 +17331,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \keys_define:nn { enumext / newenumext }
   {
-    base .choices:nn = { enumerate, itemize }
+    base .choices:nn = { enumerate, itemize, description }
       { \tl_set_eq:NN \l_@@_new_base_tl \l_keys_choice_tl },
     base .value_required:n = true,
     depth .int_set:N = \l_@@_new_depth_int,
@@ -17311,6 +17432,8 @@ all the worksheets are as follows:
     \bool_set_false:N \l_@@_skip_answers_bool
     \str_if_eq:VnT \l_@@_new_base_tl { itemize }
       { \@@_new_env_itemize:n {#1} }
+    \str_if_eq:VnT \l_@@_new_base_tl { description }
+      { \@@_new_env_description:n {#1} }
     \@@_new_env_selectors:n {#1}
     \@@_new_env_define:n {#1}
   }
@@ -17380,6 +17503,23 @@ all the worksheets are as follows:
                   { \textperiodcentered }
               }
           }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_new_env_description:n}
+%   With the \mykey{base} |description| the levels have no label for |\item|
+%   without optional argument, the labels are in bold face and the text is
+%   indented by |2.5em|, as in the \myenv[no-index]{description} environment of
+%   \hologo{LaTeX}.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_new_env_description:n #1
+  {
+    \int_step_inline:nn { \l_@@_new_depth_int }
+      {
+        \keys_set:nn { enumext / #1 / level-##1 }
+          { label = {}, font = \bfseries, list-indent = 2.5em }
       }
   }
 %    \end{macrocode}
@@ -17466,6 +17606,7 @@ all the worksheets are as follows:
       {
         \cs_set:Npn \@toodeep { \global \advance \@listdepth \@ne }
         \@@_ensure_block_level:n { \int_eval:n { \@listdepth + 1 } }
+        \@@_label_style_setup:
         \@@_before_list:
         \@@_start_list:nn
           { \tl_use:c { l_@@_label_ \@@_level: _tl } }

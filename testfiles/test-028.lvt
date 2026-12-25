@@ -1,0 +1,82 @@
+% test-028.lvt -- estilos de etiqueta y base description (sin etiquetado)
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-028
+%             l3build check test-028
+%
+% Test de regresion de la clave style (standard, sameline y nextline) en
+% enumext y en los entornos de \newenumext, y de la base description. El
+% caso con etiquetado esta en test-029.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\newenumext[base=description]{desc}
+
+\begin{document}
+
+\newcommand\BOXTEST[2]
+  {%
+    \TEST{#1}
+      {%
+        \setbox0=\vbox{\hsize=250pt \parindent=0pt #2}%
+        \showbox0
+      }%
+  }
+
+\START
+
+\TYPE{=== A. Base description ===}
+
+% 1. Estilo standard: la etiqueta empuja el texto.
+\BOXTEST{[1] base description, style=standard}
+  {
+    \begin{desc}
+      \item[Short] One.
+      \item[Something long] Two.
+      \item Without label.
+    \end{desc}
+  }
+
+% 2. Estilo sameline: el texto empieza en labelwidth + labelsep.
+\BOXTEST{[2] style=sameline}
+  {
+    \begin{desc}[style=sameline, labelwidth=4em]
+      \item[Short] One.
+      \item[Something long] Two.
+    \end{desc}
+  }
+
+% 3. Estilo nextline: la etiqueta ancha va sola en su linea.
+\BOXTEST{[3] style=nextline}
+  {
+    \begin{desc}[style=nextline, labelwidth=4em]
+      \item[Short] One.
+      \item[Something long] Two.
+    \end{desc}
+  }
+
+\TYPE{=== B. style en enumext ===}
+
+% 4. nextline con etiquetas numeradas y con etiqueta propia.
+\BOXTEST{[4] enumext con style=nextline}
+  {
+    \begin{enumext}[style=nextline, labelwidth=1em]
+      \item[Long label] One.
+      \item Two.
+    \end{enumext}
+  }
+
+\TYPE{=== C. Errores ===}
+
+\ExplSyntaxOn
+\TEST { [5]~unknown~style }
+  { \begin{enumext}[style=foo] \item a \end{enumext} }
+\ExplSyntaxOff
+
+\END

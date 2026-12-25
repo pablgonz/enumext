@@ -1,0 +1,62 @@
+% test-029.lvt -- estructura etiquetada de la base description
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-029
+%             l3build check test-029
+%
+% Test de regresion del etiquetado (tagged PDF) de los entornos de
+% \newenumext con la base description (ListNumbering Description) y de los
+% estilos sameline y nextline. Los casos sin etiquetado estan en test-028.
+\input{regression-test}
+
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\usepackage{hyperref}
+\hypersetup
+  {
+    pdfdisplaydoctitle = true,
+    pdftitle           = {test-029: tagged description lists},
+  }
+\newenumext[base=description]{desc}
+\begin{document}
+
+\section*{Description lists}
+
+% Estructura: L con ListNumbering Description.
+1. Standard style.
+
+\begin{desc}
+  \item[Short] One.
+  \item[Something long] Two.
+\end{desc}
+
+% Estructura: el salto de nextline queda dentro de LBody.
+2. Styles sameline and nextline.
+
+\begin{desc}[style=sameline, labelwidth=4em]
+  \item[Short] One.
+\end{desc}
+
+\begin{desc}[style=nextline, labelwidth=4em]
+  \item[Something long] Two.
+\end{desc}
+
+\START
+
+\SHOWPDFTAGS
+
+\OMIT
+
+\end{document}
