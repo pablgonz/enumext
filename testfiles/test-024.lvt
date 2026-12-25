@@ -1,0 +1,107 @@
+% test-024.lvt -- entornos creados con \newenumext (sin etiquetado)
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-024
+%             l3build check test-024
+%
+% Test de regresion de \newenumext y \provideenumext: las claves base, depth
+% y counter, los niveles propios de cada entorno, \setenumext con el nombre
+% del entorno, series y resume, y los mensajes de error. El caso con
+% etiquetado esta en test-025.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+
+\newenumext{tareas}
+\newenumext[base=itemize, depth=2]{puntos}
+\newenumext[depth=3, counter={pasoA, pasoB, pasoC}]{pasos}
+\newenumext[counter=ej]{ejercicios}
+\provideenumext{tareas}
+\setenumext[tareas,1]{label=\Roman*.}
+\setenumext[puntos]{itemsep=0pt}
+
+\begin{document}
+
+\newcommand\BOXTEST[2]
+  {%
+    \TEST{#1}
+      {%
+        \setbox0=\vbox{\hsize=250pt \parindent=0pt #2}%
+        \showbox0
+      }%
+  }
+
+\START
+
+\TYPE{=== A. Contadores y niveles ===}
+
+\TYPE{counters: \the\value{tareasi}, \the\value{tareasiv},
+  \the\value{puntosii}, \the\value{pasoC}, \the\value{eji}}
+
+% 1. Niveles propios: enumext dentro de tareas empieza en su primer nivel.
+\BOXTEST{[1] tareas, enumext anidado}
+  {
+    \begin{tareas}
+      \item Uno
+      \item Dos
+        \begin{tareas}
+          \item Dos a
+            \begin{enumext}
+              \item Uno de enumext
+            \end{enumext}
+        \end{tareas}
+    \end{tareas}
+  }
+
+% 2. Base itemize con dos niveles.
+\BOXTEST{[2] base=itemize}
+  {
+    \begin{puntos}
+      \item Uno
+        \begin{puntos}
+          \item Dos
+        \end{puntos}
+    \end{puntos}
+  }
+
+% 3. Contadores con nombre propio, start y columns.
+\BOXTEST{[3] counter lista, start y columns}
+  {
+    \begin{pasos}[start=5, columns=2]
+      \item Cinco
+      \item Seis
+      \item Siete
+    \end{pasos}
+  }
+
+\TYPE{=== B. series, resume y ref ===}
+
+\begin{tareas}[series=s, label=\arabic*.]
+  \item Uno\label{t:uno}
+  \item Dos
+\end{tareas}
+\begin{tareas}[resume=s]
+  \item Tres\label{t:tres}
+\end{tareas}
+\TYPE{series: \the\value{tareasi}}
+\TYPE{theej: \theeji}
+
+\TYPE{=== C. Errores ===}
+
+\ExplSyntaxOn
+\TEST { [4]~environment~exists } { \newenumext { tareas } }
+\TEST { [5]~kernel~environment } { \newenumext { itemize } }
+\TEST { [6]~counter~exists } { \newenumext [ counter = enumX ] { otra } }
+\TEST { [7]~bad~depth } { \newenumext [ depth = 0 ] { cero } }
+\TEST { [8]~counters~and~depth } { \newenumext [ depth = 2, counter = { a, b, c } ] { mal } }
+\TEST { [9]~invalid~level } { \setenumext [ puntos, 3 ] { label = x } }
+\TEST { [10]~no~storage~keys } { \begin{tareas}[save-ans=x] \item a \end{tareas} }
+\ExplSyntaxOff
+
+\END

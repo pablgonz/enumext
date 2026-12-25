@@ -1,0 +1,453 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+=== A. Contadores y niveles ===
+counters: 0, 0, 0, 0, 0
+============================================================
+TEST 1: [1] tareas, enumext anidado
+============================================================
+> \box...=
+\vbox(89.05+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 10.0 plus 4.0 minus 5.0
+.\glue -10.0 plus -4.0 minus -5.0
+.\glue 6.0 plus 2.0 minus 4.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(6.83+0.22)x319.99702, glue set 301.93701fil, shifted 25.00298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(6.83+0.0)x0.0, direction TLT
+...\glue 0.0
+...\glue -21.67
+...\glue -3.33298
+...\hbox(6.83+0.0)x21.67, glue set 15.28fill, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 I
+....\TU/lmr/m/n/10 .
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 U
+..\TU/lmr/m/n/10 n
+..\TU/lmr/m/n/10 o
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\baselineskip) 4.95
+.\hbox(6.83+0.11)x319.99702, glue set 303.41702fil, shifted 25.00298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(6.83+0.0)x0.0, direction TLT
+...\glue 0.0
+...\glue -21.67
+...\glue -3.33298
+...\hbox(6.83+0.0)x21.67, glue set 11.39fill, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 I
+....\kern0.28 (font)
+....\TU/lmr/m/n/10 I
+....\TU/lmr/m/n/10 .
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 D
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 s
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 8.0 plus 4.0 minus 2.0
+.\glue -8.0 plus -4.0 minus -2.0
+.\glue 6.0 plus 3.0 minus 1.0
+.\glue(\parskip) 2.0 plus 1.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\baselineskip) 4.39
+.\hbox(7.5+2.5)x300.55405, glue set 275.64404fil, shifted 44.44595, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(7.5+2.5)x0.0, direction TLT
+...\glue 0.0
+...\glue -16.11
+...\glue -3.33298
+...\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 (
+....\TU/lmr/m/n/10 a
+....\TU/lmr/m/n/10 )
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 D
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 s
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 a
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 10.0 plus 3.0 minus 5.0
+.\glue -10.0 plus -3.0 minus -5.0
+.\glue 6.0 plus 1.0 minus 4.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\baselineskip) 2.56
+.\hbox(6.94+0.22)x289.44107, glue set 217.50107fil, shifted 55.55893, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(6.66+0.0)x0.0, direction TLT
+...\glue 0.0
+...\glue -7.78
+...\glue -3.33298
+...\hbox(6.66+0.0)x7.78, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 1
+....\TU/lmr/m/n/10 .
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 U
+..\TU/lmr/m/n/10 n
+..\TU/lmr/m/n/10 o
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 d
+..\TU/lmr/m/n/10 e
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 n
+..\kern-0.28 (font)
+..\TU/lmr/m/n/10 u
+..\discretionary (penalty 50)
+...< \TU/lmr/m/n/10 -
+..\TU/lmr/m/n/10 m
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 x
+..\TU/lmr/m/n/10 t
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 8.0 plus 2.0 minus 4.0
+.\glue -8.0 plus -2.0 minus -4.0
+.\glue 6.0 plus 1.0 minus 4.0
+.\glue -6.22 plus -1.0 minus -4.0
+.\penalty -51
+.\glue 0.22
+.\glue 6.0 plus 1.0 minus 4.0
+.\glue -6.0 plus -1.0 minus -4.0
+.\glue 10.0 plus 2.0 minus 5.0
+.\glue -10.22 plus -2.0 minus -5.0
+.\penalty -51
+.\glue 0.22
+.\glue 10.0 plus 2.0 minus 5.0
+! OK.
+<argument> ... {tareas} \end {tareas} }\showbox 0 
+l. ...  }
+============================================================
+============================================================
+TEST 2: [2] base=itemize
+============================================================
+> \box...=
+\vbox(46.94+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 10.0 plus 4.0 minus 5.0
+.\glue -10.0 plus -4.0 minus -5.0
+.\glue 6.0 plus 2.0 minus 4.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(6.83+0.22)x333.88702, glue set 315.82703fil, shifted 11.11298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(3.75+0.0)x0.0, direction TLT
+...\glue 0.0
+...\glue -7.78
+...\glue -3.33298
+...\hbox(3.75+0.0)x7.78, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 •
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 U
+..\TU/lmr/m/n/10 n
+..\TU/lmr/m/n/10 o
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 8.0 plus 4.0 minus 2.0
+.\glue -8.0 plus -4.0 minus -2.0
+.\glue 6.0 plus 3.0 minus 1.0
+.\glue(\parskip) 2.0 plus 1.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\baselineskip) 4.95
+.\hbox(6.83+0.11)x324.80405, glue set 308.22406fil, shifted 20.19595, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(2.92+0.0)x0.0, direction TLT
+...\glue 0.0
+...\glue -5.75
+...\glue -3.33298
+...\hbox(2.92+0.0)x5.75, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/bx/n/10 –
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 D
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 s
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 4.0 plus 2.0 minus 1.0
+.\glue -4.0 plus -2.0 minus -1.0
+.\glue 8.0 plus 3.0 minus 2.0
+.\glue -8.11 plus -3.0 minus -2.0
+.\penalty -51
+.\glue 0.11
+.\glue 8.0 plus 3.0 minus 2.0
+.\glue -8.0 plus -3.0 minus -2.0
+.\glue 10.0 plus 3.0 minus 5.0
+! OK.
+<argument> ... {puntos} \end {puntos} }\showbox 0 
+l. ...  }
+============================================================
+============================================================
+TEST 3: [3] counter lista, start y columns
+============================================================
+> \box...=
+\vbox(49.94+0.0)x345.0, direction TLT
+.\penalty 10000
+.\glue 10.0 plus 3.0 minus 5.0
+.\hbox(28.0+1.94)x345.0, glue set 2.77824fil, direction TLT
+..\vbox(28.0+0.0)x169.72176, glue set - 0.31714, direction TLT
+...\glue 0.0 plus -2.0
+...\glue(\splittopskip) 2.95 plus 2.0
+...\hbox(7.05+0.22)x158.60878, glue set 133.60878fil, shifted 11.11298, direction TLT
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(6.66+0.22)x0.0, direction TLT
+.....\glue 0.0
+.....\glue -7.78
+.....\glue -3.33298
+.....\hbox(6.66+0.22)x7.78, direction TLT
+......\hbox(0.0+0.0)x0.0, direction TLT
+.......\glue 0.0 plus 1.0fil minus 1.0fil
+.......\kern0.0
+......\TU/lmr/m/n/10 5
+......\TU/lmr/m/n/10 .
+......\glue 0.0 plus 1.0fill
+.....\glue 3.33298
+....\penalty 0
+....\TU/lmr/m/n/10 C
+....\TU/lmr/m/n/10 i
+....\TU/lmr/m/n/10 n
+....\TU/lmr/m/n/10 c
+....\TU/lmr/m/n/10 o
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0
+...\penalty -51
+...\glue 4.0 plus 2.0 minus 1.0
+...\glue(\parskip) 4.0 plus 2.0 minus 1.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 4.73
+...\hbox(7.05+0.22)x158.60878, glue set 141.88878fil, shifted 11.11298, direction TLT
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(6.66+0.22)x0.0, direction TLT
+.....\glue 0.0
+.....\glue -7.78
+.....\glue -3.33298
+.....\hbox(6.66+0.22)x7.78, direction TLT
+......\hbox(0.0+0.0)x0.0, direction TLT
+.......\glue 0.0 plus 1.0fil minus 1.0fil
+.......\kern0.0
+......\TU/lmr/m/n/10 6
+......\TU/lmr/m/n/10 .
+......\glue 0.0 plus 1.0fill
+.....\glue 3.33298
+....\penalty 0
+....\TU/lmr/m/n/10 S
+....\TU/lmr/m/n/10 e
+....\TU/lmr/m/n/10 i
+....\TU/lmr/m/n/10 s
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0
+...\glue 0.0 plus 0.0001fil minus 5.0
+..\glue 0.0 plus 1.0fil minus 1.0fil
+..\rule(*+*)x0.0
+..\glue 0.0 plus 1.0fil minus 1.0fil
+..\vbox(28.0+0.0)x169.72176, glue set 17.7781fil, direction TLT
+...\glue 0.0 plus -2.0
+...\glue(\splittopskip) 2.95 plus 2.0
+...\hbox(7.05+0.22)x158.60878, glue set 137.49878fil, shifted 11.11298, direction TLT
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(6.76+0.22)x0.0, direction TLT
+.....\glue 0.0
+.....\glue -7.78
+.....\glue -3.33298
+.....\hbox(6.76+0.22)x7.78, direction TLT
+......\hbox(0.0+0.0)x0.0, direction TLT
+.......\glue 0.0 plus 1.0fil minus 1.0fil
+.......\kern0.0
+......\TU/lmr/m/n/10 7
+......\TU/lmr/m/n/10 .
+......\glue 0.0 plus 1.0fill
+.....\glue 3.33298
+....\penalty 0
+....\TU/lmr/m/n/10 S
+....\TU/lmr/m/n/10 i
+....\discretionary (penalty 50)
+.....< \TU/lmr/m/n/10 -
+....\TU/lmr/m/n/10 e
+....\TU/lmr/m/n/10 t
+....\TU/lmr/m/n/10 e
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0
+...\glue 0.0 plus 1.0fil
+...\glue 0.0 plus 0.0001fil minus 5.0
+..\hbox(4.42+1.94)x0.0, glue set - 5.56fil, direction TLT
+...\hbox(4.42+1.94)x5.56, direction TLT
+...\glue 0.0 plus 1.0fil minus 1.0fil
+.\glue 10.0 plus 3.0 minus 5.0
+! OK.
+<argument> ...item Siete \end {pasos} }\showbox 0 
+l. ...  }
+============================================================
+=== B. series, resume y ref ===
+Defining \g__enumext_series_s_tareas@i_tl on line ...
+Defining \g__enumext_series_s_tareas@i_int on line ...
+\g__enumext_series_s_tareas@i_int=\count...
+series: 3
+theej: 0.
+=== C. Errores ===
+============================================================
+TEST 4: [4] environment exists
+============================================================
+! Package enumext Error: The environment 'tareas' already exists on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......onment~exists } { \newenumext { tareas } }
+Use another name or \provideenumext.
+============================================================
+============================================================
+TEST 5: [5] kernel environment
+============================================================
+! Package enumext Error: The environment 'itemize' already exists on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......~environment } { \newenumext { itemize } }
+Use another name or \provideenumext.
+============================================================
+============================================================
+TEST 6: [6] counter exists
+============================================================
+! Package enumext Error: The counter 'enumXi' already exists on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......newenumext [ counter = enumX ] { otra } }
+Use the key 'counter' of \newenumext to choose other names.
+! Package enumext Error: The counter 'enumXii' already exists on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......newenumext [ counter = enumX ] { otra } }
+Use the key 'counter' of \newenumext to choose other names.
+! Package enumext Error: The counter 'enumXiii' already exists on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......newenumext [ counter = enumX ] { otra } }
+Use the key 'counter' of \newenumext to choose other names.
+! Package enumext Error: The counter 'enumXiv' already exists on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......newenumext [ counter = enumX ] { otra } }
+Use the key 'counter' of \newenumext to choose other names.
+============================================================
+============================================================
+TEST 7: [7] bad depth
+============================================================
+! Package enumext Error: The depth of the environment 'cero' must be a positive integer on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ...... } { \newenumext [ depth = 0 ] { cero } }
+Received: '0'.
+============================================================
+============================================================
+TEST 8: [8] counters and depth
+============================================================
+! Package enumext Error: The list environment 'mal' needs one counter for each level on line ....
+Type <return> to continue.
+ ...                                              
+l. ......th = 2, counter = { a, b, c } ] { mal } }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 9: [9] invalid level
+============================================================
+! Package enumext Error: The level '3' is not valid on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......\setenumext [ puntos, 3 ] { label = x } }
+The optional argument must be a family followed by the levels 1, 2, 3, 4 or '*', for example 'print,1'.
+============================================================
+============================================================
+TEST 10: [10] no storage keys
+============================================================
+! Package enumext Error: The key 'save-ans=x' is unknown by environment 'tareas' on level 1 and is being ignored on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......areas}[save-ans=x] \item a \end{tareas} }
+The environment 'tareas' does not have a key called 'save-ans' on level 1. Check that you have spelled the key name correctly.
+============================================================

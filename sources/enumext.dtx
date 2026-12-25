@@ -1700,6 +1700,8 @@
 % The command \ics*{setenumext} sets the \mymeta{keys} on a global basis
 % for environments \myenv*[no-index]{enumext}, \myenv*[no-index]{enumext*}, \myenv*[no-index]{keyans},
 % \myenv*[no-index]{keyans*} and the |\printkeyans| command.
+% It also sets the environments created with |\newenumext|
+% (\S\ref{sec:newenumext}).
 % It can be used both in the preamble and in the body of the document
 % as many times as desired.
 % \end{function}
@@ -1749,6 +1751,80 @@
 % \myenv*[no-index]{enumext} environment and the \myenv*[no-index]{enumext*} environment
 % and it can be used like any other key so |\begin{enumext}[midsep]|
 % and |\begin{enumext*}[midsep]| will be valid.
+%
+% \section{The command \cs{newenumext}}\label{sec:newenumext}
+%
+% \begin{function}{\newenumext, \provideenumext}
+%   \begin{syntax}
+%     |\newenumext|\myoarg{key \textnormal{\textcolor{gray}{=}} val}\mymarg{name}
+%     |\provideenumext|\myoarg{key \textnormal{\textcolor{gray}{=}} val}\mymarg{name}
+%   \end{syntax}
+%   The command \ics*{newenumext} creates a new list environment called
+%   \mymarg{name}. Each of its levels accepts the same \mymeta{keys} as a level of
+%   the \myenv*[no-index]{enumext} environment, except those of the storage
+%   system (\S\ref{sec:storage-system}). It gives an error if the environment or
+%   one of its counters already exists. The command \ics*{provideenumext} does
+%   the same, but does nothing if the environment already exists.
+% \end{function}
+%
+% The \mymeta{keys} of the optional argument are:
+%
+% \keyexampcmd{base}{enumerate \textnormal{\textcolor{gray}{\textbar}} itemize}{enumerate}[newenumext]
+% The base of the list. With |itemize| the levels get the labels of the
+% \myenv[no-index]{itemize} environment of \hologo{LaTeX}.
+%
+% \keyexampcmd{depth}{integer}{4}[newenumext]
+% The number of levels of the environment.
+%
+% \keyexampcmd{counter}{prefix \textnormal{\textcolor{gray}{\textbar}} list}{name}[newenumext]
+% The counters of the levels. With a \mymeta{prefix} the counters are the
+% \mymeta{prefix} followed by the level in roman numerals, so
+% |\newenumext[counter=task]{tasks}| creates the counters |taski|, |taskii|,
+% |taskiii| and |taskiv|. With a comma-separated \mymeta{list} the counters are
+% the names in the list, one for each level.
+%
+% Each new environment counts its own levels, as the \myenv[no-index]{enumerate}
+% and \myenv[no-index]{itemize} environments of \hologo{LaTeX} do: an
+% \myenv*[no-index]{enumext} nested in it starts at its first level, and the
+% other way round. Its levels are set with |\setenumext| (\S\ref{sec:setenumext}),
+% using the \mymarg{name} followed by the levels, or only the \mymarg{name} for
+% all of them. The levels can go beyond the six of \hologo{LaTeX}.
+%
+% \begin{important}*
+% The storage system does not work inside the environments created with
+% |\newenumext|: the answers are not stored there and the environments
+% \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and \myenv*[no-index]{keyanspic} give an error.
+% \end{important}
+%
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=single]
+\newenumext[counter=task]{tasks}
+\newenumext[base=itemize,depth=2]{points}
+\setenumext[tasks,1]{label=\Roman*.}
+\begin{tasks}
+  \item First task
+  \item Second task
+    \begin{points}
+      \item A point
+    \end{points}
+\end{tasks}
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% \newenumext[counter=task]{tasks}
+% \newenumext[base=itemize,depth=2]{points}
+% \setenumext[tasks,1]{label=\Roman*.}
+% \begin{tasks}
+%   \item First task
+%   \item Second task
+%     \begin{points}
+%       \item A point
+%     \end{points}
+% \end{tasks}
 %
 % \section{The \texttt{keyval} system}
 %
@@ -4822,13 +4898,26 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_new_level:nnn, \@@_run_level_generator:nN}
+% \begin{macro}[int]{\@@_new_level:nnn, \@@_run_level_generator:nN,
+%                    \@@_run_level_generator_aux:nN, \l_@@_skip_answers_bool,
+%                    \c_@@_answer_generators_clist}
 %    The function \myhlc|\@@_new_level:nnn|\marg{family}\marg{suffix}\marg{number}
-%    runs all the registered functions for one level.
+%    runs all the registered functions for one level. When
+%    \myhlc|\l_@@_skip_answers_bool| is true the keys of the storage system, listed in
+%    \myhlc|\c_@@_answer_generators_clist|, are not created.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_new_level:nnn #1#2#3
   {
     \cs_set_protected:Npn \@@_run_level_generator:nN ##1##2
+      {
+        \bool_if:NTF \l_@@_skip_answers_bool
+          {
+            \clist_if_in:NnF \c_@@_answer_generators_clist {##2}
+              { \@@_run_level_generator_aux:nN {##1} ##2 }
+          }
+          { \@@_run_level_generator_aux:nN {##1} ##2 }
+      }
+    \cs_set_protected:Npn \@@_run_level_generator_aux:nN ##1##2
       {
         \str_case:nn {##1}
           {
@@ -4854,6 +4943,13 @@ all the worksheets are as follows:
     \g_@@_level_generators_tl
   }
 \cs_new_protected:Npn \@@_run_level_generator:nN #1#2 { }
+\cs_new_protected:Npn \@@_run_level_generator_aux:nN #1#2 { }
+\bool_new:N \l_@@_skip_answers_bool
+\clist_const:Nn \c_@@_answer_generators_clist
+  {
+    \@@_define_keys_save_ans:n, \@@_define_keys_check_ans:n,
+    \@@_define_keys_mark_ref:n, \@@_define_keys_save_key:n
+  }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -5355,16 +5451,30 @@ all the worksheets are as follows:
 % \end{macro}
 %
 % \begin{macro}[int]{\l_@@_list_name_tl, \c_@@_enumext_suffix_clist,
-%                    \c_@@_enumext_family_tl}
+%                    \c_@@_enumext_family_tl, \l_@@_enumext_depth_int, \@@_enumext_view:}
 %    The name of the list environment whose levels are being used and the
 %    \mymeta{suffix} of each of its levels, in order. For now the only list
 %    environment with levels is \myenv*[no-index]{enumext}, with the suffixes
 %    |i| to |iv|, whose keys are in the families |enumext/level-1| to
 %    |enumext/level-4|. The constants are created by
 %    \myhlc|\@@_new_list_levels:nnnn| (\S\ref{subsubsec:enumext-levels}).
+%
+%    Each list environment counts its own levels. The variable
+%    \myhlc|\l_@@_level_int| holds the level of the current list environment and
+%    \myhlc|\l_@@_enumext_depth_int| the one of \myenv*[no-index]{enumext}. The function
+%    \myhlc|\@@_enumext_view:| makes \myenv*[no-index]{enumext} the current list
+%    environment again; it is used at the start of \myenv*[no-index]{enumext},
+%    \myenv*[no-index]{enumext*} and the environments of answers, which can be nested
+%    in a list made by |\newenumext|.
 %    \begin{macrocode}
 \tl_new:N \l_@@_list_name_tl
 \tl_set:Nn \l_@@_list_name_tl { enumext }
+\int_new:N \l_@@_enumext_depth_int
+\cs_new_protected:Nn \@@_enumext_view:
+  {
+    \tl_set:Nn \l_@@_list_name_tl { enumext }
+    \int_set_eq:NN \l_@@_level_int \l_@@_enumext_depth_int
+  }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -12976,10 +13086,10 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \msg_new:nnnn { enumext } { list-too-deep }
   {
-    Too~deep~nesting~for~'enumext'~\msg_line_context:.
+    Too~deep~nesting~for~'#1'~\msg_line_context:.
   }
   {
-    The~maximum~level~of~nesting~is~4.
+    The~maximum~level~of~nesting~is~#2.
   }
 %    \end{macrocode}
 % \end{macro}
@@ -12997,11 +13107,16 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_safe_exec:
   {
+    \@@_enumext_view:
     \@@_is_not_nested:
     \@@_internal_mini_page:
-    \int_incr:N \l_@@_level_int
+    \int_incr:N \l_@@_enumext_depth_int
+    \int_set_eq:NN \l_@@_level_int \l_@@_enumext_depth_int
     \int_compare:nNnT { \l_@@_level_int } > { \@@_max_depth: }
-      { \msg_fatal:nn { enumext } { list-too-deep } }
+      {
+        \msg_fatal:nnne { enumext } { list-too-deep } { enumext }
+          { \@@_max_depth: }
+      }
     \bool_set_true:N \l_@@_standard_bool
     \bool_set_false:N \l_@@_starred_bool
     \@@_is_on_first_level:
@@ -13391,6 +13506,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_keyans_safe_exec:
   {
+    \@@_enumext_view:
     \bool_lazy_or:nnF { \l_@@_store_active_bool } { \@@_in_keyans_p: }
       {
         \msg_error:nnnn { enumext } { wrong-place }{ keyans }{ save-ans }
@@ -14058,6 +14174,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_keyans_pic_safe_exec:
   {
+    \@@_enumext_view:
     \int_incr:N \l_@@_keyans_pic_level_int
     \int_compare:nNnT { \l_@@_keyans_pic_level_int } > { 1 }
       {
@@ -14996,6 +15113,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_safe_exec_vii:
   {
+    \@@_enumext_view:
     \@@_is_not_nested:
     \@@_internal_mini_page:
     \int_incr:N \l_@@_level_h_int
@@ -15827,6 +15945,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_safe_exec_viii:
   {
+    \@@_enumext_view:
     \bool_lazy_or:nnF { \l_@@_store_active_bool } { \@@_in_keyans_p: }
       {
         \msg_error:nnnn { enumext } { wrong-place }{ keyans* }{ save-ans }
@@ -16634,18 +16753,38 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_set_parse:n, \@@_set_error:n}
-%   Internal functions used by the |\setenumext| command.
+% \begin{macro}[int]{\@@_set_parse:n, \@@_set_parse_new:n, \@@_set_error:n}
+%   Internal functions used by the |\setenumext| command. For the environments
+%   created by |\newenumext| (\S\ref{cmd:newenumext}) the levels can be any
+%   number from |1| to the \mykey{depth} of the environment.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_set_parse:n
   {
     \tl_set:Ne \l_@@_setkey_tmpb_tl { \tl_trim_spaces:n {#1} }
-    \clist_map_inline:nn { 0, 1, 2, 3, 4, * } % <- max level
-      { \tl_remove_all:Nn \l_@@_setkey_tmpb_tl {##1} }
-    \tl_if_empty:NTF \l_@@_setkey_tmpb_tl
+    \seq_if_in:NVTF \g_@@_new_envs_seq \l_@@_setkey_tmpa_tl
+      { \@@_set_parse_new:n {#1} }
       {
-        \seq_put_right:Ne \l_@@_setkey_tmpa_seq
-          { \tl_trim_spaces:n {#1} }
+        \clist_map_inline:nn { 0, 1, 2, 3, 4, * } % <- max level
+          { \tl_remove_all:Nn \l_@@_setkey_tmpb_tl {##1} }
+        \tl_if_empty:NTF \l_@@_setkey_tmpb_tl
+          {
+            \seq_put_right:Ne \l_@@_setkey_tmpa_seq
+              { \tl_trim_spaces:n {#1} }
+          }
+          { \@@_set_error:n {#1} }
+      }
+  }
+\cs_new_protected:Nn \@@_set_parse_new:n
+  {
+    \regex_match:nVTF { \A [1-9] [0-9]* \Z } \l_@@_setkey_tmpb_tl
+      {
+        \int_compare:nNnTF { \l_@@_setkey_tmpb_tl }
+          > { \clist_count:c { c_@@_ \l_@@_setkey_tmpa_tl _suffix_clist } }
+          { \@@_set_error:n {#1} }
+          {
+            \seq_put_right:Ne \l_@@_setkey_tmpa_seq
+              { \tl_trim_spaces:n {#1} }
+          }
       }
       { \@@_set_error:n {#1} }
   }
@@ -16686,6 +16825,315 @@ all the worksheets are as follows:
         \keys_set:nn { enumext / meta-families } { ##1 = {#2} }
       }
   }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsection{The commands \cs{newenumext} and \cs{provideenumext}}\label{cmd:newenumext}
+%
+% The commands \ics*{newenumext} and \ics*{provideenumext} create new list
+% environments with the levels of \myenv*[no-index]{enumext}: each level has
+% its own \mymeta{suffix}, its own counter and all the keys of a level of
+% \myenv*[no-index]{enumext} in the family |enumext/|\mymeta{name}|/level-|\mymeta{n}.
+% They do not have the answer layer: inside them the answers are not stored.
+%
+% \begin{variable}[int]{\g_@@_new_envs_seq, \l_@@_new_base_tl, \l_@@_new_depth_int,
+%                       \l_@@_new_counter_tl}
+%   The names of the environments created by |\newenumext| and the values of
+%   the \mymeta{keys} of its optional argument.
+%    \begin{macrocode}
+\seq_new:N \g_@@_new_envs_seq
+\tl_new:N  \l_@@_new_base_tl
+\int_new:N \l_@@_new_depth_int
+\tl_new:N  \l_@@_new_counter_tl
+%    \end{macrocode}
+% \end{variable}
+%
+%   The \mymeta{keys} of the optional argument of |\newenumext|: the \mykey{base}
+%   of the list (|enumerate| or |itemize|), the \mykey{depth} (the number of
+%   levels) and the \mykey{counter}, that is the prefix of the counters (one
+%   for each level, with the level in roman numerals) or the list of their names.
+%    \begin{macrocode}
+\keys_define:nn { enumext / newenumext }
+  {
+    base .choices:nn = { enumerate, itemize }
+      { \tl_set_eq:NN \l_@@_new_base_tl \l_keys_choice_tl },
+    base .value_required:n = true,
+    depth .int_set:N = \l_@@_new_depth_int,
+    depth .value_required:n = true,
+    counter .tl_set:N = \l_@@_new_counter_tl,
+    counter .value_required:n = true,
+  }
+%    \end{macrocode}
+%
+% \begin{macro}[int]{new-env-exists, new-env-counter, new-env-depth}
+%   Messages used by |\newenumext|.
+%    \begin{macrocode}
+\msg_new:nnnn { enumext } { new-env-exists }
+  {
+    The~environment~'#1'~already~exists~\msg_line_context:.
+  }
+  {
+    Use~another~name~or~\iow_char:N\\provideenumext.
+  }
+\msg_new:nnnn { enumext } { new-env-counter }
+  {
+    The~counter~'#1'~already~exists~\msg_line_context:.
+  }
+  {
+    Use~the~key~'counter'~of~\iow_char:N\\newenumext~to~choose~other~names.
+  }
+\msg_new:nnnn { enumext } { new-env-depth }
+  {
+    The~depth~of~the~environment~'#1'~must~be~a~positive~integer~
+    \msg_line_context:.
+  }
+  {
+    Received:~'#2'.
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\newenumext, \provideenumext}
+%   The command \ics*{newenumext} gives an error if the environment already
+%   exists, \ics*{provideenumext} does nothing in that case.
+%    \begin{macrocode}
+\NewDocumentCommand \newenumext { O{} m }
+  {
+    \@@_if_env_exist:nTF {#2}
+      { \msg_error:nnn { enumext } { new-env-exists } {#2} }
+      { \@@_new_env:nn {#1} {#2} }
+  }
+\NewDocumentCommand \provideenumext { O{} m }
+  {
+    \@@_if_env_exist:nF {#2} { \@@_new_env:nn {#1} {#2} }
+  }
+\prg_new_conditional:Npnn \@@_if_env_exist:n #1 { T, F, TF }
+  {
+    \bool_lazy_or:nnTF
+      { \cs_if_exist_p:c {#1} }
+      { \cs_if_exist_p:c { environment~ #1 } }
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_new_env:nn, \@@_new_env_create:n, \@@_new_env_check:nT,
+%                    \@@_new_env_counters:n, \@@_new_env_suffix:n, \@@_new_env_counter:n}
+%   The function \myhlc|\@@_new_env:nn| reads the \mymeta{keys}, builds the lists of
+%   \mymeta{suffixes} and counters, creates the levels with
+%   \myhlc|\@@_new_list_levels:nnn|, sets the default labels of the base and
+%   defines the environment and its selectors for |\setenumext|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_new_env:nn #1#2
+  {
+    \tl_set:Nn \l_@@_new_base_tl { enumerate }
+    \int_set:Nn \l_@@_new_depth_int { 4 }
+    \tl_set:Nn \l_@@_new_counter_tl {#2}
+    \keys_set:nn { enumext / newenumext } {#1}
+    \int_compare:nNnTF { \l_@@_new_depth_int } < { 1 }
+      {
+        \msg_error:nnne { enumext } { new-env-depth } {#2}
+          { \int_use:N \l_@@_new_depth_int }
+      }
+      {
+        \@@_new_env_counters:n {#2}
+        \@@_new_env_check:nT {#2} { \@@_new_env_create:n {#2} }
+      }
+  }
+\cs_new_protected:Npn \@@_new_env_create:n #1
+  {
+    \seq_gput_right:Nn \g_@@_new_envs_seq {#1}
+    \tl_const:ce { c_@@_ #1 _base_tl } { \l_@@_new_base_tl }
+    \int_new:c { l_@@_ #1 _depth_int }
+    \bool_set_true:N \l_@@_skip_answers_bool
+    \@@_new_list_levels:nee {#1}
+      {
+        \int_step_function:nN { \l_@@_new_depth_int }
+          \@@_new_env_suffix:n
+      }
+      { \l_@@_new_counter_tl }
+    \bool_set_false:N \l_@@_skip_answers_bool
+    \str_if_eq:VnT \l_@@_new_base_tl { itemize }
+      { \@@_new_env_itemize:n {#1} }
+    \@@_new_env_selectors:n {#1}
+    \@@_new_env_define:n {#1}
+  }
+\cs_new_protected:Npn \@@_new_env_check:nT #1#2
+  {
+    \bool_set_true:N \l_@@_new_ok_bool
+    \int_compare:nNnF
+      { \clist_count:N \l_@@_new_counter_tl } = { \l_@@_new_depth_int }
+      {
+        \bool_set_false:N \l_@@_new_ok_bool
+        \msg_error:nnn { enumext } { list-levels-counters } {#1}
+      }
+    \clist_map_inline:Nn \l_@@_new_counter_tl
+      {
+        \cs_if_exist:cT { c@ ##1 }
+          {
+            \bool_set_false:N \l_@@_new_ok_bool
+            \msg_error:nnn { enumext } { new-env-counter } {##1}
+          }
+      }
+    \bool_if:NT \l_@@_new_ok_bool {#2}
+  }
+\bool_new:N \l_@@_new_ok_bool
+\cs_new:Npn \@@_new_env_suffix:n #1
+  { \int_compare:nNnF {#1} = { 1 } { , } \l_@@_new_name_tl @ \int_to_roman:n {#1} }
+\cs_generate_variant:Nn \@@_new_list_levels:nnn { nee }
+\tl_new:N \l_@@_new_name_tl
+\cs_new_protected:Npn \@@_new_env_counters:n #1
+  {
+    \tl_set:Nn \l_@@_new_name_tl {#1}
+    \tl_if_in:NnF \l_@@_new_counter_tl { , }
+      {
+        \tl_set:Ne \l_@@_new_counter_tl
+          {
+            \int_step_function:nN { \l_@@_new_depth_int }
+              \@@_new_env_counter:n
+          }
+      }
+  }
+\cs_new:Npn \@@_new_env_counter:n #1
+  {
+    \int_compare:nNnF {#1} = { 1 } { , }
+    \l_@@_new_counter_tl \int_to_roman:n {#1}
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_new_env_itemize:n}
+%   With the \mykey{base} |itemize| the levels get the labels of the
+%   \myenv[no-index]{itemize} environment (the levels after the fourth get
+%   the label of the fourth).
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_new_env_itemize:n #1
+  {
+    \int_step_inline:nn { \l_@@_new_depth_int }
+      {
+        \keys_set:nn { enumext / #1 / level-##1 }
+          {
+            label =
+              {
+                \int_case:nnF {##1}
+                  {
+                    { 1 } { \textbullet }
+                    { 2 } { \normalfont\bfseries\textendash }
+                    { 3 } { \textasteriskcentered }
+                  }
+                  { \textperiodcentered }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_new_env_selectors:n}
+%   The selectors of |\setenumext| for the new environment: \mymeta{name} for all
+%   its levels and \mymeta{name}|-|\mymeta{n} for the level \mymeta{n}.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_new_env_selectors:n #1
+  {
+    \int_step_inline:nn { \l_@@_new_depth_int }
+      {
+        \keys_define:nn { enumext / meta-families }
+          {
+            #1 - ##1 .code:n =
+              {
+                \@@_labelwidth_reset:
+                \keys_set:ne { enumext / #1 / level-##1 }
+                  { \@@_filter_level:n {####1} }
+              },
+          }
+      }
+    \keys_define:nn { enumext / meta-families }
+      {
+        #1 .code:n =
+          {
+            \int_step_inline:nn
+              { \clist_count:c { c_@@_ #1 _suffix_clist } }
+              { \keys_set:nn { enumext / meta-families } { #1 - ####1 = {##1} } }
+          },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_new_env_define:n, \@@_new_env_begin:nn, \@@_new_env_end:,
+%                    \@@_ensure_block_level:n}
+%   The new environment counts its own levels, like the \myenv[no-index]{enumerate}
+%   and \myenv[no-index]{itemize} environments of \hologo{LaTeX}: nested in other
+%   lists it starts again at its first level. Since its levels are added to
+%   those of the other lists, |\@toodeep| is redefined inside it and the
+%   \hologo{LaTeX} lists after the sixth level (|\@listvii|\ldots) and their
+%   \texttt{std-list-}\mymeta{n} instances for tagging are created when needed.
+%   The answer layer is disabled inside it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_new_env_define:n #1
+  {
+    \NewDocumentEnvironment {#1} { O{} }
+      { \@@_new_env_begin:nn {#1} {##1} }
+      { \@@_new_env_end: }
+  }
+\cs_new_protected:Npn \@@_new_env_begin:nn #1#2
+  {
+    \@@_internal_mini_page:
+    \tl_set:Nn \l_@@_list_name_tl {#1}
+    \tl_set:Nn \l_@@_envir_name_tl {#1}
+    \int_incr:c { l_@@_ #1 _depth_int }
+    \int_set_eq:Nc \l_@@_level_int { l_@@_ #1 _depth_int }
+    \int_compare:nNnT { \l_@@_level_int } > { \@@_max_depth: }
+      {
+        \msg_fatal:nnne { enumext } { list-too-deep } {#1}
+          { \@@_max_depth: }
+      }
+    \bool_set_false:N \l_@@_standard_bool
+    \bool_set_false:N \l_@@_starred_bool
+    \bool_set_false:N \l_@@_check_answers_bool
+    \bool_set_false:N \l_@@_store_active_bool
+    \tl_clear:N \l_@@_store_name_tl
+    \tl_if_novalue:nF {#2}
+      {
+        \str_clear:N \l_@@_series_name_str
+        \@@_labelwidth_reset:
+        \keys_set:en
+          { \@@_level_family:n { \int_use:N \l_@@_level_int } } {#2}
+        \@@_parse_series:n {#2}
+      }
+    \cs_set:Npn \@toodeep { \global \advance \@listdepth \@ne }
+    \@@_ensure_block_level:n { \int_eval:n { \@listdepth + 1 } }
+    \@@_before_list:
+    \@@_start_list:nn
+      { \tl_use:c { l_@@_label_ \@@_level: _tl } }
+      {
+        \use:c { @@_list_arg_two_ \@@_level: : }
+        \@@_before_keys_exec:
+      }
+    \str_if_eq:vnT { c_@@_ #1 _base_tl } { enumerate }
+      { \legacy_if_set_true:n { @nmbrlist } }
+    \@@_set_item_width:
+    \@@_after_args_exec:
+  }
+\cs_new_protected:Npn \@@_new_env_end:
+  {
+    \@@_second_part:
+  }
+\cs_new_protected:Npn \@@_ensure_block_level:n #1
+  {
+    \int_compare:nNnT {#1} > { 6 }
+      {
+        \IfInstanceExistsT { block } { std-list-6 }
+          {
+            \IfInstanceExistsF { block } { std-list- #1 }
+              { \DeclareInstanceCopy { block } { std-list- #1 } { std-list-6 } }
+          }
+        \cs_if_exist:cF { @list \int_to_roman:n {#1} }
+          { \cs_set_eq:cc { @list \int_to_roman:n {#1} } { @listvi } }
+      }
+  }
+\prg_generate_conditional_variant:Nnn \str_if_eq:nn { vn } { T }
 %    \end{macrocode}
 % \end{macro}
 %

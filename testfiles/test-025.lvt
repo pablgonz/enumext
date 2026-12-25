@@ -1,0 +1,93 @@
+% test-025.lvt -- estructura etiquetada de los entornos de \newenumext
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-025
+%             l3build check test-025
+%
+% Test de regresion del etiquetado (tagged PDF) de los entornos creados con
+% \newenumext: ListNumbering segun la base y la etiqueta, y mas de seis
+% niveles de listas anidadas. Los casos sin etiquetado estan en test-024.
+\input{regression-test}
+
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\usepackage{hyperref}
+\hypersetup
+  {
+    pdfdisplaydoctitle = true,
+    pdftitle           = {test-025: tagged lists of newenumext},
+  }
+\newenumext{tareas}
+\newenumext[base=itemize]{puntos}
+\newenumext[depth=6]{hondo}
+\begin{document}
+
+\section*{The environments of \texttt{newenumext}}
+
+% Estructura: L con ListNumbering Decimal y UpperRoman.
+1. Numbered list.
+
+\begin{tareas}
+  \item One
+  \item Two
+\end{tareas}
+
+\begin{tareas}[label=\Roman*.]
+  \item One
+\end{tareas}
+
+% Estructura: L sin contador (Unordered).
+2. List with base itemize.
+
+\begin{puntos}
+  \item One
+  \item Two
+\end{puntos}
+
+% Estructura: ocho niveles de listas (cuatro de enumext y cuatro de hondo).
+3. More than six nested levels.
+
+\begin{enumext}
+  \item E1
+    \begin{enumext}
+      \item E2
+        \begin{enumext}
+          \item E3
+            \begin{enumext}
+              \item E4
+                \begin{hondo}
+                  \item H1
+                    \begin{hondo}
+                      \item H2
+                        \begin{hondo}
+                          \item H3
+                            \begin{hondo}
+                              \item H4
+                            \end{hondo}
+                        \end{hondo}
+                    \end{hondo}
+                \end{hondo}
+            \end{enumext}
+        \end{enumext}
+    \end{enumext}
+\end{enumext}
+
+\START
+
+\SHOWPDFTAGS
+
+\OMIT
+
+\end{document}
