@@ -33,7 +33,7 @@
 
 -- General package identification
 module     = "enumext"
-pkgversion = "2.8"
+pkgversion = "2.9"
 pkgdate    = "2026-12-26"
 ltxrelease = "2026-11-01"
 

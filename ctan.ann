@@ -1,11 +1,11 @@
-Release v2.8
+Release v2.9
 – \AddEnumextCounter accepts an optional list of values, so start* and
   widest can take a string with a registered counter style.
 – start* and widest raise an error when the label style cannot convert
   the string, instead of ignoring it.
 – labelwidth and widest are kept whatever their order with label.
 – item-break: footnotes in whole-row items keep their order.
-– Tagged PDF: with footnotehyper v2.0, \makesavenoteenv is applied to
+– Tagged PDF: with footnotehyper v2.9, \makesavenoteenv is applied to
   enumext and enumext* automatically.
 – Tagged PDF: no empty paragraph structures around the items of enumext*
   and keyans*.
