@@ -61,6 +61,14 @@
     \end{desc}
   }
 
+% 4a. Estilo multiline: la etiqueta se parte en lineas de labelwidth.
+\BOXTEST{[4a] style=multiline}
+  {
+    \begin{desc}[style=multiline, labelwidth=4em, align=right]
+      \item[Something long] Two lines of text for the label.
+    \end{desc}
+  }
+
 \TYPE{=== B. style en enumext ===}
 
 % 4. nextline con etiquetas numeradas y con etiqueta propia.

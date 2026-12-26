@@ -8,7 +8,7 @@
 %
 % Test de regresion del etiquetado (tagged PDF) de los entornos de
 % \newenumext con la base description (ListNumbering Description) y de los
-% estilos sameline y nextline. Los casos sin etiquetado estan en test-028.
+% estilos sameline, nextline y multiline. Los casos sin etiquetado estan en test-028.
 \input{regression-test}
 
 \DocumentMetadata
@@ -51,6 +51,10 @@
 
 \begin{desc}[style=nextline, labelwidth=4em]
   \item[Something long] Two.
+\end{desc}
+
+\begin{desc}[style=multiline, labelwidth=4em]
+  \item[Something long] Three.
 \end{desc}
 
 \START

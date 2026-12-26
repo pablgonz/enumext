@@ -2678,7 +2678,7 @@ and that is all.
 %
 % \subsection{Key for the style of the labels}\label{subsec:keys-style}
 %
-% \keyexampcmd{style}{standard \textnormal{\textcolor{gray}{\textbar}} sameline \textnormal{\textcolor{gray}{\textbar}} nextline}{standard}[env]
+% \keyexampcmd{style}{standard \textnormal{\textcolor{gray}{\textbar}} sameline \textnormal{\textcolor{gray}{\textbar}} nextline \textnormal{\textcolor{gray}{\textbar}} multiline}{standard}[env]
 % Sets how the text of the items is placed after the label. It is available
 % for all levels of \myenv*[no-index]{enumext} and of the environments created
 % with |\newenumext|, and it is mainly useful for the base |description|
@@ -2693,6 +2693,10 @@ and that is all.
 %     its first line.
 %   \item |nextline|: like |sameline|, but if the label is wider than
 %     \mykey{labelwidth} the text starts in the next line.
+%   \item |multiline|: like |sameline|, but the label is broken into lines of
+%     width \mykey{labelwidth}, aligned as set by \mykey{align}. The label does not
+%     add height to the item, so if it has more lines than the text it can
+%     overlap the next item.
 % \end{enumext}
 %
 % \iffalse
@@ -4333,6 +4337,9 @@ all the worksheets are as follows:
 % supports three options, so a command is created in the
 % style |\parleft| of \mypkg[no-index]{enumitem} that allows placing \emph{multiline labels}
 % using |\parbox|.
+% Since version 3.0 the key \mykey{style}|=multiline| (\S\ref{subsec:keys-style})
+% does the same without a new command; the example is kept to show how the
+% \mykey{wrap-label*} key works.
 %
 % \iffalse
 %<*example>
@@ -12213,11 +12220,14 @@ all the worksheets are as follows:
         \tl_use:c { l_@@_label_fill_left_ \@@_level: _tl }
         \@@_item_starred_exec:
         \tl_use:c { l_@@_label_font_style_ \@@_level: _tl }
-        \bool_if:cTF { l_@@_wrap_label_ \@@_level: _bool }
+        \@@_label_multiline:n
           {
-            \use:c { @@_wrapper_label_ \@@_level: :n } {##1}
+            \bool_if:cTF { l_@@_wrap_label_ \@@_level: _bool }
+              {
+                \use:c { @@_wrapper_label_ \@@_level: :n } {##1}
+              }
+              {##1}
           }
-          {##1}
         \tl_use:c { l_@@_label_fill_right_ \@@_level: _tl }
         \tl_gclear:N \g_@@_item_symbol_aux_tl
       }
@@ -12229,11 +12239,13 @@ all the worksheets are as follows:
 % \begin{important}
 %  The label is not smashed, so a tall label (an image, a duck
 %  drawn with \mypkg[no-index]{tikz}, \ldots) still increases the height of the line as it does with
-%  the standard |\makelabel|. A multi-line label made with |\parbox[t]| needs
-%  |\leavevmode| at the start of the paragraph (see |\labelbx| in
-%  \S\ref{subsec:description-multiline}), otherwise the box starts in
-%  \emph{vertical mode} and the baseline is lost, with or without \emph{tagged}
-%  \texttt{PDF}.
+%  the standard |\makelabel|. With \emph{tagged} \texttt{PDF} and \hologo{LaTeX}
+%  releases older than 2027-06-01 a multi-line label made with |\parbox[t]| needs
+%  |\leavevmode| at the start of the paragraph and the tagging suspended (see
+%  |\labelbx| in \S\ref{subsec:description-multiline}); otherwise the box starts
+%  in \emph{vertical mode}, the baseline is lost and the structure is not valid.
+%  Without tagging, or with \hologo{LaTeX} 2027-06-01 or later, it is not needed.
+%  The style |multiline| of the \mykey{style} key does it automatically.
 % \end{important}
 %
 %    \begin{macrocode}
@@ -12241,9 +12253,12 @@ all the worksheets are as follows:
   {
     \@@_item_starred_exec:
     \tl_use:c { l_@@_label_font_style_ \@@_level: _tl }
-    \bool_if:cTF { l_@@_wrap_label_ \@@_level: _bool }
-      { \use:c { @@_wrapper_label_ \@@_level: :n } {#1} }
-      {#1}
+    \@@_label_multiline:n
+      {
+        \bool_if:cTF { l_@@_wrap_label_ \@@_level: _bool }
+          { \use:c { @@_wrapper_label_ \@@_level: :n } {#1} }
+          {#1}
+      }
   }
 %    \end{macrocode}
 %   The label is measured first (with \emph{tagged} \texttt{PDF} suspended) so
@@ -13463,7 +13478,8 @@ all the worksheets are as follows:
 % \subsubsection{Styles for the labels: the \texttt{style} key}\label{subsubsec:style}
 %
 % \begin{variable}[int]{\l_@@_label_style_X_tl}
-%   The style of the labels of each level: |standard|, |sameline| or |nextline|.
+%   The style of the labels of each level: |standard|, |sameline|, |nextline| or
+%   |multiline|.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_new_vars_label_style:n
   {
@@ -13481,7 +13497,7 @@ all the worksheets are as follows:
   {
     \keys_define:nn { enumext / #1 }
       {
-        style .choices:nn = { standard, sameline, nextline }
+        style .choices:nn = { standard, sameline, nextline, multiline }
           { \tl_set_eq:cN { l_@@_label_style_ #2 _tl } \l_keys_choice_tl },
         style .initial:n = standard,
         style .value_required:n = true,
@@ -13522,7 +13538,57 @@ all the worksheets are as follows:
           }
       }
   }
-\prg_generate_conditional_variant:Nnn \str_if_eq:nn { ve } { T, F }
+\prg_generate_conditional_variant:Nnn \str_if_eq:nn { ve } { T, F, TF }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_label_multiline:n, \@@_multiline_box:n}
+%   With the style |multiline| the label is typeset in a |\parbox[t]| of width
+%   \mykey{labelwidth}, aligned as set by \mykey{align}. With \hologo{LaTeX}
+%   2027-06-01 or later the |\parbox| is used directly. With older releases a
+%   |\parbox| in the label needs |\leavevmode| to keep the baseline when
+%   |\DocumentMetadata| is used, and its structure is not valid, so the box is
+%   typeset with the tagging suspended.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_label_multiline:n
+  {
+    \str_if_eq:veTF { l_@@_label_style_ \@@_level: _tl } { multiline }
+      {
+        \strut
+        \smash
+          {
+            \@@_multiline_box:n
+              {
+                \str_case:vn { l_@@_align_label_pos_ \@@_level: _str }
+                  {
+                    { l } { \raggedright }
+                    { r } { \raggedleft }
+                    { c } { \centering }
+                  }
+                #1
+              }
+          }
+      }
+      {#1}
+  }
+\IfFormatAtLeastTF { 2027-06-01 }
+  {
+    \cs_new_protected:Nn \@@_multiline_box:n
+      {
+        \parbox [ t ] { \dim_use:c { l_@@_labelwidth_ \@@_level: _dim } }
+          {#1}
+      }
+  }
+  {
+    \cs_new_protected:Nn \@@_multiline_box:n
+      {
+        \SuspendTagging { enumext }
+        \parbox [ t ] { \dim_use:c { l_@@_labelwidth_ \@@_level: _dim } }
+          { \leavevmode #1 }
+        \ResumeTagging { enumext }
+      }
+  }
+\cs_generate_variant:Nn \str_case:nn { v }
 %    \end{macrocode}
 % \end{macro}
 %

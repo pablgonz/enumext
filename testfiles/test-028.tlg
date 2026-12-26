@@ -331,9 +331,122 @@ TEST 3: [3] style=nextline
 <argument> ... long] Two. \end {desc} }\showbox 0 
 l. ...  }
 ============================================================
+============================================================
+TEST 4: [4a] style=multiline
+============================================================
+> \box...=
+\vbox(32.0+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 10.0 plus 4.0 minus 5.0
+.\glue -10.0 plus -4.0 minus -5.0
+.\glue 6.0 plus 2.0 minus 4.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(8.39996+3.60004)x301.66702, glue set 168.80702fil, shifted 43.33298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(8.39996+3.60004)x0.0, direction TLT
+...\glue 0.0
+...\glue -40.0
+...\glue -3.33298
+...\hbox(8.39996+3.60004)x40.0, direction TLT
+....\glue 0.0 plus 1.0fill
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\rule(8.39996+3.60004)x0.0
+....\hbox(0.0+0.0)x40.0, direction TLT
+.....\vbox(6.97+26.01)x40.0, direction TLT
+......\hbox(6.97+0.11)x40.0, glue set 9.18fil, direction TLT
+.......\glue(\leftskip) 0.0 plus 1.0fil
+.......\localpar
+........\localinterlinepenalty=0
+........\localbrokenpenalty=0
+........\localleftbox=null
+........\localrightbox=null
+.......\hbox(0.0+0.0)x0.0, direction TLT
+.......\TU/lmr/bx/n/10 S
+.......\TU/lmr/bx/n/10 o
+.......\TU/lmr/bx/n/10 m
+.......\TU/lmr/bx/n/10 e
+.......\TU/lmr/bx/n/10 -
+.......\discretionary (penalty 50)
+.......\glue(\rightskip) 0.0
+......\penalty 250
+......\glue(\baselineskip) 4.95
+......\hbox(6.94+2.01)x40.0, glue set 13.81fil, direction TLT
+.......\glue(\leftskip) 0.0 plus 1.0fil
+.......\TU/lmr/bx/n/10 t
+.......\TU/lmr/bx/n/10 h
+.......\TU/lmr/bx/n/10 i
+.......\TU/lmr/bx/n/10 n
+.......\TU/lmr/bx/n/10 g
+.......\glue(\rightskip) 0.0
+......\penalty 150
+......\glue(\baselineskip) 3.05
+......\hbox(6.94+2.01)x40.0, glue set 18.92fil, direction TLT
+.......\glue(\leftskip) 0.0 plus 1.0fil
+.......\TU/lmr/bx/n/10 l
+.......\TU/lmr/bx/n/10 o
+.......\TU/lmr/bx/n/10 n
+.......\TU/lmr/bx/n/10 g
+.......\penalty 10000
+.......\glue(\parfillskip) 0.0
+.......\glue(\rightskip) 0.0
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 T
+..\kern-0.83 (font)
+..\TU/lmr/m/n/10 w
+..\kern-0.28 (font)
+..\TU/lmr/m/n/10 o
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 l
+..\TU/lmr/m/n/10 i
+..\TU/lmr/m/n/10 n
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 s
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 f
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 t
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 x
+..\TU/lmr/m/n/10 t
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 f
+..\TU/lmr/m/n/10 o
+..\TU/lmr/m/n/10 r
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 t
+..\TU/lmr/m/n/10 h
+..\TU/lmr/m/n/10 e
+..\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+..\TU/lmr/m/n/10 l
+..\TU/lmr/m/n/10 a
+..\discretionary (penalty 50)
+...< \TU/lmr/m/n/10 -
+..\TU/lmr/m/n/10 b
+..\kern0.28 (font)
+..\TU/lmr/m/n/10 e
+..\TU/lmr/m/n/10 l
+..\TU/lmr/m/n/10 .
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 10.0 plus 3.0 minus 5.0
+! OK.
+<argument> ... the label. \end {desc} }\showbox 0 
+l. ...  }
+============================================================
 === B. style en enumext ===
 ============================================================
-TEST 4: [4] enumext con style=nextline
+TEST 5: [4] enumext con style=nextline
 ============================================================
 > \box...=
 \vbox(59.05+0.0)x345.0, direction TLT
@@ -428,7 +541,7 @@ l. ...  }
 ============================================================
 === C. Errores ===
 ============================================================
-TEST 5: [5] unknown style
+TEST 6: [5] unknown style
 ============================================================
 ! LaTeX Error: Key 'enumext/level-1/style' accepts only a fixed set of choices.
 For immediate help type H <return>.
