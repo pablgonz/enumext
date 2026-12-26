@@ -182,7 +182,7 @@ TEST 1: [11] la caja completa
 .\glue 4.0 plus 1.0 minus 3.0
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
-.\hbox(7.5+2.49)x345.0, direction TLT
+.\hbox(7.5+2.49)x345.0, glue set 0.00002fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
@@ -197,14 +197,14 @@ TEST 1: [11] la caja completa
 ...\glue 3.33298
 ..\penalty 0
 ..\glue -16.39297
-..\hbox(7.5+2.49)x168.40176, direction TLT
+..\hbox(7.5+2.49)x168.40175, direction TLT
 ...\hbox(7.5+2.49)x13.06, glue set - 0.1fil, direction TLT
 ....\TU/lmr/bx/n/10 A
 ....\TU/lmr/bx/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.22)x152.00879, direction TLT
-....\hbox(6.83+0.22)x152.00879, glue set 133.94879fil, direction TLT
+...\vbox(6.83+0.22)x152.00877, direction TLT
+....\hbox(6.83+0.22)x152.00877, glue set 133.94878fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -219,7 +219,7 @@ TEST 1: [11] la caja completa
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 8.19649
-..\hbox(7.5+2.49)x168.40176, direction TLT
+..\hbox(7.5+2.49)x168.40175, direction TLT
 ...\hbox(7.5+0.0)x0.0, glue set - 8.33298fil, direction TLT
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ....\TU/lmr/m/n/10 *
@@ -229,8 +229,8 @@ TEST 1: [11] la caja completa
 ....\TU/lmr/bx/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.11)x152.00879, direction TLT
-....\hbox(6.83+0.11)x152.00879, glue set 135.42879fil, direction TLT
+...\vbox(6.83+0.11)x152.00877, direction TLT
+....\hbox(6.83+0.11)x152.00877, glue set 135.42877fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -250,20 +250,20 @@ TEST 1: [11] la caja completa
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
 .\glue(\baselineskip) 2.01
-.\hbox(7.5+2.49)x345.0, direction TLT
+.\hbox(7.5+2.49)x345.0, glue set 0.00002fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\hbox(7.5+2.49)x345.00002, direction TLT
+..\hbox(7.5+2.49)x344.99998, direction TLT
 ...\hbox(7.5+2.49)x13.06, glue set 0.28fil, direction TLT
 ....\TU/lmr/bx/n/10 C
 ....\TU/lmr/bx/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.77+0.11)x328.60704, direction TLT
-....\hbox(6.77+0.11)x328.60704, glue set 309.91705fil, direction TLT
+...\vbox(6.77+0.11)x328.60701, direction TLT
+....\hbox(6.77+0.11)x328.60701, glue set 309.91699fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -385,7 +385,7 @@ TEST 3: [13] base=description: la etiqueta empuja el texto
 .\glue 4.0 plus 1.0 minus 3.0
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
-.\hbox(6.94+2.01)x345.0, direction TLT
+.\hbox(6.94+2.01)x345.0, glue set 0.00002fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
@@ -400,7 +400,7 @@ TEST 3: [13] base=description: la etiqueta empuja el texto
 ...\glue 3.33298
 ..\penalty 0
 ..\glue -3.33298
-..\hbox(6.94+2.01)x171.66676, direction TLT
+..\hbox(6.94+2.01)x171.66675, direction TLT
 ...\hbox(6.94+2.01)x71.70001, direction TLT
 ....\TU/lmr/bx/n/10 E
 ....\TU/lmr/bx/n/10 t
@@ -420,8 +420,8 @@ TEST 3: [13] base=description: la etiqueta empuja el texto
 ....\TU/lmr/bx/n/10 a
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.22)x96.63377, direction TLT
-....\hbox(6.83+0.22)x96.63377, glue set 78.57378fil, direction TLT
+...\vbox(6.83+0.22)x96.63376, direction TLT
+....\hbox(6.83+0.22)x96.63376, glue set 78.57376fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -436,13 +436,13 @@ TEST 3: [13] base=description: la etiqueta empuja el texto
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 1.66649
-..\hbox(6.83+0.11)x171.66676, direction TLT
+..\hbox(6.83+0.11)x171.66675, direction TLT
 ...\hbox(6.8+0.0)x7.56, direction TLT
 ....\TU/lmr/bx/n/10 E
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.11)x160.77379, direction TLT
-....\hbox(6.83+0.11)x160.77379, glue set 144.19379fil, direction TLT
+...\vbox(6.83+0.11)x160.77377, direction TLT
+....\hbox(6.83+0.11)x160.77377, glue set 144.19377fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -462,18 +462,18 @@ TEST 3: [13] base=description: la etiqueta empuja el texto
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
 .\glue(\baselineskip) 3.22
-.\hbox(6.77+0.11)x345.0, glue set 173.33324fil, direction TLT
+.\hbox(6.77+0.11)x345.0, glue set 173.33325fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\hbox(6.77+0.11)x171.66676, direction TLT
+..\hbox(6.77+0.11)x171.66675, direction TLT
 ...\hbox(0.0+0.0)x0.0, direction TLT
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.77+0.11)x168.33379, direction TLT
-....\hbox(6.77+0.11)x168.33379, glue set 149.64378fil, direction TLT
+...\vbox(6.77+0.11)x168.33377, direction TLT
+....\hbox(6.77+0.11)x168.33377, glue set 149.64377fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0

@@ -315,7 +315,7 @@ TEST 4: [4] enumext* con fnsymbol*
 .\glue 4.0 plus 1.0 minus 3.0
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
-.\hbox(7.05+2.16)x345.0, direction TLT
+.\hbox(7.05+2.16)x345.0, glue set 0.00002fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
@@ -330,13 +330,13 @@ TEST 4: [4] enumext* con fnsymbol*
 ...\glue 3.33298
 ..\penalty 0
 ..\glue -12.21298
-..\hbox(6.83+0.22)x169.44676, direction TLT
+..\hbox(6.83+0.22)x169.44675, direction TLT
 ...\hbox(4.66+0.0)x8.88, glue set 3.88fil, direction TLT
 ....\TU/lmr/m/n/10 ∗
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.22)x157.23378, direction TLT
-....\hbox(6.83+0.22)x157.23378, glue set 139.17378fil, direction TLT
+...\vbox(6.83+0.22)x157.23376, direction TLT
+....\hbox(6.83+0.22)x157.23376, glue set 139.17377fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -351,13 +351,13 @@ TEST 4: [4] enumext* con fnsymbol*
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 6.10649
-..\hbox(7.05+2.16)x169.44676, direction TLT
+..\hbox(7.05+2.16)x169.44675, direction TLT
 ...\hbox(7.05+2.16)x8.88, glue set 4.44fil, direction TLT
 ....\TU/lmr/m/n/10 †
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.11)x157.23378, direction TLT
-....\hbox(6.83+0.11)x157.23378, glue set 140.65378fil, direction TLT
+...\vbox(6.83+0.11)x157.23376, direction TLT
+....\hbox(6.83+0.11)x157.23376, glue set 140.65376fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -377,19 +377,19 @@ TEST 4: [4] enumext* con fnsymbol*
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
 .\glue(\baselineskip) 2.69
-.\hbox(7.15+2.15)x345.0, direction TLT
+.\hbox(7.15+2.15)x345.0, glue set 0.00002fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\hbox(7.05+2.05)x169.44676, direction TLT
+..\hbox(7.05+2.05)x169.44675, direction TLT
 ...\hbox(7.05+2.05)x8.88, glue set 4.44fil, direction TLT
 ....\TU/lmr/m/n/10 ‡
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.77+0.11)x157.23378, direction TLT
-....\hbox(6.77+0.11)x157.23378, glue set 138.54378fil, direction TLT
+...\vbox(6.77+0.11)x157.23376, direction TLT
+....\hbox(6.77+0.11)x157.23376, glue set 138.54376fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -406,13 +406,13 @@ TEST 4: [4] enumext* con fnsymbol*
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 6.10649
-..\hbox(7.15+2.15)x169.44676, direction TLT
+..\hbox(7.15+2.15)x169.44675, direction TLT
 ...\hbox(7.15+2.15)x8.88, glue set 4.04001fil, direction TLT
 ....\TU/lmr/m/n/10 ^^a7
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(7.05+0.22)x157.23378, direction TLT
-....\hbox(7.05+0.22)x157.23378, glue set 126.64378fil, direction TLT
+...\vbox(7.05+0.22)x157.23376, direction TLT
+....\hbox(7.05+0.22)x157.23376, glue set 126.64377fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -782,7 +782,7 @@ TEST 8: [10] enumext* con fnsymbol*, columns, widest y start
 .\glue 4.0 plus 1.0 minus 3.0
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
-.\hbox(7.05+2.16)x345.0, direction TLT
+.\hbox(7.05+2.16)x345.0, glue set 0.00002fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
@@ -797,13 +797,13 @@ TEST 8: [10] enumext* con fnsymbol*, columns, widest y start
 ...\glue 3.33298
 ..\penalty 0
 ..\glue -12.21298
-..\hbox(7.05+2.16)x169.44676, direction TLT
+..\hbox(7.05+2.16)x169.44675, direction TLT
 ...\hbox(7.05+2.16)x8.88, glue set 4.44fil, direction TLT
 ....\TU/lmr/m/n/10 †
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.22)x157.23378, direction TLT
-....\hbox(6.83+0.22)x157.23378, glue set 139.17378fil, direction TLT
+...\vbox(6.83+0.22)x157.23376, direction TLT
+....\hbox(6.83+0.22)x157.23376, glue set 139.17377fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -818,13 +818,13 @@ TEST 8: [10] enumext* con fnsymbol*, columns, widest y start
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 6.10649
-..\hbox(7.05+2.05)x169.44676, direction TLT
+..\hbox(7.05+2.05)x169.44675, direction TLT
 ...\hbox(7.05+2.05)x8.88, glue set 4.44fil, direction TLT
 ....\TU/lmr/m/n/10 ‡
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.11)x157.23378, direction TLT
-....\hbox(6.83+0.11)x157.23378, glue set 140.65378fil, direction TLT
+...\vbox(6.83+0.11)x157.23376, direction TLT
+....\hbox(6.83+0.11)x157.23376, glue set 140.65376fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -844,19 +844,19 @@ TEST 8: [10] enumext* con fnsymbol*, columns, widest y start
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
 .\glue(\baselineskip) 2.69
-.\hbox(7.15+2.15)x345.0, direction TLT
+.\hbox(7.15+2.15)x345.0, glue set 0.00002fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\hbox(7.15+2.15)x169.44676, direction TLT
+..\hbox(7.15+2.15)x169.44675, direction TLT
 ...\hbox(7.15+2.15)x8.88, glue set 4.04001fil, direction TLT
 ....\TU/lmr/m/n/10 ^^a7
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.77+0.11)x157.23378, direction TLT
-....\hbox(6.77+0.11)x157.23378, glue set 138.54378fil, direction TLT
+...\vbox(6.77+0.11)x157.23376, direction TLT
+....\hbox(6.77+0.11)x157.23376, glue set 138.54376fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -873,13 +873,13 @@ TEST 8: [10] enumext* con fnsymbol*, columns, widest y start
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 6.10649
-..\hbox(7.05+1.94)x169.44676, direction TLT
+..\hbox(7.05+1.94)x169.44675, direction TLT
 ...\hbox(6.94+1.94)x8.88, glue set 2.77fil, direction TLT
 ....\TU/lmr/m/n/10 ^^b6
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(7.05+0.22)x157.23378, direction TLT
-....\hbox(7.05+0.22)x157.23378, glue set 126.64378fil, direction TLT
+...\vbox(7.05+0.22)x157.23376, direction TLT
+....\hbox(7.05+0.22)x157.23376, glue set 126.64377fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1576,7 +1576,7 @@ TEST 16: [16] enumext* con vowel*, columns y start*
 .\glue 4.0 plus 1.0 minus 3.0
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
-.\hbox(7.5+2.5)x345.0, direction TLT
+.\hbox(7.5+2.5)x345.0, glue set 0.00002fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
@@ -1591,15 +1591,15 @@ TEST 16: [16] enumext* con vowel*, columns y start*
 ...\glue 3.33298
 ..\penalty 0
 ..\glue -12.78297
-..\hbox(7.5+2.5)x169.30426, direction TLT
+..\hbox(7.5+2.5)x169.30424, direction TLT
 ...\hbox(7.5+2.5)x9.45, glue set - 2.21fil, direction TLT
 ....\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
 ....\TU/lmr/m/n/10 e
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.22)x156.52129, direction TLT
-....\hbox(6.83+0.22)x156.52129, glue set 138.46129fil, direction TLT
+...\vbox(6.83+0.22)x156.52127, direction TLT
+....\hbox(6.83+0.22)x156.52127, glue set 138.46127fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1614,15 +1614,15 @@ TEST 16: [16] enumext* con vowel*, columns y start*
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 6.3915
-..\hbox(7.5+2.5)x169.30426, direction TLT
+..\hbox(7.5+2.5)x169.30424, direction TLT
 ...\hbox(7.5+2.5)x9.45, glue set - 0.55fil, direction TLT
 ....\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
 ....\TU/lmr/m/n/10 i
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.11)x156.52129, direction TLT
-....\hbox(6.83+0.11)x156.52129, glue set 139.94128fil, direction TLT
+...\vbox(6.83+0.11)x156.52127, direction TLT
+....\hbox(6.83+0.11)x156.52127, glue set 139.94127fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1642,21 +1642,21 @@ TEST 16: [16] enumext* con vowel*, columns y start*
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
 .\glue(\baselineskip) 2.0
-.\hbox(7.5+2.5)x345.0, glue set 175.69574fil, direction TLT
+.\hbox(7.5+2.5)x345.0, glue set 175.69576fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\hbox(7.5+2.5)x169.30426, direction TLT
+..\hbox(7.5+2.5)x169.30424, direction TLT
 ...\hbox(7.5+2.5)x9.45, glue set - 2.77fil, direction TLT
 ....\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
 ....\TU/lmr/m/n/10 o
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.77+0.11)x156.52129, direction TLT
-....\hbox(6.77+0.11)x156.52129, glue set 137.83128fil, direction TLT
+...\vbox(6.77+0.11)x156.52127, direction TLT
+....\hbox(6.77+0.11)x156.52127, glue set 137.83127fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0

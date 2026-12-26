@@ -4366,13 +4366,13 @@ TEST 36: [36] mini-right* y mini-sep en enumext*
 ============================================================
 Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 [] [] 
-\hbox(0.0+26.94)x250.0, direction TLT
+\hbox(0.0+15.27)x250.0, direction TLT
 .\localpar
 ..\localinterlinepenalty=0
 ..\localbrokenpenalty=0
 ..\localleftbox=null
 ..\localrightbox=null
-.\vbox(0.0+26.94)x178.54936, direction TLT
+.\vbox(0.0+15.05)x178.54936, direction TLT
 ..\glue 0.0
 ..\penalty -51
 ..\glue 8.0 plus 2.0 minus 4.0
@@ -4380,7 +4380,7 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 ..\glue 4.0 minus 3.0
 ..\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ..\glue(\parskip) 0.0
-..\hbox(6.83+0.22)x178.54936, direction TLT
+..\hbox(6.83+0.22)x178.54936, glue set 0.00002fil, direction TLT
 ...\localpar
 ....\localinterlinepenalty=0
 ....\localbrokenpenalty=0
@@ -4395,14 +4395,14 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 ....\glue 3.33298
 ...\penalty 0
 ...\glue -11.11298
-...\hbox(6.83+0.22)x86.49644, direction TLT
+...\hbox(6.83+0.22)x86.49643, direction TLT
 ....\hbox(6.66+0.0)x7.78, direction TLT
 .....\TU/lmr/m/n/10 1
 .....\TU/lmr/m/n/10 .
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 ....\glue 3.33298
-....\vbox(6.83+0.22)x75.38347, direction TLT
-.....\hbox(6.83+0.22)x75.38347, glue set 57.32347fil, direction TLT
+....\vbox(6.83+0.22)x75.38345, direction TLT
+.....\hbox(6.83+0.22)x75.38345, glue set 57.32346fil, direction TLT
 ......\localpar
 .......\localinterlinepenalty=0
 .......\localbrokenpenalty=0
@@ -4416,18 +4416,15 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 ......\penalty 10000
 ......\glue(\parfillskip) 0.0 plus 1.0fil
 ......\glue(\rightskip) 0.0
-...\glue(\rightskip) 0.0
-..\penalty 300
-..\glue(\baselineskip) 4.95
-..\hbox(6.83+0.11)x178.54936, glue set 92.05292fil, direction TLT
-...\hbox(6.83+0.11)x86.49644, direction TLT
+...\glue 5.55649
+...\hbox(6.83+0.11)x86.49643, direction TLT
 ....\hbox(6.66+0.0)x7.78, direction TLT
 .....\TU/lmr/m/n/10 2
 .....\TU/lmr/m/n/10 .
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 ....\glue 3.33298
-....\vbox(6.83+0.11)x75.38347, direction TLT
-.....\hbox(6.83+0.11)x75.38347, glue set 58.80347fil, direction TLT
+....\vbox(6.83+0.11)x75.38345, direction TLT
+.....\hbox(6.83+0.11)x75.38345, glue set 58.80345fil, direction TLT
 ......\localpar
 .......\localinterlinepenalty=0
 .......\localbrokenpenalty=0
@@ -4496,18 +4493,18 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 .\glue(\parfillskip) 0.0 plus 1.0fil
 .\glue(\rightskip) 0.0
 > \box...=
-\vbox(34.94+0.0)x250.0, direction TLT
+\vbox(23.27+0.0)x250.0, direction TLT
 .\penalty 10000
 .\glue 0.0
 .\glue(\parskip) 0.0 plus 1.0
 .\glue(\parskip) 0.0
-.\hbox(0.0+26.94)x250.0, direction TLT
+.\hbox(0.0+15.27)x250.0, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\vbox(0.0+26.94)x178.54936, direction TLT
+..\vbox(0.0+15.05)x178.54936, direction TLT
 ...\glue 0.0
 ...\penalty -51
 ...\glue 8.0 plus 2.0 minus 4.0
@@ -4515,7 +4512,7 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 ...\glue 4.0 minus 3.0
 ...\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ...\glue(\parskip) 0.0
-...\hbox(6.83+0.22)x178.54936, direction TLT
+...\hbox(6.83+0.22)x178.54936, glue set 0.00002fil, direction TLT
 ....\localpar
 .....\localinterlinepenalty=0
 .....\localbrokenpenalty=0
@@ -4530,14 +4527,14 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 .....\glue 3.33298
 ....\penalty 0
 ....\glue -11.11298
-....\hbox(6.83+0.22)x86.49644, direction TLT
+....\hbox(6.83+0.22)x86.49643, direction TLT
 .....\hbox(6.66+0.0)x7.78, direction TLT
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 .....\glue 3.33298
-.....\vbox(6.83+0.22)x75.38347, direction TLT
-......\hbox(6.83+0.22)x75.38347, glue set 57.32347fil, direction TLT
+.....\vbox(6.83+0.22)x75.38345, direction TLT
+......\hbox(6.83+0.22)x75.38345, glue set 57.32346fil, direction TLT
 .......\localpar
 ........\localinterlinepenalty=0
 ........\localbrokenpenalty=0
@@ -4551,18 +4548,15 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 .......\penalty 10000
 .......\glue(\parfillskip) 0.0 plus 1.0fil
 .......\glue(\rightskip) 0.0
-....\glue(\rightskip) 0.0
-...\penalty 300
-...\glue(\baselineskip) 4.95
-...\hbox(6.83+0.11)x178.54936, glue set 92.05292fil, direction TLT
-....\hbox(6.83+0.11)x86.49644, direction TLT
+....\glue 5.55649
+....\hbox(6.83+0.11)x86.49643, direction TLT
 .....\hbox(6.66+0.0)x7.78, direction TLT
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 .....\glue 3.33298
-.....\vbox(6.83+0.11)x75.38347, direction TLT
-......\hbox(6.83+0.11)x75.38347, glue set 58.80347fil, direction TLT
+.....\vbox(6.83+0.11)x75.38345, direction TLT
+......\hbox(6.83+0.11)x75.38345, glue set 58.80345fil, direction TLT
 .......\localpar
 ........\localinterlinepenalty=0
 ........\localbrokenpenalty=0

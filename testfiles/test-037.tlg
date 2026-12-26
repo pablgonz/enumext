@@ -1,0 +1,48 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+=== A. resume anidado en resume=serie ===
+Defining \g__enumext_series_z_i_tl on line ...
+Defining \g__enumext_series_z_i_int on line ...
+\g__enumext_series_z_i_int=\count...
+enumXi: 2 (debe ser 2)
+enumXii: 3 (debe ser 3)
+enumXvii: 2 (debe ser 2)
+listai: 2 (debe ser 2)
+filai: 2 (debe ser 2)
+enumXi: 4 (debe ser 4)
+Defining \g__enumext_series_y_lista@i_tl on line ...
+Defining \g__enumext_series_y_lista@i_int on line ...
+\g__enumext_series_y_lista@i_int=\count...
+listai: 2 (debe ser 2)
+listaii: 2 (debe ser 2)
+enumXi: 5 (debe ser 5)
+enumXii: 2 (debe ser 2)
+=== B. Filas: debe haber 0 rotas ===
+Defining \l_fila_box on line ...
+\l_fila_box=\box...
+Defining \g_rotas_int on line ...
+\g_rotas_int=\count...
+Defining \FILAS on line ...
+enumext*, columns=2, : 0 rotas
+enumext*, columns=2, mini-env=60pt: 0 rotas
+enumext*, columns=2, mini-env=60pt,rightmargin=7pt: 0 rotas
+fila, columns=2, mini-env=60pt: 0 rotas
+enumext*, columns=3, : 0 rotas
+enumext*, columns=3, mini-env=60pt: 0 rotas
+enumext*, columns=3, mini-env=60pt,rightmargin=7pt: 0 rotas
+fila, columns=3, mini-env=60pt: 0 rotas
+enumext*, columns=4, : 0 rotas
+enumext*, columns=4, mini-env=60pt: 0 rotas
+enumext*, columns=4, mini-env=60pt,rightmargin=7pt: 0 rotas
+fila, columns=4, mini-env=60pt: 0 rotas
+enumext*, columns=5, : 0 rotas
+enumext*, columns=5, mini-env=60pt: 0 rotas
+enumext*, columns=5, mini-env=60pt,rightmargin=7pt: 0 rotas
+fila, columns=5, mini-env=60pt: 0 rotas
+enumext*, columns=6, : 0 rotas
+enumext*, columns=6, mini-env=60pt: 0 rotas
+enumext*, columns=6, mini-env=60pt,rightmargin=7pt: 0 rotas
+fila, columns=6, mini-env=60pt: 0 rotas
+=== C. El caso de dos columnas en enumext ===
+alto: 27.05pt
+alto de una fila: 27.05pt

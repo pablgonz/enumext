@@ -65,8 +65,9 @@ You can run:
 - `l3build doc` to build the documentation.
 - `l3build install` put all files  in your `TEXMFHOME`.
 - `l3build uninstall` will remove them.
-- `l3build testpkg` to test files.
-- `l3build examples` to compile example files.
+- `l3build check` to run the regression tests in `testfiles/`.
+- `l3build testSE` to compile and validate the files in `sources/test-pkg/`.
+- `l3build example` to compile the example files in `sources/samples/`.
 
 ## License
 
@@ -79,19 +80,20 @@ conditions of the [LaTeX Project Public License](https://www.latex-project.org/l
 ├── README.md
 ├── build.lua
 ├── ctan.ann
-└── sources
-    ├── CTANREADME.md
-    ├── enumext.dtx
-    ├── enumext.ins
-    ├── enumext.sty
-    └── test-pkg
-        ├── enumext-01.tex
-        ├── enumext-02.tex
-        ├── enumext-03.tex
-        ├── enumext-04.tex
-        ├── enumext-05.tex
-        ├── enumext-06.tex
-        ├── enumext-07.tex
+├── enumext.pdf
+├── sources
+│   ├── CTANREADME.md
+│   ├── enumext.dtx
+│   ├── enumext.ins
+│   ├── enumext.sty
+│   ├── mylhmc.lua
+│   ├── mylhmc.sty
+│   ├── samples
+│   │   └── enumext-exa-1.tex … enumext-exa-6.tex
+│   └── test-pkg
+│       └── enumext-01.tex … enumext-11.tex
+└── testfiles
+    └── test-001.lvt … test-100.lvt
 ```
 
 ## Copyright

@@ -1220,7 +1220,7 @@ TEST 8: [8] enumext*: item unido \item (2) y \item [X] con lista
 .\glue 4.0 plus 1.0 minus 3.0
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
-.\hbox(7.16+44.11)x250.0, direction TLT
+.\hbox(7.16+44.11)x250.0, glue set 0.00003fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
@@ -1235,14 +1235,14 @@ TEST 8: [8] enumext*: item unido \item (2) y \item [X] con lista
 ...\glue 3.33298
 ..\penalty 0
 ..\glue -11.11298
-..\hbox(7.16+0.0)x80.86378, direction TLT
+..\hbox(7.16+0.0)x80.86377, direction TLT
 ...\hbox(6.66+0.0)x7.78, direction TLT
 ....\TU/lmr/m/n/10 1
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(7.16+0.0)x69.75081, direction TLT
-....\hbox(7.16+0.0)x69.75081, glue set 47.25081fil, direction TLT
+...\vbox(7.16+0.0)x69.7508, direction TLT
+....\hbox(7.16+0.0)x69.7508, glue set 47.2508fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1257,14 +1257,14 @@ TEST 8: [8] enumext*: item unido \item (2) y \item [X] con lista
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 3.70433
-..\hbox(6.83+44.11)x165.4319, direction TLT
+..\hbox(6.83+44.11)x165.43187, direction TLT
 ...\hbox(6.66+0.0)x7.78, direction TLT
 ....\TU/lmr/m/n/10 2
 ....\TU/lmr/m/n/10 .
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+44.11)x154.31892, direction TLT
-....\hbox(6.83+0.0)x154.31892, glue set 133.07892fil, direction TLT
+...\vbox(6.83+44.11)x154.3189, direction TLT
+....\hbox(6.83+0.0)x154.3189, glue set 133.07889fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1285,7 +1285,7 @@ TEST 8: [8] enumext*: item unido \item (2) y \item [X] con lista
 ....\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ....\glue(\parskip) 0.0
 ....\glue(\baselineskip) 7.52
-....\hbox(4.48+0.11)x129.31892, glue set 115.99892fil, shifted 25.0, direction TLT
+....\hbox(4.48+0.11)x129.3189, glue set 115.99889fil, shifted 25.0, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1313,7 +1313,7 @@ TEST 8: [8] enumext*: item unido \item (2) y \item [X] con lista
 ....\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ....\glue(\parskip) 0.0
 ....\glue(\baselineskip) 4.95
-....\hbox(6.94+0.11)x129.31892, glue set 112.63893fil, shifted 25.0, direction TLT
+....\hbox(6.94+0.11)x129.3189, glue set 112.6389fil, shifted 25.0, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1343,19 +1343,19 @@ TEST 8: [8] enumext*: item unido \item (2) y \item [X] con lista
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
 .\glue(\lineskip) 1.0
-.\hbox(6.83+24.0)x250.0, glue set 169.13622fil, direction TLT
+.\hbox(6.83+24.0)x250.0, glue set 169.13623fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\hbox(6.83+24.0)x80.86378, direction TLT
+..\hbox(6.83+24.0)x80.86377, direction TLT
 ...\hbox(6.83+0.0)x7.78, glue set 0.28fil, direction TLT
 ....\TU/lmr/m/n/10 X
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.8+24.0)x69.75081, direction TLT
-....\hbox(6.8+0.0)x69.75081, glue set 49.32082fil, direction TLT
+...\vbox(6.8+24.0)x69.7508, direction TLT
+....\hbox(6.8+0.0)x69.7508, glue set 49.3208fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1376,7 +1376,7 @@ TEST 8: [8] enumext*: item unido \item (2) y \item [X] con lista
 ....\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ....\glue(\parskip) 0.0
 ....\glue(\baselineskip) 4.95
-....\hbox(7.05+0.0)x44.75081, glue set 35.86081fil, shifted 25.0, direction TLT
+....\hbox(7.05+0.0)x44.7508, glue set 35.8608fil, shifted 25.0, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0

@@ -2771,7 +2771,8 @@
 % \begin{important}*
 % The items of an inline list are part of the paragraph: only other inline lists
 % can be nested in them, |\item*| gives an error and the storage system does not
-% work inside them. In tagged \texttt{PDF} the list is placed between two
+% work inside them. Displayed equations cannot be used in them either, only
+% formulas that belong to the paragraph. In tagged \texttt{PDF} the list is placed between two
 % \texttt{text-block} structures of the paragraph and the separators are
 % artifacts.
 % \end{important}
@@ -4686,6 +4687,9 @@ all the worksheets are as follows:
 %   \item \myfile{test-034}, \myfile{test-035} and \myfile{test-036}: |\footnote| in these
 %     environments, with the \mykey{inline} and \mykey{mini-env} keys and in nested
 %     lists, without tagging, with |tagging=on| and with \mypkg[no-index]{footnotehyper};
+%   \item \myfile{test-037}: the \mykey{resume} key in a list nested in another one that
+%     continues a series, and the rows of the \emph{horizontal} environments with
+%     many different widths;
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -4812,6 +4816,10 @@ all the worksheets are as follows:
 %      \item Fixed the \mykey{resume} and \mykey{resume*} keys in \myenv*[no-index]{enumext}
 %        nested in \myenv*[no-index]{enumext*}, and the other way round, which
 %        looked for the series in both environments.
+%      \item Fixed the \mykey{resume} key in a list nested in another one that
+%        continues a series, which skipped the count of the nested lists.
+%      \item Fixed the rows of \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*}, whose
+%        last item could go to the next row because of the rounding of the widths.
 %      \item Fixed the \mykey{mini-right} key, which only centered the content the first
 %        time it was used in the document.
 %      \item Fixed |\footnote| in the \mykey{mini-right} key and in \myenv*[no-index]{enumext*}
@@ -14152,7 +14160,9 @@ all the worksheets are as follows:
 %
 % \begin{macro}[int]{\@@_parse_keys:n}
 %  The \myhlc|\@@_parse_keys:n| function first clears the
-%  variable \myhlc|\l_@@_series_name_str| used by the key \mykey[env]{series}, executes
+%  variables \myhlc|\l_@@_series_name_str| and \myhlc|\l_@@_series_name_tl| used by the
+%  keys \mykey[env]{series} and \mykey[env]{resume}, so a nested list does not take the
+%  series of the outer one, executes
 %  the \mymeta{keys} saved by |\setenumext| (\S\ref{subsubsec:series-default}) and then
 %  checks if it is at the \emph{\enquote{first level}}; if so, it
 %  processes the \mymeta{keys} and then executes the function
@@ -14168,6 +14178,7 @@ all the worksheets are as follows:
     \tl_if_novalue:nF {#1}
       {
         \str_clear:N \l_@@_series_name_str
+        \tl_clear:N \l_@@_series_name_tl
         \@@_series_default_exec:en { \@@_level: } {#1}
         \@@_labelwidth_reset:
         \int_compare:nNnTF { \l_@@_level_int } = { 1 }
@@ -15794,10 +15805,12 @@ all the worksheets are as follows:
 %
 % \subsubsection{Functions for item box width}
 %
-% \begin{macro}[int]{\@@_starred_columns_set_vii:, \@@_starred_columns_set_viii:}
+% \begin{macro}[int]{\@@_starred_columns_set_vii:, \@@_starred_columns_set_viii:,
+%                    \l_@@_row_excess_dim}
 %   Sets the default value for the \emph{width of the box} containing the
 %   \mymeta{content} of the items for \myenv*[no-index]{enumext*} environment.
 %    \begin{macrocode}
+\dim_new:N \l_@@_row_excess_dim
 \cs_new_protected:Npn \@@_define_starred_columns_set:nn #1#2
   {
     \cs_new_protected:cn { @@_starred_columns_set_ #2 : }
@@ -15838,6 +15851,28 @@ all the worksheets are as follows:
               {
                 \use:c { l_@@_rightmargin_ #2 _dim }
               }
+          }
+%    \end{macrocode}
+%  The divisions are rounded, so a full row can be some scaled points wider than
+%  |\linewidth|, and then the last item would go to the next row. The excess is
+%  subtracted from the \emph{width of the box}.
+%    \begin{macrocode}
+        \dim_set:Nn \l_@@_row_excess_dim
+          {
+            ( \use:c { l_@@_item_width_ #2 _dim }
+              + \use:c { l_@@_labelwidth_ #2 _dim }
+              + \use:c { l_@@_labelsep_ #2 _dim } )
+            * \use:c { l_@@_columns_ #2 _int }
+            + \use:c { l_@@_columns_sep_ #2 _dim }
+              * \use:c { l_@@_tmpa_ #2 _int }
+            - \linewidth
+          }
+        \bool_lazy_and:nnT
+          { \dim_compare_p:nNn { \l_@@_row_excess_dim } > { \c_zero_dim } }
+          { \dim_compare_p:nNn { \l_@@_row_excess_dim } < { 0.01pt } }
+          {
+            \dim_sub:cn { l_@@_item_width_ #2 _dim }
+              { \l_@@_row_excess_dim }
           }
       }
   }
@@ -16230,11 +16265,12 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_parse_keys_vii:n
   {
+    \str_clear:N \l_@@_series_name_str
+    \tl_clear:N \l_@@_series_name_tl
     \bool_if:NT \l_@@_resume_count_vii_bool
       {
         \@@_resume_last_counter:
       }
-    \str_clear:N \l_@@_series_name_str
     \tl_if_novalue:nTF {#1}
       {
         \@@_series_default_exec:nn { vii } { }
@@ -18367,6 +18403,7 @@ all the worksheets are as follows:
 \cs_new_protected:Npn \@@_new_env_keys:n #1
   {
     \str_clear:N \l_@@_series_name_str
+    \tl_clear:N \l_@@_series_name_tl
     \@@_series_default_exec:en { \@@_level: } {#1}
     \@@_labelwidth_reset:
     \keys_set:en

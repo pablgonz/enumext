@@ -1,0 +1,117 @@
+% test-037.lvt -- resume en listas anidadas y filas completas (sin etiquetado)
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-037
+%             l3build check test-037
+%
+% Test de regresion de dos correcciones: resume en una lista anidada en otra
+% que continua una serie, que se saltaba la cuenta de las anidadas, y las
+% filas de enumext* y de los entornos horizontales de \newenumext, donde el
+% ultimo item pasaba a la fila siguiente por el redondeo de los anchos.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\newenumext{lista}
+\newenumext[horizontal=true]{fila}
+\newcommand\VAL[2]{\TYPE{#1: \the\value{#1} (debe ser #2)}}
+\begin{document}
+
+\START
+
+\TYPE{=== A. resume anidado en resume=serie ===}
+
+\begin{enumext}[series=z]
+  \item P
+    \begin{enumext}\item A\item B\item C\end{enumext}
+\end{enumext}
+\begin{enumext}[resume=z]
+  \item \VAL{enumXi}{2}
+    \begin{enumext}\item A\item B\end{enumext}
+  \item Q
+    \begin{enumext}[resume]\item \VAL{enumXii}{3}\end{enumext}
+    \begin{enumext*}\item A\end{enumext*}
+    \begin{enumext*}[resume]\item \VAL{enumXvii}{2}\end{enumext*}
+    \begin{lista}\item A\end{lista}
+    \begin{lista}[resume]\item \VAL{listai}{2}\end{lista}
+    \begin{fila}\item A\end{fila}
+    \begin{fila}[resume]\item \VAL{filai}{2}\end{fila}
+\end{enumext}
+\begin{enumext}[resume=z]
+  \item \VAL{enumXi}{4}
+\end{enumext}
+
+\setenumext{resume=z}
+\begin{lista}[series=y]\item A\end{lista}
+\begin{lista}[resume=y]
+  \item \VAL{listai}{2}
+    \begin{lista}\item A\end{lista}
+    \begin{lista}[resume]\item \VAL{listaii}{2}\end{lista}
+\end{lista}
+\begin{enumext}
+  \item \VAL{enumXi}{5}
+    \begin{enumext}\item A\end{enumext}
+    \begin{enumext}[resume]\item \VAL{enumXii}{2}\end{enumext}
+\end{enumext}
+
+\TYPE{=== B. Filas: debe haber 0 rotas ===}
+
+% \FILAS{entorno}{columnas}{llaves}: compone la misma fila completa con 80
+% anchos distintos y cuenta las que ocupan mas de una linea.
+\ExplSyntaxOn
+\box_new:N \l_fila_box
+\int_new:N \g_rotas_int
+\cs_new_protected:Npn \FILAS #1#2#3
+  {
+    \int_gzero:N \g_rotas_int
+    \int_step_inline:nn { 80 }
+      {
+        \vbox_set:Nn \l_fila_box
+          {
+            \hsize = \dim_eval:n { 250pt + 1pt * ##1 * 173 / 100 }
+            \linewidth = \hsize \columnwidth = \hsize
+            \begin{#1}[columns=#2, nosep, #3]
+              \prg_replicate:nn {#2} { \item x }
+            \end{#1}
+          }
+        \dim_compare:nNnT
+          { \box_ht:N \l_fila_box + \box_dp:N \l_fila_box } > { 19pt }
+          { \int_gincr:N \g_rotas_int }
+      }
+    \TYPE { #1,~columns=#2,~\tl_to_str:n {#3}:~\int_use:N \g_rotas_int \c_space_tl rotas }
+  }
+\int_step_inline:nnn { 2 } { 6 }
+  {
+    \FILAS { enumext* } {#1} { }
+    \FILAS { enumext* } {#1} { mini-env=60pt }
+    \FILAS { enumext* } {#1} { mini-env=60pt, rightmargin=7pt }
+    \FILAS { fila } {#1} { mini-env=60pt }
+  }
+\ExplSyntaxOff
+
+\TYPE{=== C. El caso de dos columnas en enumext ===}
+
+\begin{enumext}
+  \item P\par
+    \setbox0=\vbox
+      {%
+        \begin{enumext*}[columns=2, mini-env=3cm, mini-right={D}]
+          \item Uno \item Dos
+        \end{enumext*}%
+      }
+    \TYPE{alto: \the\dimexpr\ht0+\dp0\relax}
+    \setbox0=\vbox
+      {%
+        \begin{enumext*}[columns=1, mini-env=3cm, mini-right={D}]
+          \item Uno
+        \end{enumext*}%
+      }
+    \TYPE{alto de una fila: \the\dimexpr\ht0+\dp0\relax}
+\end{enumext}
+
+\END

@@ -1198,7 +1198,7 @@ Package enumext Info: Answers in 'kaf' (enumext): OK, items = answers.
 .\glue(\parskip) 2.0 plus 1.0 minus 1.0
 .\glue(\parskip) 0.0
 .\glue(\baselineskip) 2.44
-.\hbox(7.5+2.5)x333.88702, shifted 11.11298, direction TLT
+.\hbox(7.5+2.5)x333.88702, glue set 0.00002fil, shifted 11.11298, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
@@ -1213,14 +1213,14 @@ Package enumext Info: Answers in 'kaf' (enumext): OK, items = answers.
 ...\glue 3.33298
 ..\penalty 0
 ..\glue -16.39297
-..\hbox(7.5+2.5)x162.84528, direction TLT
+..\hbox(7.5+2.5)x162.84526, direction TLT
 ...\hbox(7.5+2.5)x13.06, glue set 1.67fil, direction TLT
 ....\TU/lmr/m/n/10 A
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.11)x146.4523, direction TLT
-....\hbox(6.83+0.11)x146.4523, glue set 111.2523fil, direction TLT
+...\vbox(6.83+0.11)x146.45229, direction TLT
+....\hbox(6.83+0.11)x146.45229, glue set 111.25229fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1239,14 +1239,14 @@ Package enumext Info: Answers in 'kaf' (enumext): OK, items = answers.
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 8.19649
-..\hbox(7.5+2.5)x162.84528, direction TLT
+..\hbox(7.5+2.5)x162.84526, direction TLT
 ...\hbox(7.5+2.5)x13.06, glue set 2.09fil, direction TLT
 ....\TU/lmr/m/n/10 B
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(7.5+2.5)x146.4523, direction TLT
-....\hbox(7.5+2.5)x146.4523, glue set 63.6123fil, direction TLT
+...\vbox(7.5+2.5)x146.45229, direction TLT
+....\hbox(7.5+2.5)x146.45229, glue set 63.61229fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1285,20 +1285,20 @@ Package enumext Info: Answers in 'kaf' (enumext): OK, items = answers.
 .\glue(\parskip) 2.0 plus 1.0 minus 1.0
 .\glue(\parskip) 0.0
 .\glue(\baselineskip) 2.0
-.\hbox(7.5+2.5)x333.88702, shifted 11.11298, direction TLT
+.\hbox(7.5+2.5)x333.88702, glue set 0.00002fil, shifted 11.11298, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\hbox(7.5+2.5)x162.84528, direction TLT
+..\hbox(7.5+2.5)x162.84526, direction TLT
 ...\hbox(7.5+2.5)x13.06, glue set 1.95fil, direction TLT
 ....\TU/lmr/m/n/10 C
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.77+0.11)x146.4523, direction TLT
-....\hbox(6.77+0.11)x146.4523, glue set 113.9023fil, direction TLT
+...\vbox(6.77+0.11)x146.45229, direction TLT
+....\hbox(6.77+0.11)x146.45229, glue set 113.90228fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -1320,14 +1320,14 @@ Package enumext Info: Answers in 'kaf' (enumext): OK, items = answers.
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 8.19649
-..\hbox(7.5+2.5)x162.84528, direction TLT
+..\hbox(7.5+2.5)x162.84526, direction TLT
 ...\hbox(7.5+2.5)x13.06, glue set 1.53fil, direction TLT
 ....\TU/lmr/m/n/10 D
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(7.05+0.22)x146.4523, direction TLT
-....\hbox(7.05+0.22)x146.4523, glue set 115.8623fil, direction TLT
+...\vbox(7.05+0.22)x146.45229, direction TLT
+....\hbox(7.05+0.22)x146.45229, glue set 115.86229fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -2301,7 +2301,7 @@ Package enumext Info: Answers in 'kal' (enumext): OK, items = answers.
 .\glue(\parskip) 2.0 plus 1.0 minus 1.0
 .\glue(\parskip) 0.0
 .\glue(\baselineskip) 2.44
-.\hbox(7.5+2.5)x333.88702, shifted 11.11298, direction TLT
+.\hbox(7.5+2.5)x333.88702, glue set 0.00002fil, shifted 11.11298, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
@@ -2316,14 +2316,14 @@ Package enumext Info: Answers in 'kal' (enumext): OK, items = answers.
 ...\glue 3.33298
 ..\penalty 0
 ..\glue -16.39297
-..\hbox(7.5+2.5)x162.84528, direction TLT
+..\hbox(7.5+2.5)x162.84526, direction TLT
 ...\hbox(7.5+2.5)x13.06, glue set 1.67fil, direction TLT
 ....\TU/lmr/m/n/10 A
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.83+0.11)x146.4523, direction TLT
-....\hbox(6.83+0.11)x146.4523, glue set 111.2523fil, direction TLT
+...\vbox(6.83+0.11)x146.45229, direction TLT
+....\hbox(6.83+0.11)x146.45229, glue set 111.25229fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -2342,7 +2342,7 @@ Package enumext Info: Answers in 'kal' (enumext): OK, items = answers.
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 8.19649
-..\hbox(7.5+2.5)x162.84528, direction TLT
+..\hbox(7.5+2.5)x162.84526, direction TLT
 ...\hbox(4.65279+0.0)x0.0, glue set - 16.39297fil, direction TLT
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ....\hbox(4.65279+0.0)x13.06, glue set 8.05998fil, direction TLT
@@ -2356,8 +2356,8 @@ Package enumext Info: Answers in 'kal' (enumext): OK, items = answers.
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(7.5+2.5)x146.4523, direction TLT
-....\hbox(7.5+2.5)x146.4523, glue set 63.6123fil, direction TLT
+...\vbox(7.5+2.5)x146.45229, direction TLT
+....\hbox(7.5+2.5)x146.45229, glue set 63.61229fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -2396,20 +2396,20 @@ Package enumext Info: Answers in 'kal' (enumext): OK, items = answers.
 .\glue(\parskip) 2.0 plus 1.0 minus 1.0
 .\glue(\parskip) 0.0
 .\glue(\baselineskip) 2.0
-.\hbox(7.5+2.5)x333.88702, shifted 11.11298, direction TLT
+.\hbox(7.5+2.5)x333.88702, glue set 0.00002fil, shifted 11.11298, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\hbox(7.5+2.5)x162.84528, direction TLT
+..\hbox(7.5+2.5)x162.84526, direction TLT
 ...\hbox(7.5+2.5)x13.06, glue set 1.95fil, direction TLT
 ....\TU/lmr/m/n/10 C
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(6.77+0.11)x146.4523, direction TLT
-....\hbox(6.77+0.11)x146.4523, glue set 113.9023fil, direction TLT
+...\vbox(6.77+0.11)x146.45229, direction TLT
+....\hbox(6.77+0.11)x146.45229, glue set 113.90228fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -2431,14 +2431,14 @@ Package enumext Info: Answers in 'kal' (enumext): OK, items = answers.
 .....\glue(\parfillskip) 0.0 plus 1.0fil
 .....\glue(\rightskip) 0.0
 ..\glue 8.19649
-..\hbox(7.5+2.5)x162.84528, direction TLT
+..\hbox(7.5+2.5)x162.84526, direction TLT
 ...\hbox(7.5+2.5)x13.06, glue set 1.53fil, direction TLT
 ....\TU/lmr/m/n/10 D
 ....\TU/lmr/m/n/10 )
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 3.33298
-...\vbox(7.05+0.22)x146.4523, direction TLT
-....\hbox(7.05+0.22)x146.4523, glue set 115.8623fil, direction TLT
+...\vbox(7.05+0.22)x146.45229, direction TLT
+....\hbox(7.05+0.22)x146.45229, glue set 115.86229fil, direction TLT
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0

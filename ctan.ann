@@ -1,11 +1,19 @@
 Release v2.9
-– \AddEnumextCounter accepts an optional list of values, so start* and
-  widest can take a string with a registered counter style.
-– start* and widest raise an error when the label style cannot convert
-  the string, instead of ignoring it.
-– labelwidth and widest are kept whatever their order with label.
-– item-break: footnotes in whole-row items keep their order.
-– Tagged PDF: with footnotehyper v2.9, \makesavenoteenv is applied to
-  enumext and enumext* automatically.
-– Tagged PDF: no empty paragraph structures around the items of enumext*
-  and keyans*.
+– New commands \newenumext and \provideenumext to create list environments
+  with their own levels and counters, based on enumerate, itemize or
+  description. They can be vertical, like enumext, or horizontal, like
+  enumext*.
+– New key inline to typeset a list inside the paragraph, with the keys
+  itemjoin, itemjoin* and afterlabel.
+– New key style to place the text after the label, with the values
+  standard, sameline, nextline and multiline.
+– \setenumext accepts series, resume with a series name and resume*, so all
+  the lists can continue the same series.
+– Fixed resume and resume* in nested lists, and an error in enumext*
+  nested in a list with the key series.
+– Fixed the footnotes in mini-right and in enumext* nested in a list with
+  mini-env, which stayed inside the minipage.
+– Fixed the centering of mini-right, the space below enumext* and keyans*,
+  and rows that could lose their last item because of rounding.
+– Tagged PDF: no space characters are added to the label by \item* and
+  mark-ans.

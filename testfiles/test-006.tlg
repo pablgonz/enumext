@@ -9375,7 +9375,7 @@ l. ...  }
 TEST 40: [40] enumext* con mini-right y dos columnas
 ============================================================
 > \box...=
-\vbox(87.05+1.94)x250.0, direction TLT
+\vbox(63.05+1.94)x250.0, direction TLT
 .\hbox(7.16+0.11)x250.0, glue set 224.95fil, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
@@ -9396,13 +9396,13 @@ TEST 40: [40] enumext* con mini-right y dos columnas
 .\glue 4.95
 .\glue(\parskip) 0.0 plus 1.0
 .\glue(\parskip) 0.0
-.\hbox(0.0+55.05)x250.0, glue set 3.33298fill, direction TLT
+.\hbox(0.0+31.05)x250.0, glue set 3.33298fill, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\vbox(0.0+55.05)x161.30876, direction TLT
+..\vbox(0.0+31.05)x161.30876, direction TLT
 ...\glue 0.0
 ...\penalty -51
 ...\glue 8.0 plus 2.0 minus 4.0
@@ -9410,7 +9410,7 @@ TEST 40: [40] enumext* con mini-right y dos columnas
 ...\glue 4.0 minus 3.0
 ...\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ...\glue(\parskip) 0.0
-...\hbox(6.83+0.22)x161.30876, direction TLT
+...\hbox(6.83+0.22)x161.30876, glue set 0.00002fil, direction TLT
 ....\localpar
 .....\localinterlinepenalty=0
 .....\localbrokenpenalty=0
@@ -9425,14 +9425,14 @@ TEST 40: [40] enumext* con mini-right y dos columnas
 .....\glue 3.33298
 ....\penalty 0
 ....\glue -11.11298
-....\hbox(6.83+0.22)x77.87614, direction TLT
+....\hbox(6.83+0.22)x77.87613, direction TLT
 .....\hbox(6.66+0.0)x7.78, direction TLT
 ......\TU/lmr/m/n/10 1
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 .....\glue 3.33298
-.....\vbox(6.83+0.22)x66.76317, direction TLT
-......\hbox(6.83+0.22)x66.76317, glue set 48.70317fil, direction TLT
+.....\vbox(6.83+0.22)x66.76315, direction TLT
+......\hbox(6.83+0.22)x66.76315, glue set 48.70316fil, direction TLT
 .......\localpar
 ........\localinterlinepenalty=0
 ........\localbrokenpenalty=0
@@ -9446,18 +9446,15 @@ TEST 40: [40] enumext* con mini-right y dos columnas
 .......\penalty 10000
 .......\glue(\parfillskip) 0.0 plus 1.0fil
 .......\glue(\rightskip) 0.0
-....\glue(\rightskip) 0.0
-...\penalty 300
-...\glue(\baselineskip) 4.95
-...\hbox(6.83+0.11)x161.30876, glue set 83.43262fil, direction TLT
-....\hbox(6.83+0.11)x77.87614, direction TLT
+....\glue 5.55649
+....\hbox(6.83+0.11)x77.87613, direction TLT
 .....\hbox(6.66+0.0)x7.78, direction TLT
 ......\TU/lmr/m/n/10 2
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 .....\glue 3.33298
-.....\vbox(6.83+0.11)x66.76317, direction TLT
-......\hbox(6.83+0.11)x66.76317, glue set 50.18317fil, direction TLT
+.....\vbox(6.83+0.11)x66.76315, direction TLT
+......\hbox(6.83+0.11)x66.76315, glue set 50.18315fil, direction TLT
 .......\localpar
 ........\localinterlinepenalty=0
 ........\localbrokenpenalty=0
@@ -9476,21 +9473,21 @@ TEST 40: [40] enumext* con mini-right y dos columnas
 ....\glue(\rightskip) 0.0
 ...\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ...\glue(\parskip) 0.0
-...\glue(\baselineskip) 5.12
-...\hbox(6.77+0.22)x161.30876, direction TLT
+...\glue(\baselineskip) 4.73
+...\hbox(7.05+0.22)x161.30876, glue set 0.00002fil, direction TLT
 ....\localpar
 .....\localinterlinepenalty=0
 .....\localbrokenpenalty=0
 .....\localleftbox=null
 .....\localrightbox=null
-....\hbox(6.77+0.22)x77.87614, direction TLT
+....\hbox(6.77+0.22)x77.87613, direction TLT
 .....\hbox(6.66+0.22)x7.78, direction TLT
 ......\TU/lmr/m/n/10 3
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 .....\glue 3.33298
-.....\vbox(6.77+0.11)x66.76317, direction TLT
-......\hbox(6.77+0.11)x66.76317, glue set 48.07317fil, direction TLT
+.....\vbox(6.77+0.11)x66.76315, direction TLT
+......\hbox(6.77+0.11)x66.76315, glue set 48.07315fil, direction TLT
 .......\localpar
 ........\localinterlinepenalty=0
 ........\localbrokenpenalty=0
@@ -9506,18 +9503,15 @@ TEST 40: [40] enumext* con mini-right y dos columnas
 .......\penalty 10000
 .......\glue(\parfillskip) 0.0 plus 1.0fil
 .......\glue(\rightskip) 0.0
-....\glue(\rightskip) 0.0
-...\penalty 300
-...\glue(\baselineskip) 4.73
-...\hbox(7.05+0.22)x161.30876, glue set 83.43262fil, direction TLT
-....\hbox(7.05+0.22)x77.87614, direction TLT
+....\glue 5.55649
+....\hbox(7.05+0.22)x77.87613, direction TLT
 .....\hbox(6.77+0.0)x7.78, direction TLT
 ......\TU/lmr/m/n/10 4
 ......\TU/lmr/m/n/10 .
 ......\glue 0.0 plus 1.0fil minus 1.0fil
 .....\glue 3.33298
-.....\vbox(7.05+0.22)x66.76317, direction TLT
-......\hbox(7.05+0.22)x66.76317, glue set 36.17317fil, direction TLT
+.....\vbox(7.05+0.22)x66.76315, direction TLT
+......\hbox(7.05+0.22)x66.76315, glue set 36.17316fil, direction TLT
 .......\localpar
 ........\localinterlinepenalty=0
 ........\localbrokenpenalty=0
