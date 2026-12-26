@@ -7138,7 +7138,8 @@ TEST 29: [29] enumext* con mini-right, modo horizontal
 ...\glue 0.0
 ...\glue 8.0 plus 2.0 minus 4.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -7154,8 +7155,8 @@ TEST 29: [29] enumext* con mini-right, modo horizontal
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -7327,7 +7328,8 @@ TEST 30: [30] enumext* con mini-right, sin texto antes
 ...\glue 0.0
 ...\glue 8.0 plus 2.0 minus 4.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -7343,8 +7345,8 @@ TEST 30: [30] enumext* con mini-right, sin texto antes
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -7531,7 +7533,8 @@ TEST 31: [31] enumext* con mini-right, topsep=0pt
 ...\glue 0.0
 ...\glue 0.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -7547,8 +7550,8 @@ TEST 31: [31] enumext* con mini-right, topsep=0pt
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -7735,7 +7738,8 @@ TEST 32: [32] enumext* con mini-right, nosep
 ...\glue 0.0
 ...\glue 0.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -7751,8 +7755,8 @@ TEST 32: [32] enumext* con mini-right, nosep
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -7940,7 +7944,8 @@ TEST 33: [33] enumext* con mini-right, topsep e itemsep
 ...\glue 0.0
 ...\glue 6.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -7956,8 +7961,8 @@ TEST 33: [33] enumext* con mini-right, topsep e itemsep
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -8145,7 +8150,8 @@ TEST 34: [34] enumext* con mini-right, partopsep
 ...\glue 0.0
 ...\glue 8.0 plus 2.0 minus 4.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -8161,8 +8167,8 @@ TEST 34: [34] enumext* con mini-right, partopsep
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -8350,7 +8356,8 @@ TEST 35: [35] enumext* con mini-right, topsep con estiramiento
 ...\glue 0.0
 ...\glue 12.0 plus 2.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -8366,8 +8373,8 @@ TEST 35: [35] enumext* con mini-right, topsep con estiramiento
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -8573,7 +8580,8 @@ TEST 36: [36] enumext* con mini-right, anidado en modo vertical
 ...\glue 0.0
 ...\glue 8.0 plus 2.0 minus 4.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -8589,8 +8597,8 @@ TEST 36: [36] enumext* con mini-right, anidado en modo vertical
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -8838,7 +8846,8 @@ TEST 37: [37] enumext* con mini-right, anidado en modo horizontal
 ...\glue 0.0
 ...\glue 8.0 plus 2.0 minus 4.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -8854,8 +8863,8 @@ TEST 37: [37] enumext* con mini-right, anidado en modo horizontal
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -9102,7 +9111,8 @@ TEST 38: [38] enumext* con mini-right, anidado con topsep=0pt
 ...\glue 0.0
 ...\glue 0.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -9118,8 +9128,8 @@ TEST 38: [38] enumext* con mini-right, anidado con topsep=0pt
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -9541,7 +9551,8 @@ TEST 40: [40] enumext* con mini-right y dos columnas
 ...\glue 0.0
 ...\glue 8.0 plus 2.0 minus 4.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -9557,8 +9568,8 @@ TEST 40: [40] enumext* con mini-right y dos columnas
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -10125,7 +10136,8 @@ Package enumext Info: Answers in 'kwb' (enumext): NOT OK, items > answers.
 ...\glue 0.0
 ...\glue 4.0 plus 2.0 minus 1.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -10141,8 +10153,8 @@ Package enumext Info: Answers in 'kwb' (enumext): NOT OK, items > answers.
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -10436,7 +10448,8 @@ Package enumext Info: Answers in 'kwc' (enumext): NOT OK, items > answers.
 ...\glue 0.0
 ...\glue 0.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -10452,8 +10465,8 @@ Package enumext Info: Answers in 'kwc' (enumext): NOT OK, items > answers.
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -10745,7 +10758,8 @@ Package enumext Info: Answers in 'kwd' (enumext): NOT OK, items > answers.
 ...\glue 0.0
 ...\glue 0.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -10761,8 +10775,8 @@ Package enumext Info: Answers in 'kwd' (enumext): NOT OK, items > answers.
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -11055,7 +11069,8 @@ Package enumext Info: Answers in 'kwe' (enumext): NOT OK, items > answers.
 ...\glue 0.0
 ...\glue 12.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -11071,8 +11086,8 @@ Package enumext Info: Answers in 'kwe' (enumext): NOT OK, items > answers.
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -11367,7 +11382,8 @@ Package enumext Info: Answers in 'kwf' (enumext): NOT OK, items > answers.
 ...\glue 0.0
 ...\glue 4.0 plus 2.0 minus 1.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -11383,8 +11399,8 @@ Package enumext Info: Answers in 'kwf' (enumext): NOT OK, items > answers.
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -11979,7 +11995,8 @@ Package enumext Info: Answers in 'kwh' (enumext): NOT OK, items > answers.
 ...\glue 0.0
 ...\glue 4.0 plus 2.0 minus 1.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -11995,8 +12012,8 @@ Package enumext Info: Answers in 'kwh' (enumext): NOT OK, items > answers.
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -16608,7 +16625,8 @@ TEST 68: [68] enumext* con mini-right, ultimo item con una macro al final
 ...\glue 0.0
 ...\glue 8.0 plus 2.0 minus 4.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -16624,8 +16642,8 @@ TEST 68: [68] enumext* con mini-right, ultimo item con una macro al final
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -17085,7 +17103,8 @@ Package enumext Info: Answers in 'kzb' (enumext): NOT OK, items > answers.
 ...\glue 0.0
 ...\glue 4.0 plus 2.0 minus 1.0
 ...\vbox(6.94+0.11)x85.35826, direction TLT
-....\hbox(6.94+0.11)x85.35826, glue set 50.19826fil, direction TLT
+....\hbox(6.94+0.11)x85.35826, glue set 25.09914fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -17101,8 +17120,8 @@ Package enumext Info: Answers in 'kzb' (enumext): NOT OK, items > answers.
 .....\TU/lmr/m/n/10 h
 .....\TU/lmr/m/n/10 a
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0

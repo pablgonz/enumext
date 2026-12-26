@@ -21,6 +21,9 @@
 \newenumext[counter=task]{tasks}
 \newenumext[base=itemize]{bullets}
 \newenumext[base=description]{terms}
+\newenumext[horizontal=true, counter=htask]{tasks*}
+\newenumext[horizontal=true, base=itemize]{bullets*}
+\newenumext[horizontal=true, base=description]{terms*}
 \setenumextmeta[tasks,1]{roman}{label=\Roman*.}
 \newlength{\descitemwd}
 \settowidth{\descitemwd}{\textbf{Something long}}
@@ -94,6 +97,39 @@
     more than one line, and the label is broken into lines too. This
     text has more lines than the label.
 \end{terms}
+
+\section{Horizontal lists}
+
+\begin{tasks*}[columns=3, series=rows]
+  \item One \item Two \item* Three
+  \item(2) Four and five \item Six
+\end{tasks*}
+\begin{tasks*}[resume=rows, item-break=true, columns=2]
+  \item(2) This item occupies the whole row.
+  \item A list
+    \begin{bullets}
+      \item First level item
+    \end{bullets}
+  \item Last item
+\end{tasks*}
+
+\begin{bullets*}[columns=3]
+  \item One \item Two \item Three
+\end{bullets*}
+
+\begin{terms*}[columns=2]
+  \item[Something] First entry.
+  \item[Something much longer] The second entry has a text that takes more
+    than one line.
+  \item[Something] Third entry.
+\end{terms*}
+
+\begin{tasks}
+  \item A horizontal list inside a vertical one
+    \begin{tasks*}[columns=2]
+      \item One \item Two
+    \end{tasks*}
+\end{tasks}
 
 \section{Lists inside the paragraph}
 

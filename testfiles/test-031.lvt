@@ -1,0 +1,160 @@
+% test-031.lvt -- entornos horizontales de \newenumext (sin etiquetado)
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-031
+%             l3build check test-031
+%
+% Test de regresion de la clave horizontal de \newenumext: el entorno debe
+% dar las mismas cajas que enumext* con las mismas llaves, las tres bases,
+% series y resume, los comandos con el nombre del entorno, los anidamientos y
+% los mensajes. Tambien prueba lo que se corrigio en enumext*: mini-right en
+% el segundo entorno, el espacio del final y resume en listas anidadas. El
+% caso con etiquetado esta en test-032.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\newenumext[horizontal=true, counter=fila]{filas*}
+\newenumext[horizontal=true, base=itemize]{puntos*}
+\newenumext[horizontal=true, base=description, depth=3]{fichas}
+\newenumext{tareas}
+\newcommand\VAL[2]{\TYPE{#1: \the\value{#1} (debe ser #2)}}
+\newcommand\CUR{\TYPE{ref: \csname @currentlabel\endcsname}}
+\begin{document}
+
+% \SAME{titulo}{llaves}{items}: escribe si las cajas de enumext* y filas*
+% tienen las mismas dimensiones.
+\newbox\CAJAA \newbox\CAJAB
+\newcommand\SAME[3]
+  {%
+    \setbox\CAJAA=\vbox{\hsize=300pt \begin{enumext*}[#2]#3\end{enumext*}}%
+    \setbox\CAJAB=\vbox{\hsize=300pt \begin{filas*}[#2]#3\end{filas*}}%
+    \TYPE{#1: enumext* \the\ht\CAJAA\space x \the\wd\CAJAA,
+      filas* \the\ht\CAJAB\space x \the\wd\CAJAB\space
+      \ifdim\ht\CAJAA=\ht\CAJAB igual\else DISTINTO\fi}%
+  }
+\newcommand\BOXTEST[2]
+  {%
+    \TEST{#1}
+      {%
+        \setbox0=\vbox{\hsize=250pt \parindent=0pt #2}%
+        \showbox0
+      }%
+  }
+
+\START
+
+\TYPE{=== A. Igual que enumext* ===}
+
+\SAME{[1] columns=3}{columns=3}{\item Uno \item Dos \item Tres \item Cuatro}
+\SAME{[2] item(2)}{columns=3}{\item Uno \item(2) Dos \item Tres}
+\SAME{[3] item*}{columns=2}{\item Uno \item* Dos}
+\SAME{[4] item*[simbolo][sep]}{columns=2}{\item Uno \item*[+][3pt] Dos}
+\SAME{[5] item[opt]}{columns=2}{\item[X] Uno \item Dos}
+\SAME{[6] labelwidth, labelsep, list-offset}
+  {columns=2, labelwidth=1cm, labelsep=5pt, list-offset=10pt}{\item Uno \item Dos}
+\SAME{[7] item-break}{columns=2, item-break=true}{\item(2) Uno \item Dos \item Tres}
+\SAME{[8] nosep, above, below}{nosep, above=5pt, below=7pt}{\item Uno \item Dos}
+\SAME{[9] mini-env}{mini-env=3cm, mini-right={D}}{\item Uno}
+\SAME{[10] before, first, after}
+  {before={\bfseries}, first={\itshape}, after={x}}{\item Uno}
+
+\BOXTEST{[11] la caja completa}
+  {
+    \begin{filas*}[columns=2, label=\Alph*), font=\bfseries]
+      \item Uno \item* Dos
+      \item(2) Tres
+    \end{filas*}
+  }
+
+\TYPE{=== B. Las otras bases ===}
+
+\BOXTEST{[12] base=itemize}
+  {\begin{puntos*}[columns=2]\item Uno \item Dos\end{puntos*}}
+\TYPE{puntos*i: \the\value{puntos*i} (debe ser 0)}
+
+\BOXTEST{[13] base=description: la etiqueta empuja el texto}
+  {\begin{fichas}[columns=2]\item[Etiqueta larga] Uno \item[E] Dos \item Tres\end{fichas}}
+
+\BOXTEST{[14] base=description con labelwidth}
+  {\begin{fichas}[labelwidth=2cm]\item[E] \TYPE{itemwidth \the\itemwidth}Uno\end{fichas}}
+
+\TYPE{=== C. series, resume, ref y los comandos ===}
+
+\begin{filas*}[series=s, label=(\arabic*)]
+  \item \VAL{filai}{1} \item B\CUR
+\end{filas*}
+\begin{filas*}[resume=s] \item \VAL{filai}{3} \end{filas*}
+\begin{filas*} \item \VAL{filai}{1} \end{filas*}
+\begin{filas*}[resume] \item \VAL{filai}{2} \end{filas*}
+\begin{filas*}[ref=R-\arabic{filai}] \item\CUR\ X \end{filas*}
+\setenumext[filas*]{resume=s, columns=2}
+\begin{filas*} \item \VAL{filai}{4} \end{filas*}
+\setenumext[filas*]{resume}
+\setenumextmeta[filas*]{romano}{label=\Roman*.}
+\BOXTEST{[15] meta-clave}{\begin{filas*}[romano, start=4]\item Uno\end{filas*}}
+\newcounter{unidad}
+\resetenumext[filas*]{unidad}
+\stepcounter{unidad}
+\begin{filas*} \item \VAL{filai}{1} \end{filas*}
+
+\TYPE{=== D. Anidamientos ===}
+
+\BOXTEST{[16] en enumext, y con tareas y enumext dentro}
+  {
+    \begin{enumext}
+      \item P
+        \begin{filas*}[columns=2, label=\alph*)]
+          \item A \begin{tareas}\item T\end{tareas}
+          \item B \begin{enumext}\item E\end{enumext}
+          \item C \begin{itemize}\item I\end{itemize}
+        \end{filas*}
+      \item Q
+    \end{enumext}
+  }
+
+\TYPE{=== E. Lo corregido en enumext* ===}
+
+\setbox0=\vbox{\begin{enumext*}[columns=2]\item A\item B\item C\end{enumext*}}
+\setbox2=\vbox{\begin{enumext*}[columns=2]\item A\item B\item C\end{enumext*}}
+\TYPE{[17] dos listas iguales: \ifdim\ht0=\ht2 igual\else DISTINTO\fi}
+\BOXTEST{[18] mini-right centra tambien la segunda vez}
+  {
+    \begin{enumext*}[mini-env=3cm, mini-right={D}]\item A\end{enumext*}\par
+    \begin{enumext*}[mini-env=3cm, mini-right={D}]\item A\end{enumext*}
+  }
+\begin{enumext}[series=y] \item \VAL{enumXi}{1} \end{enumext}
+\begin{tareas}[series=y] \item \VAL{tareasi}{1} \end{tareas}
+\begin{enumext*}[series=y] \item \VAL{enumXvii}{1} \end{enumext*}
+\begin{enumext*}
+  \item \begin{enumext}[resume=y] \item \VAL{enumXi}{2} \end{enumext}
+  \item \begin{tareas}[resume=y] \item \VAL{tareasi}{2} \end{tareas}
+\end{enumext*}
+\begin{enumext}
+  \item \begin{enumext*}[resume=y] \item \VAL{enumXvii}{2} \end{enumext*}
+\end{enumext}
+
+\TYPE{=== F. Mensajes ===}
+
+\ExplSyntaxOn
+\TEST { [19]~nested~in~itself }
+  { \begin{filas*} \item A \begin{filas*} \item B \end{filas*} \end{filas*} }
+\TEST { [20]~nested~in~enumext* }
+  { \begin{enumext*} \item A \begin{filas*} \item B \end{filas*} \end{enumext*} }
+\TEST { [21]~enumext*~nested }
+  { \begin{filas*} \item A \begin{enumext*} \item B \end{enumext*} \end{filas*} }
+\TEST { [22]~vertical~keys }
+  { \begin{filas*}[style=nextline] \item A \end{filas*} }
+\TEST { [23]~storage~keys }
+  { \begin{filas*}[save-ans=x] \item A \end{filas*} }
+\TEST { [24]~one~level } { \setenumext [ fichas, 2 ] { nosep } }
+\TEST { [25]~show~length }
+  { \begin{filas*}[show-length=true] \item A \end{filas*} }
+\ExplSyntaxOff
+
+\END

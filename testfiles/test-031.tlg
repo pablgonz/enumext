@@ -1,0 +1,1276 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+=== A. Igual que enumext* ===
+[1] columns=3: enumext* 39.05pt x 345.0pt, filas* 39.05pt x 345.0pt igual
+[2] item(2): enumext* 39.05pt x 345.0pt, filas* 39.05pt x 345.0pt igual
+[3] item*: enumext* 23.72pt x 345.0pt, filas* 23.72pt x 345.0pt igual
+[4] item*[simbolo][sep]: enumext* 23.66pt x 345.0pt, filas* 23.66pt x 345.0pt igual
+[5] item[opt]: enumext* 23.05pt x 345.0pt, filas* 23.05pt x 345.0pt igual
+[6] labelwidth, labelsep, list-offset: enumext* 23.05pt x 345.0pt, filas* 23.05pt x 345.0pt igual
+[7] item-break: enumext* 39.05pt x 345.0pt, filas* 39.05pt x 345.0pt igual
+[8] nosep, above, below: enumext* 30.94pt x 345.0pt, filas* 30.94pt x 345.0pt igual
+Overfull \hbox (41.66702pt too wide) in paragraph at lines ...
+[] [] 
+\hbox(0.0+15.05)x300.0, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\vbox(0.0+15.05)x256.30876, direction TLT
+..\glue 0.0
+..\penalty -51
+..\glue 8.0 plus 2.0 minus 4.0
+..\glue -8.0 plus -2.0 minus -4.0
+..\glue 4.0 minus 3.0
+..\glue(\parskip) 4.0 plus 2.0 minus 1.0
+..\glue(\parskip) 0.0
+..\hbox(6.83+0.22)x256.30876, direction TLT
+...\localpar
+....\localinterlinepenalty=0
+....\localbrokenpenalty=0
+....\localleftbox=null
+....\localrightbox=null
+...\hbox(0.0+0.0)x11.11298, direction TLT
+....\glue 11.11298
+....\glue -7.78
+....\glue -3.33298
+....\hbox(0.0+0.0)x7.78, glue set 7.78fil, direction TLT
+.....\glue 0.0 plus 1.0fil
+....\glue 3.33298
+...\penalty 0
+...\glue -11.11298
+...\hbox(6.83+0.22)x256.30876, direction TLT
+....\hbox(6.66+0.0)x7.78, direction TLT
+.....\TU/lmr/m/n/10 1
+.....\TU/lmr/m/n/10 .
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 3.33298
+....\vbox(6.83+0.22)x245.19579, direction TLT
+.....\hbox(6.83+0.22)x245.19579, glue set 227.13579fil, direction TLT
+......\localpar
+.......\localinterlinepenalty=0
+.......\localbrokenpenalty=0
+.......\localleftbox=null
+.......\localrightbox=null
+......\hbox(0.0+0.0)x0.0, direction TLT
+......\glue 0.0
+......\TU/lmr/m/n/10 U
+......\TU/lmr/m/n/10 n
+......\TU/lmr/m/n/10 o
+......\penalty 10000
+......\glue(\parfillskip) 0.0 plus 1.0fil
+......\glue(\rightskip) 0.0
+...\penalty 10000
+...\glue(\parfillskip) 0.0 plus 1.0fil
+...\glue(\rightskip) 0.0
+..\glue(\parskip) 4.0 plus 2.0 minus 1.0
+..\glue(\parskip) 0.0
+..\glue -4.0 plus -2.0 minus -1.0
+..\glue 0.0
+..\penalty -51
+.\glue 0.0 plus 1.0fill
+.\vbox(0.0+14.83)x85.35826, direction TLT
+..\glue 0.0
+..\glue 8.0 plus 2.0 minus 4.0
+..\vbox(6.83+0.0)x85.35826, direction TLT
+...\hbox(6.83+0.0)x85.35826, glue set 38.85913fil, direction TLT
+....\glue(\leftskip) 0.0 plus 1.0fil
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(0.0+0.0)x0.0, direction TLT
+....\TU/lmr/m/n/10 D
+....\penalty 10000
+....\glue(\parfillskip) 0.0
+....\glue(\rightskip) 0.0 plus 1.0fil
+.\penalty 10000
+.\glue(\parfillskip) 0.0 plus 1.0fil
+.\glue(\rightskip) 0.0
+Overfull \hbox (41.66702pt too wide) in paragraph at lines ...
+[] [] 
+\hbox(0.0+15.05)x300.0, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\vbox(0.0+15.05)x256.30876, direction TLT
+..\glue 0.0
+..\penalty -51
+..\glue 8.0 plus 2.0 minus 4.0
+..\glue -8.0 plus -2.0 minus -4.0
+..\glue 4.0 minus 3.0
+..\glue(\parskip) 4.0 plus 2.0 minus 1.0
+..\glue(\parskip) 0.0
+..\hbox(6.83+0.22)x256.30876, direction TLT
+...\localpar
+....\localinterlinepenalty=0
+....\localbrokenpenalty=0
+....\localleftbox=null
+....\localrightbox=null
+...\hbox(0.0+0.0)x11.11298, direction TLT
+....\glue 11.11298
+....\glue -7.78
+....\glue -3.33298
+....\hbox(0.0+0.0)x7.78, glue set 7.78fil, direction TLT
+.....\glue 0.0 plus 1.0fil
+....\glue 3.33298
+...\penalty 0
+...\glue -11.11298
+...\hbox(6.83+0.22)x256.30876, direction TLT
+....\hbox(6.66+0.0)x7.78, direction TLT
+.....\TU/lmr/m/n/10 1
+.....\TU/lmr/m/n/10 .
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 3.33298
+....\vbox(6.83+0.22)x245.19579, direction TLT
+.....\hbox(6.83+0.22)x245.19579, glue set 227.13579fil, direction TLT
+......\localpar
+.......\localinterlinepenalty=0
+.......\localbrokenpenalty=0
+.......\localleftbox=null
+.......\localrightbox=null
+......\hbox(0.0+0.0)x0.0, direction TLT
+......\glue 0.0
+......\TU/lmr/m/n/10 U
+......\TU/lmr/m/n/10 n
+......\TU/lmr/m/n/10 o
+......\penalty 10000
+......\glue(\parfillskip) 0.0 plus 1.0fil
+......\glue(\rightskip) 0.0
+...\penalty 10000
+...\glue(\parfillskip) 0.0 plus 1.0fil
+...\glue(\rightskip) 0.0
+..\glue(\parskip) 4.0 plus 2.0 minus 1.0
+..\glue(\parskip) 0.0
+..\glue -4.0 plus -2.0 minus -1.0
+..\glue 0.0
+..\penalty -51
+.\glue 0.0 plus 1.0fill
+.\vbox(0.0+14.83)x85.35826, direction TLT
+..\glue 0.0
+..\glue 8.0 plus 2.0 minus 4.0
+..\vbox(6.83+0.0)x85.35826, direction TLT
+...\hbox(6.83+0.0)x85.35826, glue set 38.85913fil, direction TLT
+....\glue(\leftskip) 0.0 plus 1.0fil
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(0.0+0.0)x0.0, direction TLT
+....\TU/lmr/m/n/10 D
+....\penalty 10000
+....\glue(\parfillskip) 0.0
+....\glue(\rightskip) 0.0 plus 1.0fil
+.\penalty 10000
+.\glue(\parfillskip) 0.0 plus 1.0fil
+.\glue(\rightskip) 0.0
+[9] mini-env: enumext* 23.05pt x 300.0pt, filas* 23.05pt x 300.0pt igual
+[10] before, first, after: enumext* 38.86pt x 345.0pt, filas* 38.86pt x 345.0pt igual
+============================================================
+TEST 1: [11] la caja completa
+============================================================
+> \box...=
+\vbox(41.99+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 8.0 plus 3.0 minus 4.0
+.\glue -8.0 plus -3.0 minus -4.0
+.\glue 4.0 plus 1.0 minus 3.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(7.5+2.49)x345.0, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(0.0+0.0)x16.39297, direction TLT
+...\glue 16.39297
+...\glue -13.06
+...\glue -3.33298
+...\hbox(0.0+0.0)x13.06, glue set 13.06fil, direction TLT
+....\glue 0.0 plus 1.0fil
+...\glue 3.33298
+..\penalty 0
+..\glue -16.39297
+..\hbox(7.5+2.49)x168.40176, direction TLT
+...\hbox(7.5+2.49)x13.06, glue set - 0.1fil, direction TLT
+....\TU/lmr/bx/n/10 A
+....\TU/lmr/bx/n/10 )
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.83+0.22)x152.00879, direction TLT
+....\hbox(6.83+0.22)x152.00879, glue set 133.94879fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 U
+.....\TU/lmr/m/n/10 n
+.....\TU/lmr/m/n/10 o
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+..\glue 8.19649
+..\hbox(7.5+2.49)x168.40176, direction TLT
+...\hbox(7.5+0.0)x0.0, glue set - 8.33298fil, direction TLT
+....\glue 0.0 plus 1.0fil minus 1.0fil
+....\TU/lmr/m/n/10 *
+....\kern3.33298
+...\hbox(7.5+2.49)x13.06, glue set 0.41fil, direction TLT
+....\TU/lmr/bx/n/10 B
+....\TU/lmr/bx/n/10 )
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.83+0.11)x152.00879, direction TLT
+....\hbox(6.83+0.11)x152.00879, glue set 135.42879fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 D
+.....\TU/lmr/m/n/10 o
+.....\TU/lmr/m/n/10 s
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\baselineskip) 2.01
+.\hbox(7.5+2.49)x345.0, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(7.5+2.49)x345.00002, direction TLT
+...\hbox(7.5+2.49)x13.06, glue set 0.28fil, direction TLT
+....\TU/lmr/bx/n/10 C
+....\TU/lmr/bx/n/10 )
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.77+0.11)x328.60704, direction TLT
+....\hbox(6.77+0.11)x328.60704, glue set 309.91705fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 T
+.....\kern-0.83 (font)
+.....\TU/lmr/m/n/10 r
+.....\TU/lmr/m/n/10 e
+.....\TU/lmr/m/n/10 s
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue -4.0 plus -2.0 minus -1.0
+.\glue 0.0
+.\penalty -51
+.\glue 8.0 plus 2.0 minus 4.0
+! OK.
+<argument> ... (2) Tres \end {filas*} }\showbox 0 
+l. ...  }
+============================================================
+=== B. Las otras bases ===
+============================================================
+TEST 2: [12] base=itemize
+============================================================
+> \box...=
+\vbox(23.05+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 8.0 plus 3.0 minus 4.0
+.\glue -8.0 plus -3.0 minus -4.0
+.\glue 4.0 plus 1.0 minus 3.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(6.83+0.22)x345.0, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(0.0+0.0)x11.11298, direction TLT
+...\glue 11.11298
+...\glue -7.78
+...\glue -3.33298
+...\hbox(0.0+0.0)x7.78, glue set 7.78fil, direction TLT
+....\glue 0.0 plus 1.0fil
+...\glue 3.33298
+..\penalty 0
+..\glue -11.11298
+..\hbox(6.83+0.22)x169.72176, direction TLT
+...\hbox(3.75+0.0)x7.78, direction TLT
+....\TU/lmr/m/n/10 •
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.83+0.22)x158.60878, direction TLT
+....\hbox(6.83+0.22)x158.60878, glue set 140.54878fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 U
+.....\TU/lmr/m/n/10 n
+.....\TU/lmr/m/n/10 o
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+..\glue 5.55649
+..\hbox(6.83+0.11)x169.72176, direction TLT
+...\hbox(3.75+0.0)x7.78, direction TLT
+....\TU/lmr/m/n/10 •
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.83+0.11)x158.60878, direction TLT
+....\hbox(6.83+0.11)x158.60878, glue set 142.02878fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 D
+.....\TU/lmr/m/n/10 o
+.....\TU/lmr/m/n/10 s
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue -4.0 plus -2.0 minus -1.0
+.\glue 0.0
+.\penalty -51
+.\glue 8.0 plus 2.0 minus 4.0
+! OK.
+<argument> ... \item Dos\end {puntos*}}\showbox 0 
+l. ......olumns=2]\item Uno \item Dos\end{puntos*}}
+============================================================
+puntos*i: 0 (debe ser 0)
+============================================================
+TEST 3: [13] base=description: la etiqueta empuja el texto
+============================================================
+> \box...=
+\vbox(39.05+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 8.0 plus 3.0 minus 4.0
+.\glue -8.0 plus -3.0 minus -4.0
+.\glue 4.0 plus 1.0 minus 3.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(6.94+2.01)x345.0, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(0.0+0.0)x3.33298, direction TLT
+...\glue 3.33298
+...\glue 0.0
+...\glue -3.33298
+...\hbox(0.0+0.0)x0.0, direction TLT
+....\glue 0.0 plus 1.0fil
+...\glue 3.33298
+..\penalty 0
+..\glue -3.33298
+..\hbox(6.94+2.01)x171.66676, direction TLT
+...\hbox(6.94+2.01)x71.70001, direction TLT
+....\TU/lmr/bx/n/10 E
+....\TU/lmr/bx/n/10 t
+....\TU/lmr/bx/n/10 i
+....\discretionary (penalty 50)
+.....< \TU/lmr/bx/n/10 -
+....\TU/lmr/bx/n/10 q
+....\TU/lmr/bx/n/10 u
+....\TU/lmr/bx/n/10 e
+....\TU/lmr/bx/n/10 t
+....\TU/lmr/bx/n/10 a
+....\glue(\spaceskip) 3.83 plus 1.915 minus 1.27667
+....\TU/lmr/bx/n/10 l
+....\TU/lmr/bx/n/10 a
+....\TU/lmr/bx/n/10 r
+....\TU/lmr/bx/n/10 g
+....\TU/lmr/bx/n/10 a
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.83+0.22)x96.63377, direction TLT
+....\hbox(6.83+0.22)x96.63377, glue set 78.57378fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 U
+.....\TU/lmr/m/n/10 n
+.....\TU/lmr/m/n/10 o
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+..\glue 1.66649
+..\hbox(6.83+0.11)x171.66676, direction TLT
+...\hbox(6.8+0.0)x7.56, direction TLT
+....\TU/lmr/bx/n/10 E
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.83+0.11)x160.77379, direction TLT
+....\hbox(6.83+0.11)x160.77379, glue set 144.19379fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 D
+.....\TU/lmr/m/n/10 o
+.....\TU/lmr/m/n/10 s
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\baselineskip) 3.22
+.\hbox(6.77+0.11)x345.0, glue set 173.33324fil, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(6.77+0.11)x171.66676, direction TLT
+...\hbox(0.0+0.0)x0.0, direction TLT
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.77+0.11)x168.33379, direction TLT
+....\hbox(6.77+0.11)x168.33379, glue set 149.64378fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 T
+.....\kern-0.83 (font)
+.....\TU/lmr/m/n/10 r
+.....\TU/lmr/m/n/10 e
+.....\TU/lmr/m/n/10 s
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 8.0 plus 2.0 minus 4.0
+! OK.
+<argument> ... \item Tres\end {fichas}}\showbox 0 
+l. ......] Uno \item[E] Dos \item Tres\end{fichas}}
+============================================================
+============================================================
+TEST 4: [14] base=description con labelwidth
+============================================================
+itemwidth 284.76152pt
+> \box...=
+\vbox(23.05+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 8.0 plus 3.0 minus 4.0
+.\glue -8.0 plus -3.0 minus -4.0
+.\glue 4.0 plus 1.0 minus 3.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(6.83+0.22)x345.0, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(0.0+0.0)x60.23848, direction TLT
+...\glue 60.23848
+...\glue -56.9055
+...\glue -3.33298
+...\hbox(0.0+0.0)x56.9055, glue set 56.9055fil, direction TLT
+....\glue 0.0 plus 1.0fil
+...\glue 3.33298
+..\penalty 0
+..\glue -60.23848
+..\hbox(6.83+0.22)x345.0, direction TLT
+...\hbox(6.8+0.0)x56.9055, glue set 49.3455fil, direction TLT
+....\TU/lmr/bx/n/10 E
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.83+0.22)x284.76152, direction TLT
+....\hbox(6.83+0.22)x284.76152, glue set 266.70154fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 U
+.....\TU/lmr/m/n/10 n
+.....\TU/lmr/m/n/10 o
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue -4.0 plus -2.0 minus -1.0
+.\glue 0.0
+.\penalty -51
+.\glue 8.0 plus 2.0 minus 4.0
+! OK.
+<argument> ...mwidth }Uno\end {fichas}}\showbox 0 
+l. ......{itemwidth \the\itemwidth}Uno\end{fichas}}
+============================================================
+=== C. series, resume, ref y los comandos ===
+Defining \g__enumext_series_s_filas*@i_tl on line ...
+Defining \g__enumext_series_s_filas*@i_int on line ...
+\g__enumext_series_s_filas*@i_int=\count...
+filai: 1 (debe ser 1)
+ref: (2)
+filai: 3 (debe ser 3)
+filai: 1 (debe ser 1)
+filai: 2 (debe ser 2)
+ref: R-1
+filai: 4 (debe ser 4)
+Defining key enumext/filas*/level-1/romano on line ...
+============================================================
+TEST 5: [15] meta-clave
+============================================================
+> \box...=
+\vbox(23.05+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 8.0 plus 3.0 minus 4.0
+.\glue -8.0 plus -3.0 minus -4.0
+.\glue 4.0 plus 1.0 minus 3.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(6.83+0.22)x345.0, glue set 178.75075fil, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(0.0+0.0)x25.00298, direction TLT
+...\glue 25.00298
+...\glue -21.67
+...\glue -3.33298
+...\hbox(0.0+0.0)x21.67, glue set 21.67fil, direction TLT
+....\glue 0.0 plus 1.0fil
+...\glue 3.33298
+..\penalty 0
+..\glue -25.00298
+..\hbox(6.83+0.22)x166.24925, direction TLT
+...\hbox(6.83+0.22)x21.67, glue set 7.78fil, direction TLT
+....\TU/lmr/m/n/10 I
+....\TU/lmr/m/n/10 V
+....\TU/lmr/m/n/10 .
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.83+0.22)x141.24628, direction TLT
+....\hbox(6.83+0.22)x141.24628, glue set 123.18628fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 U
+.....\TU/lmr/m/n/10 n
+.....\TU/lmr/m/n/10 o
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 8.0 plus 2.0 minus 4.0
+! OK.
+<argument> ...4]\item Uno\end {filas*}}\showbox 0 
+l. ......*}[romano, start=4]\item Uno\end{filas*}}
+============================================================
+\c@unidad=\count...
+filai: 1 (debe ser 1)
+=== D. Anidamientos ===
+============================================================
+TEST 6: [16] en enumext, y con tareas y enumext dentro
+============================================================
+> \box...=
+\vbox(133.32+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 10.0 plus 4.0 minus 5.0
+.\glue -10.0 plus -4.0 minus -5.0
+.\glue 6.0 plus 2.0 minus 4.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(6.83+0.0)x333.88702, glue set 327.07703fil, shifted 11.11298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(6.66+0.0)x0.0, direction TLT
+...\glue 0.0
+...\glue -7.78
+...\glue -3.33298
+...\hbox(6.66+0.0)x7.78, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 1
+....\TU/lmr/m/n/10 .
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 P
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 12.0 plus 4.0 minus 5.0
+.\glue -12.0 plus -4.0 minus -5.0
+.\glue 8.0 plus 2.0 minus 4.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\baselineskip) 4.5
+.\hbox(7.5+24.0)x333.88702, shifted 11.11298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(0.0+0.0)x15.55298, direction TLT
+...\glue 15.55298
+...\glue -12.22
+...\glue -3.33298
+...\hbox(0.0+0.0)x12.22, glue set 12.22fil, direction TLT
+....\glue 0.0 plus 1.0fil
+...\glue 3.33298
+..\penalty 0
+..\glue -15.55298
+..\hbox(7.5+24.0)x163.05527, direction TLT
+...\hbox(7.5+2.5)x12.22, glue set 2.77fil, direction TLT
+....\TU/lmr/m/n/10 b
+....\TU/lmr/m/n/10 )
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(7.16+24.0)x147.50229, direction TLT
+....\hbox(7.16+0.0)x147.50229, glue set 140.00229fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 A
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+....\penalty -51
+....\glue 12.0 plus 4.0 minus 5.0
+....\glue -12.0 plus -4.0 minus -5.0
+....\glue 8.0 plus 2.0 minus 4.0
+....\glue(\parskip) 4.0 plus 2.0 minus 1.0
+....\glue(\parskip) 0.0
+....\glue(\baselineskip) 5.23
+....\hbox(6.77+0.0)x136.38931, glue set 129.16931fil, shifted 11.11298, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(6.66+0.0)x0.0, direction TLT
+......\glue 0.0
+......\glue -7.78
+......\glue -3.33298
+......\hbox(6.66+0.0)x7.78, direction TLT
+.......\hbox(0.0+0.0)x0.0, direction TLT
+........\glue 0.0 plus 1.0fil minus 1.0fil
+........\kern0.0
+.......\TU/lmr/m/n/10 1
+.......\TU/lmr/m/n/10 .
+.......\glue 0.0 plus 1.0fill
+......\glue 3.33298
+.....\penalty 0
+.....\TU/lmr/m/n/10 T
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+....\penalty -51
+..\glue 7.77649
+..\hbox(7.5+22.5)x163.05527, direction TLT
+...\hbox(7.5+2.5)x12.22, glue set 3.89fil, direction TLT
+....\TU/lmr/m/n/10 c
+....\TU/lmr/m/n/10 )
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(6.83+22.5)x147.50229, direction TLT
+....\hbox(6.83+0.0)x147.50229, glue set 140.42229fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 B
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+....\penalty -51
+....\glue 8.0 plus 4.0 minus 2.0
+....\glue -8.0 plus -4.0 minus -2.0
+....\glue 6.0 plus 3.0 minus 1.0
+....\glue(\parskip) 2.0 plus 1.0 minus 1.0
+....\glue(\parskip) 0.0
+....\glue(\baselineskip) 4.5
+....\hbox(7.5+2.5)x128.05931, glue set 121.24931fil, shifted 19.44298, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(7.5+2.5)x0.0, direction TLT
+......\glue 0.0
+......\glue -16.11
+......\glue -3.33298
+......\hbox(7.5+2.5)x16.11, glue set 3.33fill, direction TLT
+.......\hbox(0.0+0.0)x0.0, direction TLT
+........\glue 0.0 plus 1.0fil minus 1.0fil
+........\kern0.0
+.......\TU/lmr/m/n/10 (
+.......\TU/lmr/m/n/10 a
+.......\TU/lmr/m/n/10 )
+.......\glue 0.0 plus 1.0fill
+......\glue 3.33298
+.....\penalty 0
+.....\TU/lmr/m/n/10 E
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+....\penalty -51
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\lineskip) 1.0
+.\hbox(7.5+24.0)x333.88702, glue set 170.83176fil, shifted 11.11298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(7.5+24.0)x163.05527, direction TLT
+...\hbox(7.5+2.5)x12.22, glue set 2.77fil, direction TLT
+....\TU/lmr/m/n/10 d
+....\TU/lmr/m/n/10 )
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 3.33298
+...\vbox(7.05+24.0)x147.50229, direction TLT
+....\hbox(7.05+0.22)x147.50229, glue set 140.28229fil, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\TU/lmr/m/n/10 C
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+....\penalty -51
+....\glue 12.0 plus 4.0 minus 5.0
+....\glue -12.0 plus -4.0 minus -5.0
+....\glue 8.0 plus 2.0 minus 4.0
+....\glue(\parskip) 4.0 plus 2.0 minus 1.0
+....\glue(\parskip) 0.0
+....\glue(\baselineskip) 4.95
+....\hbox(6.83+0.0)x122.50229, glue set 118.89229fil, shifted 25.0, direction TLT
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(3.75+0.0)x0.0, direction TLT
+......\glue 0.0
+......\glue -7.78
+......\glue -3.33298
+......\hbox(3.75+0.0)x7.78, glue set 7.78fil, direction TLT
+.......\glue 0.0 plus 1.0fil minus 1.0fil
+.......\hbox(3.75+0.0)x0.0, glue set - 7.78fil, direction TLT
+........\glue 0.0 plus 1.0fil minus 1.0fil
+........\TU/lmr/m/n/10 •
+......\glue 3.33298
+.....\penalty 0
+.....\TU/lmr/m/n/10 I
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0 plus 1.0fil
+.....\glue(\rightskip) 0.0
+....\penalty -51
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 8.0 plus 2.0 minus 4.0
+.\glue -13.0 plus -2.0 minus -4.0
+.\penalty -51
+.\glue 5.0
+.\glue 8.0 plus 2.0 minus 4.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\lineskip) 1.0
+.\hbox(7.05+1.94)x333.88702, glue set 326.10703fil, shifted 11.11298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(6.66+0.0)x0.0, direction TLT
+...\glue 0.0
+...\glue -7.78
+...\glue -3.33298
+...\hbox(6.66+0.0)x7.78, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 2
+....\TU/lmr/m/n/10 .
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 Q
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 10.0 plus 3.0 minus 5.0
+! OK.
+<argument> ... \item Q \end {enumext} }\showbox 0 
+l. ...  }
+============================================================
+=== E. Lo corregido en enumext* ===
+[17] dos listas iguales: igual
+============================================================
+TEST 7: [18] mini-right centra tambien la segunda vez
+============================================================
+Overfull \hbox (6.30876pt too wide) in paragraph at lines ...
+[]
+\hbox(0.0+15.16)x250.0, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\vbox(0.0+15.16)x256.30876, direction TLT
+..\glue 0.0
+..\penalty -51
+..\glue 8.0 plus 2.0 minus 4.0
+..\glue -8.0 plus -2.0 minus -4.0
+..\glue 4.0 minus 3.0
+..\glue(\parskip) 4.0 plus 2.0 minus 1.0
+..\glue(\parskip) 0.0
+..\hbox(7.16+0.0)x256.30876, direction TLT
+...\localpar
+....\localinterlinepenalty=0
+....\localbrokenpenalty=0
+....\localleftbox=null
+....\localrightbox=null
+...\hbox(0.0+0.0)x11.11298, direction TLT
+....\glue 11.11298
+....\glue -7.78
+....\glue -3.33298
+....\hbox(0.0+0.0)x7.78, glue set 7.78fil, direction TLT
+.....\glue 0.0 plus 1.0fil
+....\glue 3.33298
+...\penalty 0
+...\glue -11.11298
+...\hbox(7.16+0.0)x256.30876, direction TLT
+....\hbox(6.66+0.0)x7.78, direction TLT
+.....\TU/lmr/m/n/10 1
+.....\TU/lmr/m/n/10 .
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 3.33298
+....\vbox(7.16+0.0)x245.19579, direction TLT
+.....\hbox(7.16+0.0)x245.19579, glue set 237.69579fil, direction TLT
+......\localpar
+.......\localinterlinepenalty=0
+.......\localbrokenpenalty=0
+.......\localleftbox=null
+.......\localrightbox=null
+......\hbox(0.0+0.0)x0.0, direction TLT
+......\glue 0.0
+......\TU/lmr/m/n/10 A
+......\penalty 10000
+......\glue(\parfillskip) 0.0 plus 1.0fil
+......\glue(\rightskip) 0.0
+...\penalty 10000
+...\glue(\parfillskip) 0.0 plus 1.0fil
+...\glue(\rightskip) 0.0
+..\glue(\parskip) 4.0 plus 2.0 minus 1.0
+..\glue(\parskip) 0.0
+..\glue -4.0 plus -2.0 minus -1.0
+..\glue 0.0
+..\penalty -51
+.\glue(\rightskip) 0.0
+Overfull \hbox (6.30876pt too wide) in paragraph at lines ...
+[]
+\hbox(0.0+15.16)x250.0, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\vbox(0.0+15.16)x256.30876, direction TLT
+..\glue 0.0
+..\penalty -51
+..\glue 8.0 plus 2.0 minus 4.0
+..\glue -8.0 plus -2.0 minus -4.0
+..\glue 4.0 minus 3.0
+..\glue(\parskip) 4.0 plus 2.0 minus 1.0
+..\glue(\parskip) 0.0
+..\hbox(7.16+0.0)x256.30876, direction TLT
+...\localpar
+....\localinterlinepenalty=0
+....\localbrokenpenalty=0
+....\localleftbox=null
+....\localrightbox=null
+...\hbox(0.0+0.0)x11.11298, direction TLT
+....\glue 11.11298
+....\glue -7.78
+....\glue -3.33298
+....\hbox(0.0+0.0)x7.78, glue set 7.78fil, direction TLT
+.....\glue 0.0 plus 1.0fil
+....\glue 3.33298
+...\penalty 0
+...\glue -11.11298
+...\hbox(7.16+0.0)x256.30876, direction TLT
+....\hbox(6.66+0.0)x7.78, direction TLT
+.....\TU/lmr/m/n/10 1
+.....\TU/lmr/m/n/10 .
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 3.33298
+....\vbox(7.16+0.0)x245.19579, direction TLT
+.....\hbox(7.16+0.0)x245.19579, glue set 237.69579fil, direction TLT
+......\localpar
+.......\localinterlinepenalty=0
+.......\localbrokenpenalty=0
+.......\localleftbox=null
+.......\localrightbox=null
+......\hbox(0.0+0.0)x0.0, direction TLT
+......\glue 0.0
+......\TU/lmr/m/n/10 A
+......\penalty 10000
+......\glue(\parfillskip) 0.0 plus 1.0fil
+......\glue(\rightskip) 0.0
+...\penalty 10000
+...\glue(\parfillskip) 0.0 plus 1.0fil
+...\glue(\rightskip) 0.0
+..\glue(\parskip) 4.0 plus 2.0 minus 1.0
+..\glue(\parskip) 0.0
+..\glue -4.0 plus -2.0 minus -1.0
+..\glue 0.0
+..\penalty -51
+.\glue(\rightskip) 0.0
+> \box...=
+\vbox(83.04001+0.0)x250.0, direction TLT
+.\penalty 10000
+.\glue 0.0
+.\glue(\parskip) 0.0 plus 1.0
+.\glue(\parskip) 0.0
+.\hbox(0.0+15.16)x250.0, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\vbox(0.0+15.16)x256.30876, direction TLT
+...\glue 0.0
+...\penalty -51
+...\glue 8.0 plus 2.0 minus 4.0
+...\glue -8.0 plus -2.0 minus -4.0
+...\glue 4.0 minus 3.0
+...\glue(\parskip) 4.0 plus 2.0 minus 1.0
+...\glue(\parskip) 0.0
+...\hbox(7.16+0.0)x256.30876, direction TLT
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(0.0+0.0)x11.11298, direction TLT
+.....\glue 11.11298
+.....\glue -7.78
+.....\glue -3.33298
+.....\hbox(0.0+0.0)x7.78, glue set 7.78fil, direction TLT
+......\glue 0.0 plus 1.0fil
+.....\glue 3.33298
+....\penalty 0
+....\glue -11.11298
+....\hbox(7.16+0.0)x256.30876, direction TLT
+.....\hbox(6.66+0.0)x7.78, direction TLT
+......\TU/lmr/m/n/10 1
+......\TU/lmr/m/n/10 .
+......\glue 0.0 plus 1.0fil minus 1.0fil
+.....\glue 3.33298
+.....\vbox(7.16+0.0)x245.19579, direction TLT
+......\hbox(7.16+0.0)x245.19579, glue set 237.69579fil, direction TLT
+.......\localpar
+........\localinterlinepenalty=0
+........\localbrokenpenalty=0
+........\localleftbox=null
+........\localrightbox=null
+.......\hbox(0.0+0.0)x0.0, direction TLT
+.......\glue 0.0
+.......\TU/lmr/m/n/10 A
+.......\penalty 10000
+.......\glue(\parfillskip) 0.0 plus 1.0fil
+.......\glue(\rightskip) 0.0
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0
+...\glue(\parskip) 4.0 plus 2.0 minus 1.0
+...\glue(\parskip) 0.0
+...\glue -4.0 plus -2.0 minus -1.0
+...\glue 0.0
+...\penalty -51
+..\glue(\rightskip) 0.0
+.\penalty 300
+.\glue(\lineskip) 1.0
+.\hbox(0.0+14.83)x250.0, glue set 164.64174fil, direction TLT
+..\vbox(0.0+14.83)x85.35826, direction TLT
+...\glue 0.0
+...\glue 8.0 plus 2.0 minus 4.0
+...\vbox(6.83+0.0)x85.35826, direction TLT
+....\hbox(6.83+0.0)x85.35826, glue set 38.85913fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\TU/lmr/m/n/10 D
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 8.0 plus 2.0 minus 4.0
+.\penalty 10000
+.\glue 5.06
+.\glue(\parskip) 0.0 plus 1.0
+.\glue(\parskip) 0.0
+.\hbox(0.0+15.16)x250.0, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\vbox(0.0+15.16)x256.30876, direction TLT
+...\glue 0.0
+...\penalty -51
+...\glue 8.0 plus 2.0 minus 4.0
+...\glue -8.0 plus -2.0 minus -4.0
+...\glue 4.0 minus 3.0
+...\glue(\parskip) 4.0 plus 2.0 minus 1.0
+...\glue(\parskip) 0.0
+...\hbox(7.16+0.0)x256.30876, direction TLT
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(0.0+0.0)x11.11298, direction TLT
+.....\glue 11.11298
+.....\glue -7.78
+.....\glue -3.33298
+.....\hbox(0.0+0.0)x7.78, glue set 7.78fil, direction TLT
+......\glue 0.0 plus 1.0fil
+.....\glue 3.33298
+....\penalty 0
+....\glue -11.11298
+....\hbox(7.16+0.0)x256.30876, direction TLT
+.....\hbox(6.66+0.0)x7.78, direction TLT
+......\TU/lmr/m/n/10 1
+......\TU/lmr/m/n/10 .
+......\glue 0.0 plus 1.0fil minus 1.0fil
+.....\glue 3.33298
+.....\vbox(7.16+0.0)x245.19579, direction TLT
+......\hbox(7.16+0.0)x245.19579, glue set 237.69579fil, direction TLT
+.......\localpar
+........\localinterlinepenalty=0
+........\localbrokenpenalty=0
+........\localleftbox=null
+........\localrightbox=null
+.......\hbox(0.0+0.0)x0.0, direction TLT
+.......\glue 0.0
+.......\TU/lmr/m/n/10 A
+.......\penalty 10000
+.......\glue(\parfillskip) 0.0 plus 1.0fil
+.......\glue(\rightskip) 0.0
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0
+...\glue(\parskip) 4.0 plus 2.0 minus 1.0
+...\glue(\parskip) 0.0
+...\glue -4.0 plus -2.0 minus -1.0
+...\glue 0.0
+...\penalty -51
+..\glue(\rightskip) 0.0
+.\penalty 300
+.\glue(\lineskip) 1.0
+.\hbox(0.0+14.83)x250.0, glue set 164.64174fil, direction TLT
+..\vbox(0.0+14.83)x85.35826, direction TLT
+...\glue 0.0
+...\glue 8.0 plus 2.0 minus 4.0
+...\vbox(6.83+0.0)x85.35826, direction TLT
+....\hbox(6.83+0.0)x85.35826, glue set 38.85913fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
+.....\localpar
+......\localinterlinepenalty=0
+......\localbrokenpenalty=0
+......\localleftbox=null
+......\localrightbox=null
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\TU/lmr/m/n/10 D
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 8.0 plus 2.0 minus 4.0
+! OK.
+<argument> ...]\item A\end {enumext*} }\showbox 0 
+l. ...  }
+============================================================
+Defining \g__enumext_series_y_i_tl on line ...
+Defining \g__enumext_series_y_i_int on line ...
+\g__enumext_series_y_i_int=\count...
+enumXi: 1 (debe ser 1)
+Defining \g__enumext_series_y_tareas@i_tl on line ...
+Defining \g__enumext_series_y_tareas@i_int on line ...
+\g__enumext_series_y_tareas@i_int=\count...
+tareasi: 1 (debe ser 1)
+Defining \g__enumext_series_y_vii_tl on line ...
+Defining \g__enumext_series_y_vii_int on line ...
+\g__enumext_series_y_vii_int=\count...
+enumXvii: 1 (debe ser 1)
+enumXi: 2 (debe ser 2)
+tareasi: 2 (debe ser 2)
+enumXvii: 2 (debe ser 2)
+=== F. Mensajes ===
+============================================================
+TEST 8: [19] nested in itself
+============================================================
+! Package enumext Error: The environment 'filas*' can't be nested in 'filas*' on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......las*} \item B \end{filas*} \end{filas*} }
+The horizontal lists can't be inside each other.
+============================================================
+============================================================
+TEST 9: [20] nested in enumext*
+============================================================
+! Package enumext Error: The environment 'filas*' can't be nested in 'enumext*' on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......s*} \item B \end{filas*} \end{enumext*} }
+The horizontal lists can't be inside each other.
+============================================================
+============================================================
+TEST 10: [21] enumext* nested
+============================================================
+! Package enumext Error: The environment 'enumext*' can't be nested in 'filas*' on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......t*} \item B \end{enumext*} \end{filas*} }
+The horizontal lists can't be inside each other.
+============================================================
+============================================================
+TEST 11: [22] vertical keys
+============================================================
+! Package enumext Error: The key 'style=nextline' is unknown by environment 'filas*' on level 1 and is being ignored on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......*}[style=nextline] \item A \end{filas*} }
+The environment 'filas*' does not have a key called 'style' on level 1. Check that you have spelled the key name correctly.
+============================================================
+============================================================
+TEST 12: [23] storage keys
+============================================================
+! Package enumext Error: The key 'save-ans=x' is unknown by environment 'filas*' on level 1 and is being ignored on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......ilas*}[save-ans=x] \item A \end{filas*} }
+The environment 'filas*' does not have a key called 'save-ans' on level 1. Check that you have spelled the key name correctly.
+============================================================
+============================================================
+TEST 13: [24] one level
+============================================================
+! Package enumext Error: The level '2' is not valid on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......} { \setenumext [ fichas, 2 ] { nosep } }
+The optional argument must be a family followed by the levels 1, for example 'fichas,1'.
+============================================================
+============================================================
+TEST 14: [25] show length
+============================================================
+**** Lengths used by 'filas*' environment on line ... ****
+* labelsep      = 3.33298pt
+* labelwidth    = 7.78pt
+* itemindent    = 11.11298pt
+* leftmargin    = 0.0pt
+* rightmargin   = 0.0pt
+* listparindent = 0.0pt
+* topsep        = 8.0pt plus 2.0pt minus 4.0pt
+* parsep        = 4.0pt plus 2.0pt minus 1.0pt
+* partopsep     = 2.0pt plus 1.0pt minus 1.0pt
+* itemsep       = 4.0pt plus 2.0pt minus 1.0pt
+****************************************************
+============================================================

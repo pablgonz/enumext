@@ -1,0 +1,94 @@
+% test-032.lvt -- estructura etiquetada de los entornos horizontales
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-032
+%             l3build check test-032
+%
+% Test de regresion del etiquetado (tagged PDF) de los entornos creados con
+% la clave horizontal de \newenumext: ListNumbering segun la base y la
+% etiqueta, item-break y las listas anidadas. Los casos sin etiquetado estan
+% en test-031.
+\input{regression-test}
+
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\usepackage{hyperref}
+\hypersetup
+  {
+    pdfdisplaydoctitle = true,
+    pdftitle           = {test-032: tagged horizontal lists of newenumext},
+  }
+\newenumext[horizontal=true, counter=fila]{filas*}
+\newenumext[horizontal=true, base=itemize]{puntos*}
+\newenumext[horizontal=true, base=description]{fichas*}
+\newenumext{tareas}
+\begin{document}
+
+\section*{The horizontal environments of \texttt{newenumext}}
+
+% Estructura: dos L iguales con ListNumbering UpperAlpha.
+1. The same list with \texttt{enumext*} and with the new environment.
+
+\begin{enumext*}[columns=2, label=\Alph*)]
+  \item One \item* Two \item(2) Three
+\end{enumext*}
+
+\begin{filas*}[columns=2, label=\Alph*)]
+  \item One \item* Two \item(2) Three
+\end{filas*}
+
+% Estructura: L sin contador (Unordered) y L Description.
+2. The other bases.
+
+\begin{puntos*}[columns=2]
+  \item One \item Two
+\end{puntos*}
+
+\begin{fichas*}[columns=2]
+  \item[Something long] One \item[Term] Two
+\end{fichas*}
+
+% Estructura: item sin minipage.
+3. Items on the whole row.
+
+\begin{filas*}[columns=2, item-break=true]
+  \item(2) One
+  \item Two
+\end{filas*}
+
+% Estructura: L dentro de LBody.
+4. Nested lists.
+
+\begin{enumext}
+  \item One
+    \begin{filas*}[columns=2]
+      \item A
+        \begin{tareas}
+          \item One
+        \end{tareas}
+      \item B
+        \begin{itemize}
+          \item One
+        \end{itemize}
+    \end{filas*}
+\end{enumext}
+
+\START
+
+\SHOWPDFTAGS
+
+\OMIT
+
+\end{document}

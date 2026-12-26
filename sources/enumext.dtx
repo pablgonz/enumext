@@ -600,7 +600,7 @@
                     midsep, wrapper, label-pos, label-sep, layout-sty, layout-sep, layout-top, lang, tagging,%
                     pdfversion, pdfstandard, testphase, alt, mark-sep, wrap-ans*, mark-ans, beginpenalty,%
                     midpenalty, endpenalty, reset, resume, resume*, reset*, item-break, series, noitemsep,%
-                    inline, itemjoin, afterlabel, style, base, depth, counter, align},%
+                    inline, itemjoin, afterlabel, style, base, depth, counter, align, horizontal},%
 % Reserved words 9 (values)
     keywordstyle  = [9]{\color{ltcmd_arg}},%
     keywords      = [9]{m, s, M, VIII, viii, v, E, t, l, A, XXIII, true, false, test, sample, above, below, ua-2,%
@@ -1446,8 +1446,8 @@
 %
 % The package \mypkg*[no-index]{enumext} provides two main list environments, the
 % \emph{vertical} environment \myenv*[no-index]{enumext} and the \emph{horizontal}
-% environment \myenv*[no-index]{enumext*}. Other \emph{vertical} environments can be
-% created with the command |\newenumext| (\S\ref{sec:newenumext}).
+% environment \myenv*[no-index]{enumext*}. Other \emph{vertical} and \emph{horizontal}
+% environments can be created with the command |\newenumext| (\S\ref{sec:newenumext}).
 %
 % \begin{function}{enumext,enumext*}
 %   \begin{syntax}
@@ -1712,6 +1712,12 @@
 % \emph{\enquote{all levels}} of the environment, and several levels
 % can be given separated by commas, for example |\setenumext[tasks,2,3]{nosep}|.
 %
+% The \emph{horizontal} environments created with the key \mykey{horizontal} have
+% only one level, so the \mymeta{name} alone is enough, as with
+% \myenv*[no-index]{enumext*}. If the \mymeta{name} ends in `|*|' it must be written with it,
+% for example |\setenumext[tasks*]{columns=3}|, since |tasks| and |tasks*| are
+% different environments.
+%
 % The \mymeta{keys} set in the \emph{optional argument} of environments and
 % commands have the \emph{highest precedence}, overriding both
 % options passed by |\setenumext|. If the \emph{optional argument} is not
@@ -1804,7 +1810,9 @@
 % \emph{optional argument} is the \mymeta{name} of the environment followed by its
 % levels, or only the \mymeta{name} for \emph{\enquote{all levels}}. The
 % \emph{starred argument} `|*|' does not include these environments. For example:
-% |\setenumextmeta[tasks]{midsep}{topsep=3pt, partopsep=0pt}|.
+% |\setenumextmeta[tasks]{midsep}{topsep=3pt, partopsep=0pt}|, or
+% |\setenumextmeta[tasks*]{midsep}{topsep=3pt, partopsep=0pt}| for a \emph{horizontal}
+% environment.
 %
 % \section{The command \cs{newenumext}}\label{sec:newenumext}
 %
@@ -1841,6 +1849,15 @@
 % |\newenumext[counter=task]{tasks}| creates the counters |taski|, |taskii|,
 % |taskiii| and |taskiv|. With a comma-separated \mymeta{list} the counters are
 % the names in the list, one for each level.
+%
+% \keyexampcmd{horizontal}{true \textnormal{\textcolor{gray}{\textbar}} false}{false}[newenumext]
+% With the value |true| the environment is \emph{horizontal}, like
+% \myenv*[no-index]{enumext*}: the items are placed by rows, |\item|\myparg{number}
+% joins columns and it accepts the same \mymeta{keys} as \myenv*[no-index]{enumext*},
+% except those of the storage system. It has only one level, so the key
+% \mykey{depth} is not used, and it cannot be nested in another \emph{horizontal}
+% environment. This key is the one that decides the type of environment: the
+% \mymeta{name} can end in `|*|' or not.
 %
 % Each new environment counts its own levels, as the \myenv[no-index]{enumerate}
 % and \myenv[no-index]{itemize} environments of \hologo{LaTeX} do: an
@@ -1890,6 +1907,30 @@
 %     \end{points}
 % \end{tasks}
 %
+% And the following example creates a \emph{horizontal} environment:
+%
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=single]
+\newenumext[horizontal=true,counter=htask]{tasks*}
+\setenumext[tasks*]{columns=3,label=\alph*)}
+\begin{tasks*}
+  \item One \item Two \item Three
+  \item(2) Four and five \item Six
+\end{tasks*}
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% \newenumext[horizontal=true,counter=htask]{tasks*}
+% \setenumext[tasks*]{columns=3,label=\alph*)}
+% \begin{tasks*}
+%   \item One \item Two \item Three
+%   \item(2) Four and five \item Six
+% \end{tasks*}
+%
 % \section{The \texttt{keyval} system}
 %
 % The \mymeta{key = val} system used by the \mypkg*[no-index]{enumext} package is
@@ -1906,10 +1947,12 @@
 % the \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} environments.
 %
 % The environments created with |\newenumext| (\S\ref{sec:newenumext}) accept the
-% same \mymeta{keys} as \myenv*[no-index]{enumext}, including \mykey{series},
-% \mykey{resume}, \mykey{resume*}, \mykey{reset} and \mykey{reset*}. The keys
+% same \mymeta{keys} as \myenv*[no-index]{enumext}, or as \myenv*[no-index]{enumext*} if
+% they are \emph{horizontal}, including \mykey{series}, \mykey{resume},
+% \mykey{resume*}, \mykey{reset} and \mykey{reset*}. The keys
 % \mykey{inline}, \mykey{itemjoin}, \mykey{itemjoin*}, \mykey{afterlabel} and
-% \mykey{style} are only available for them and for \myenv*[no-index]{enumext}.
+% \mykey{style} are only available for \myenv*[no-index]{enumext} and for the
+% \emph{vertical} environments created with |\newenumext|.
 %
 % All \mymeta{keys} related to vertical or horizontal spacing accept a
 % \emph{\enquote{skip}} or \emph{\enquote{dim}} expression if passed
@@ -2616,6 +2659,8 @@
 % For the environments created with |\newenumext| (\S\ref{sec:newenumext}) the
 % \emph{optional argument} is the \mymeta{name} of the environment followed by its
 % levels, or only the \mymeta{name} for \emph{\enquote{all levels}}.
+% For a \emph{horizontal} environment the \mymeta{name} alone is enough, for example
+% |\resetenumext[tasks*]{section}|.
 %
 % \subsection{Keys for \env{multicols}}\label{subsec:keys-multicols}
 %
@@ -4229,8 +4274,8 @@ all the worksheets are as follows:
 %   \myattachfile{enumext-07}
 %
 % \item The file \myfile{enumext-08.tex} contains the tests for the environments
-%   created with |\newenumext| using the three values of the key \mykey{base}, the
-%   key \mykey{style} and the lists inside the paragraph with the key \mykey{inline}.
+%   created with |\newenumext| using the three values of the key \mykey{base} and the
+%   keys \mykey{horizontal}, \mykey{style} and \mykey{inline}.
 %   \myattachfile{enumext-08}
 % \end{itemize}
 %
@@ -4442,29 +4487,47 @@ all the worksheets are as follows:
 %    Curabitur dictum gravida mauris.
 % \end{terms}
 %
-% \subsection*{Using the environment \texttt{enumext}}\label{subsec:unordered-enumext}
+% \subsection*{Horizontal lists}\label{subsec:unordered-horizontal}
 %
-% The \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} environments can also be
-% used for these lists by setting \mykey{label}|={}| or \mykey{label}|=|\mymarg{some}
-% together with the \mykey{list-indent}, \mykey{list-offset}, \mykey{font}
-% and \mykey{wrap-label} keys. This is the only way to get a \emph{horizontal}
-% list with \myenv*[no-index]{enumext*}, for example:
+% With the key \mykey{horizontal}|=true| the items of these lists are placed by
+% rows, as in \myenv*[no-index]{enumext*}. For example:
 %
 % \iffalse
 %<*example>
 % \fi
 \begin{examplecode}[frame=single]
-\begin{enumext*}[label=\textbullet,columns=3,nosep]
+\newenumext[base=itemize,horizontal=true]{bullets*}
+\newenumext[base=description,horizontal=true]{terms*}
+\begin{bullets*}[columns=3]
   \item One \item Two \item Three
-\end{enumext*}
+\end{bullets*}
+\begin{terms*}[columns=2]
+  \item[Something] First entry. \item[Something longer] Second entry.
+\end{terms*}
 \end{examplecode}
 % \iffalse
 %</example>
 % \fi
 %
-% \begin{enumext*}[label=\textbullet,columns=3,nosep]
+% \newenumext[base=itemize,horizontal=true]{bullets*}
+% \newenumext[base=description,horizontal=true]{terms*}
+% \begin{bullets*}[columns=3]
 %   \item One \item Two \item Three
-% \end{enumext*}
+% \end{bullets*}
+% \begin{terms*}[columns=2]
+%   \item[Something] First entry. \item[Something longer] Second entry.
+% \end{terms*}
+%
+% With the base |description| a \mymeta{label} wider than \mykey{labelwidth} pushes the text
+% of its item to the right, and the text of all the items is aligned if
+% \mykey{labelwidth} is set to the width of the longest \mymeta{label}.
+%
+% \subsection*{Using the environment \texttt{enumext}}\label{subsec:unordered-enumext}
+%
+% The \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} environments can also be
+% used for these lists by setting \mykey{label}|={}| or \mykey{label}|=|\mymarg{some}
+% together with the \mykey{list-indent}, \mykey{list-offset}, \mykey{font}
+% and \mykey{wrap-label} keys.
 %
 % \begin{important}*
 %  With \emph{tagged} \texttt{PDF} these lists are declared as \emph{Unordered}. To get
@@ -4612,6 +4675,8 @@ all the worksheets are as follows:
 %   \item \myfile{test-030}: the \mykey{series}, \mykey{resume} and \mykey{resume*} keys set
 %     with |\setenumext|, and the commands |\setenumextmeta| and |\resetenumext|
 %     with the environments created with |\newenumext|;
+%   \item \myfile{test-031} and \myfile{test-032}: the environments created with
+%     the \mykey{horizontal} key, measured with boxes and with |tagging=on|;
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -4724,7 +4789,8 @@ all the worksheets are as follows:
 %    \begin{itemize}
 %      \item New commands |\newenumext| and |\provideenumext| to create list environments
 %        with their own levels and counters, based on \myenv[no-index]{enumerate},
-%        \myenv[no-index]{itemize} or \myenv[no-index]{description}.
+%        \myenv[no-index]{itemize} or \myenv[no-index]{description}, also \emph{horizontal}
+%        like \myenv*[no-index]{enumext*}.
 %      \item New key \mykey{inline} to typeset a level of a list inside the paragraph, with the
 %        keys \mykey{itemjoin}, \mykey{itemjoin*} and \mykey{afterlabel}.
 %      \item New key \mykey{style} to place the text after the label, with the values
@@ -4734,6 +4800,13 @@ all the worksheets are as follows:
 %        writes a warning for \mykey{reset}, \mykey{reset*} and \mykey{save-ans}.
 %      \item Fixed the error in \myenv*[no-index]{enumext*} without \emph{optional argument}
 %        nested in a list with the \mykey{series} key.
+%      \item Fixed the \mykey{resume} and \mykey{resume*} keys in \myenv*[no-index]{enumext}
+%        nested in \myenv*[no-index]{enumext*}, and the other way round, which
+%        looked for the series in both environments.
+%      \item Fixed the \mykey{mini-right} key, which only centered the content the first
+%        time it was used in the document.
+%      \item Fixed the space below \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*},
+%        which depended on the number of items of the previous environments.
 %      \item \emph{Tagged} \texttt{PDF}: the spaces around the symbol of |\item*| and
 %        the \mykey{mark-ans} key no longer add space characters to the label.
 %    \end{itemize}
@@ -4966,7 +5039,7 @@ all the worksheets are as follows:
 % \myhlc|\@@_tmp:n| is used only inside other functions. In the same way, the functions
 % shared by \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} are written once,
 % inside functions named \myhlc|\@@_define_...:nn| that take the \mymeta{family} and
-% the \mymeta{suffix} and are mapped over \myhlc|\c_@@_star_envs_clist|; where they
+% the \mymeta{suffix} and are run with \myhlc|\@@_generate_starred:nN|; where they
 % differ, they call a hook with the \mymeta{suffix} in its name.
 % The functions that create the variables and keys of a level of
 % \myenv*[no-index]{enumext} are also registered, so that the levels of other list
@@ -5097,10 +5170,13 @@ all the worksheets are as follows:
 %    \myhlc|\@@_register_level_generator:nN| when nothing is created for the other
 %    environments; a generator that is not registered is not run for the levels of
 %    \myenv*[no-index]{enumext} nor for the environments created with |\newenumext|
-%    (\S\ref{cmd:newenumext}). The generators used only by
-%    \myenv*[no-index]{enumext*}, \myenv*[no-index]{keyans*} or the answer environments
+%    (\S\ref{cmd:newenumext}). The generators used only by the answer environments
 %    are run with |\clist_map_inline:Nn| over their group of suffixes and are not
-%    registered. The counters are created by \myhlc|\@@_new_list_levels:nnnn|.
+%    registered. The generators used only by \myenv*[no-index]{enumext*} and
+%    \myenv*[no-index]{keyans*} are registered with \myhlc|\@@_generate_starred:nN| as |hp|
+%    or |hs|, which take the same arguments as |p| and |s| but are run only for the
+%    \emph{horizontal} environments created with |\newenumext|. The counters are created
+%    by \myhlc|\@@_new_list_levels:nnnn|.
 %    \begin{macrocode}
 \tl_new:N \g_@@_level_generators_tl
 \cs_new_protected:Npn \@@_register_level_generator:nN #1#2
@@ -5140,23 +5216,51 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}[int]{\@@_generate_starred:nN}
+%    This function takes the \meta{kind}, which is |p| or |s|, in `|#1|' and the
+%    \meta{function} in `|#2|'. It runs the \meta{function} for \myenv*[no-index]{enumext*}
+%    and \myenv*[no-index]{keyans*} and registers it for the \emph{horizontal}
+%    environments created with |\newenumext|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_generate_starred:nN #1#2
+  {
+    \str_if_eq:nnTF {#1} { p }
+      { \clist_map_inline:Nn \c_@@_star_envs_clist { #2 ##1 } }
+      { \clist_map_inline:Nn \c_@@_suffix_star_clist { #2 {##1} } }
+    \@@_register_level_generator:nN { h #1 } #2
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}[int]{\@@_new_level:nnn, \@@_run_level_generator:nN,
 %                    \@@_run_level_generator_aux:nN, \l_@@_skip_answers_bool,
-%                    \c_@@_answer_generators_clist}
+%                    \l_@@_run_generator_bool, \l_@@_new_horizontal_bool,
+%                    \c_@@_answer_generators_clist,
+%                    \c_@@_vertical_generators_clist}
 %    The function \myhlc|\@@_new_level:nnn|\marg{family}\marg{suffix}\marg{number}
 %    runs all the registered functions for one level. When
 %    \myhlc|\l_@@_skip_answers_bool| is true the keys of the storage system, listed in
-%    \myhlc|\c_@@_answer_generators_clist|, are not created.
+%    \myhlc|\c_@@_answer_generators_clist|, are not created. When
+%    \myhlc|\l_@@_new_horizontal_bool| is true the functions of kind |hp| and |hs| are
+%    also run and those listed in \myhlc|\c_@@_vertical_generators_clist|, which are only
+%    for the lists based on \myenv[no-index]{list}, are not.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_new_level:nnn #1#2#3
   {
     \cs_set_protected:Npn \@@_run_level_generator:nN ##1##2
       {
-        \bool_if:NTF \l_@@_skip_answers_bool
+        \bool_set_true:N \l_@@_run_generator_bool
+        \bool_if:NT \l_@@_skip_answers_bool
           {
-            \clist_if_in:NnF \c_@@_answer_generators_clist {##2}
-              { \@@_run_level_generator_aux:nN {##1} ##2 }
+            \clist_if_in:NnT \c_@@_answer_generators_clist {##2}
+              { \bool_set_false:N \l_@@_run_generator_bool }
           }
+        \bool_if:NT \l_@@_new_horizontal_bool
+          {
+            \clist_if_in:NnT \c_@@_vertical_generators_clist {##2}
+              { \bool_set_false:N \l_@@_run_generator_bool }
+          }
+        \bool_if:NT \l_@@_run_generator_bool
           { \@@_run_level_generator_aux:nN {##1} ##2 }
       }
     \cs_set_protected:Npn \@@_run_level_generator_aux:nN ##1##2
@@ -5168,6 +5272,9 @@ all the worksheets are as follows:
             { f }  { ##2 {#1} }
             { f1 } { \int_compare:nNnT {#3} = { 1 } { ##2 {#1} } }
             { fn } { ##2 {#1} {#3} }
+            { hs } { \bool_if:NT \l_@@_new_horizontal_bool { ##2 {#2} } }
+            { hp }
+              { \bool_if:NT \l_@@_new_horizontal_bool { ##2 {#1} {#2} } }
             { pd }
               {
                 \use:e
@@ -5187,10 +5294,20 @@ all the worksheets are as follows:
 \cs_new_protected:Npn \@@_run_level_generator:nN #1#2 { }
 \cs_new_protected:Npn \@@_run_level_generator_aux:nN #1#2 { }
 \bool_new:N \l_@@_skip_answers_bool
+\bool_new:N \l_@@_new_horizontal_bool
+\bool_new:N \l_@@_run_generator_bool
 \clist_const:Nn \c_@@_answer_generators_clist
   {
     \@@_define_keys_save_ans:n, \@@_define_keys_check_ans:n,
     \@@_define_keys_mark_ref:n, \@@_define_keys_save_key:n
+  }
+\clist_const:Nn \c_@@_vertical_generators_clist
+  {
+    \@@_new_vars_align_label_pos:n, \@@_new_vars_multicols:n,
+    \@@_new_vars_inline:n, \@@_new_vars_label_style:n,
+    \@@_define_keys_align:nn, \@@_define_keys_base_fix:n,
+    \@@_define_keys_hspace:nn, \@@_define_keys_inline:nn,
+    \@@_define_keys_label_style:nn, \@@_define_list_arg_two:n
   }
 %    \end{macrocode}
 % \end{macro}
@@ -5484,7 +5601,7 @@ all the worksheets are as follows:
     \bool_new:c { g_@@_minipage_center_ #1 _bool }
     \dim_new:c  { g_@@_minipage_right_ #1 _dim   }
   }
-\clist_map_inline:Nn \c_@@_suffix_star_clist { \@@_new_vars_starred:n {#1} }
+\@@_generate_starred:nN { s } \@@_new_vars_starred:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -5749,6 +5866,24 @@ all the worksheets are as follows:
 \cs_new:Nn \@@_level_family:n
   {
     enumext / \tl_use:c { c_@@_ \l_@@_list_name_tl _family_tl } #1
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_if_base:n}
+%    This conditional checks if the current list environment has been created with
+%    |\newenumext| and the \mykey{base} passed in `|#1|'.
+%    \begin{macrocode}
+\prg_new_protected_conditional:Npnn \@@_if_base:n #1 { T }
+  {
+    \tl_if_exist:cTF { c_@@_ \l_@@_list_name_tl _base_tl }
+      {
+        \str_if_eq:eeTF
+          { \tl_use:c { c_@@_ \l_@@_list_name_tl _base_tl } } {#1}
+          { \prg_return_true: }
+          { \prg_return_false: }
+      }
+      { \prg_return_false: }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -6963,8 +7098,7 @@ all the worksheets are as follows:
             { align } { left,~right,~ center } { \exp_not:n {##1} },
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_keys_align_star:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_keys_align_star:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7798,11 +7932,7 @@ all the worksheets are as follows:
         list-indent   .value_required:n = true,
       }
   }
-\clist_map_inline:nn
-  {
-    {enumext*}{vii}, {keyans*}{viii}
-  }
-  { \@@_define_keys_hspace_star:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_keys_hspace_star:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7864,8 +7994,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_fake_item_indent:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_fake_item_indent:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7911,8 +8040,7 @@ all the worksheets are as follows:
         item-break .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_keys_item_break:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_keys_item_break:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8040,7 +8168,7 @@ all the worksheets are as follows:
         \tl_use:c { l_@@_after_stop_list_ #2 _tl }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_args_exec:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_args_exec:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8093,8 +8221,7 @@ all the worksheets are as follows:
         mini-right* .value_required:n = true,
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_keys_mini_star:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_keys_mini_star:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8639,8 +8766,7 @@ all the worksheets are as follows:
       { \use:c { l_@@_topsep_ #2 _skip } }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_mini_set_vskip:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_mini_set_vskip:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8665,8 +8791,7 @@ all the worksheets are as follows:
         \@@_mini_baselineskip:
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_mini_addvspace:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_mini_addvspace:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8975,7 +9100,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_vspace_above:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_vspace_above:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8998,7 +9123,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_vspace_below:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_vspace_below:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9251,6 +9376,35 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
+% \subsubsection{Internal functions for the current environment}
+%
+% \begin{macro}[int]{\@@_if_in_level:, \@@_if_in_starred:}
+%   The keys \mykey{series}, \mykey{resume} and \mykey{resume*} act only on the
+%   environment in which they are executed. The conditional
+%   \myhlc|\@@_if_in_level:T| is true in a level of \myenv*[no-index]{enumext} or of an
+%   environment created with |\newenumext|, also when it is nested in
+%   \myenv*[no-index]{enumext*}, and \myhlc|\@@_if_in_starred:T| is true in
+%   \myenv*[no-index]{enumext*}, also when it is nested in \myenv*[no-index]{enumext}.
+%    \begin{macrocode}
+\prg_new_protected_conditional:Npnn \@@_if_in_level: { T }
+  {
+    \bool_lazy_and:nnTF
+      { \bool_not_p:n { \l_@@_starred_bool } }
+      { \int_compare_p:nNn { \l_@@_level_int } > { 0 } }
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
+\prg_new_protected_conditional:Npnn \@@_if_in_starred: { T }
+  {
+    \bool_lazy_and:nnTF
+      { \l_@@_starred_bool }
+      { \int_compare_p:nNn { \l_@@_level_h_int } = { 1 } }
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsubsection{Internal function for resume counters}
 %
 % \begin{macro}[int]{\@@_resume_counter:}
@@ -9273,7 +9427,7 @@ all the worksheets are as follows:
               }
           }
       }
-    \int_compare:nNnT { \l_@@_level_int } > { 0 }
+    \@@_if_in_level:T
       {
         \bool_lazy_and:nnTF
           { \bool_if_p:N \l_@@_standard_first_bool }
@@ -9288,7 +9442,7 @@ all the worksheets are as follows:
             \int_step_function:nN { \l_@@_level_int } \@@_tmp:n
           }
       }
-    \int_compare:nNnT { \l_@@_level_h_int } = { 1 }
+    \@@_if_in_starred:T
       {
         \bool_lazy_and:nnTF
           { \bool_if_p:N \l_@@_starred_first_bool }
@@ -9382,7 +9536,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_save_last_keys:n
   {
-    \int_compare:nNnT { \l_@@_level_int } > { 0 }
+    \@@_if_in_level:T
       {
         \bool_if:cF { l_@@_resume_series_ \@@_level: _bool }
           {
@@ -9395,7 +9549,7 @@ all the worksheets are as follows:
               }
           }
       }
-    \int_compare:nNnT { \l_@@_level_h_int } = { 1 }
+    \@@_if_in_starred:T
       {
         \bool_if:NF \l_@@_resume_series_vii_bool
           {
@@ -9458,19 +9612,19 @@ all the worksheets are as follows:
   {
     \str_if_empty:NTF \l_@@_series_name_str
       {
-        \int_compare:nNnT { \l_@@_level_int } > { 0 }
+        \@@_if_in_level:T
           {
             \@@_save_last_keys:n {#1}
             \@@_resume_last_counter:
           }
-        \int_compare:nNnT { \l_@@_level_h_int } = { 1 }
+        \@@_if_in_starred:T
           {
             \@@_save_last_keys:n {#1}
             \@@_resume_last_counter:
           }
       }
       {
-        \int_compare:nNnT { \l_@@_level_int } > { 0 }
+        \@@_if_in_level:T
           {
             \tl_gclear_new:c
               { g_@@_series_ \l_@@_series_name_str _ \@@_level: _tl }
@@ -9485,7 +9639,7 @@ all the worksheets are as follows:
                 _ \@@_level: _int }
               }
           }
-        \int_compare:nNnT { \l_@@_level_h_int } = { 1 }
+        \@@_if_in_starred:T
           {
             \tl_gclear_new:c { g_@@_series_ \l_@@_series_name_str _vii_tl }
             \tl_gset:ce
@@ -9513,7 +9667,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_resume:n
   {
-    \int_compare:nNnT { \l_@@_level_int } > { 0 }
+    \@@_if_in_level:T
       {
         \tl_if_exist:cTF { g_@@_series_ \tl_to_str:n {#1} _ \@@_level: _tl }
           {
@@ -9527,7 +9681,7 @@ all the worksheets are as follows:
             \msg_error:nnn { enumext } { unknown-series-standard } {#1}
           }
       }
-    \int_compare:nNnT { \l_@@_level_h_int } = { 1 }
+    \@@_if_in_starred:T
       {
         \tl_if_exist:cTF { g_@@_series_ \tl_to_str:n {#1} _vii_tl }
           {
@@ -9552,14 +9706,14 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_resume_series:n
   {
-    \int_compare:nNnT { \l_@@_level_int } > { 0 }
+    \@@_if_in_level:T
       {
         \bool_set_true:c { l_@@_resume_series_ \@@_level: _bool }
         \tl_clear:N \l_@@_series_name_tl
         \tl_set:Nn \l_@@_series_name_tl {#1}
         \@@_resume_integer_series:
       }
-    \int_compare:nNnT { \l_@@_level_h_int } = { 1 }
+    \@@_if_in_starred:T
       {
         \bool_set_true:N \l_@@_resume_series_vii_bool
         \tl_clear:N \l_@@_series_name_tl
@@ -9590,7 +9744,7 @@ all the worksheets are as follows:
               }
           }
       }
-    \int_compare:nNnT { \l_@@_level_int } > { 0 }
+    \@@_if_in_level:T
       {
         \bool_lazy_and:nnTF
           { \bool_if_p:N \l_@@_standard_first_bool }
@@ -9605,7 +9759,7 @@ all the worksheets are as follows:
             \int_step_function:nN { \l_@@_level_int } \@@_tmp:n
           }
       }
-    \int_compare:nNnT { \l_@@_level_h_int } = { 1 }
+    \@@_if_in_starred:T
       {
         \bool_lazy_and:nnTF
           { \bool_if_p:N \l_@@_starred_first_bool }
@@ -9654,11 +9808,11 @@ all the worksheets are as follows:
               { g_@@_resume_last_keys_ \@@_suffix:n {##1} _tl }
           }
       }
-    \int_compare:nNnT { \l_@@_level_int } > { 0 }
+    \@@_if_in_level:T
       {
         \int_step_function:nN { \l_@@_level_int } \@@_tmp:n
       }
-    \int_compare:nNnT { \l_@@_level_h_int } = { 1 }
+    \@@_if_in_starred:T
       {
         \tl_if_empty:NTF \g_@@_resume_last_keys_vii_tl
           {
@@ -13286,13 +13440,8 @@ all the worksheets are as follows:
         \@@_list_numbering_check:nnn {#1} { \Roman } { UpperRoman }
       }
       {
-        \tl_if_exist:cT { c_@@_ \l_@@_list_name_tl _base_tl }
-          {
-            \str_if_eq:eeT
-              { \tl_use:c { c_@@_ \l_@@_list_name_tl _base_tl } }
-              { description }
-              { \tl_set:Nn \l_@@_list_class_tl { description } }
-          }
+        \@@_if_base:nT { description }
+          { \tl_set:Nn \l_@@_list_class_tl { description } }
       }
   }
 %    \end{macrocode}
@@ -13446,24 +13595,21 @@ all the worksheets are as follows:
         %   { \int_eval:n { \int_use:c { l_@@_start_ #1 _int } - 1 } }
         \@@_unnumbered_list:n {#1}
         \@@_list_numbering:n {#1}
-        \@@_starred_ref:
-        \str_if_eq:nnTF {#1} { vii }
+        \clist_if_in:NnTF \c_@@_suffix_star_clist {#1}
+          { \@@_starred_ref: }
+          { \@@_standard_ref: }
+        \use:c { @@_fake_item_indent_ #1 : }
+        \bool_if:cT { l_@@_show_length_ #1 _bool }
           {
-            \@@_fake_item_indent_vii:
-            \bool_if:cT { l_@@_show_length_vii_bool }
-              { \msg_term:nnnn { enumext } { list-lengths-not-nested } { vii }
-                { enumext* } }
-          }
-          {
-            \@@_fake_item_indent_viii:
-            \bool_if:cT { l_@@_show_length_ #1 _bool }
-              { \msg_term:nnnn { enumext } { list-lengths-not-nested } {#1}
-                { keyans* } }
+            \msg_term:nnne { enumext } { list-lengths-not-nested } {#1}
+              {
+                \str_case:nnF {#1} { { vii } { enumext* } { viii } { keyans* } }
+                  { \l_@@_list_name_tl }
+              }
           }
       }
   }
-\clist_map_inline:Nn \c_@@_suffix_star_clist
-  { \@@_define_list_arg_two_star:n {#1} }
+\@@_generate_starred:nN { s } \@@_define_list_arg_two_star:n
 %    \end{macrocode}
 % \end{macro}
 %
@@ -15556,8 +15702,7 @@ all the worksheets are as follows:
     \bool_new:c { g_@@_minipage_active_ #1 _bool }
     \box_new:c  { l_@@_miniright_code_ #1 _box   }
   }
-\clist_map_inline:Nn \c_@@_suffix_star_clist
-  { \@@_new_vars_joined_item:n {#1} }
+\@@_generate_starred:nN { s } \@@_new_vars_joined_item:n
 %    \end{macrocode}
 % \end{variable}
 %
@@ -15635,8 +15780,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_starred_columns_set:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_starred_columns_set:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -15714,8 +15858,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_starred_joined_item:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_starred_joined_item:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -15753,7 +15896,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_start_mini:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_start_mini:nn
 %    \end{macrocode}
 %   The function \myhlc|\@@_stop_mini_vii:| closes the \myhlc|\@@_mini_page|
 %   environment on the \emph{\enquote{left side}}, applies \myhlc|\hfill| and
@@ -15789,12 +15932,14 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_stop_mini:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_stop_mini:nn
 %    \end{macrocode}
 % \end{macro}
 %
-%  Finally the \mymarg{code} passed to the \mykey{mini-right} or \mykey{mini-right*} keys and stored
-%  in the variable \myhlc|\g_@@_miniright_code_vii_tl| is executed in the \myenv[no-index]{minipage}
+% \begin{macro}[int]{\@@_print_mini_right:n}
+%  Finally the function \myhlc|\@@_print_mini_right:n| is executed after the environment. The
+%  \mymarg{code} passed to the \mykey{mini-right} or \mykey{mini-right*} keys and stored
+%  in the variable \myhlc|\g_@@_miniright_code_X_tl| is executed in the \myenv[no-index]{minipage}
 %  environment on the \emph{\enquote{right side}}. For compatibility with the \mypkg{caption}
 %  package and possibly other \mymarg{code} passed to this key, it is passed to a box and then
 %  printed. Once the \myenv[no-index]{minipage} on the \emph{\enquote{right side}} is closed,
@@ -15803,39 +15948,44 @@ all the worksheets are as follows:
 %  \hologo{LaTeX} makes when \emph{tagging} \texttt{PDF} is active (for example, the one that makes
 %  a heading warn that it is inside a box) would remain active after the list.
 %    \begin{macrocode}
-\@@_after_env:nn {enumext*}
+\cs_new_protected:Nn \@@_print_mini_right:n
   {
-    \bool_if:NT \g_@@_minipage_active_vii_bool
+    \bool_if:cT { g_@@_minipage_active_ #1 _bool }
       {
         \group_begin:
-        \@@_minipage:w [ t ] { \g_@@_minipage_right_vii_dim }
+        \@@_minipage:w [ t ] { \use:c { g_@@_minipage_right_ #1 _dim } }
           \legacy_if_gset_false:n { @minipage }
           \skip_vertical:N \c_zero_skip
           \par\addvspace { \g_@@_minipage_right_skip }
-          \bool_if:NF \g_@@_minipage_center_vii_bool
+          \bool_if:cF { g_@@_minipage_center_ #1 _bool }
             {
-              \tl_gput_left:Nn \g_@@_miniright_code_vii_tl
+              \tl_gput_left:cn { g_@@_miniright_code_ #1 _tl }
                 {
                   \centering
                 }
             }
-          \vbox_set_top:Nn \l_@@_miniright_code_vii_box
+          \vbox_set_top:cn { l_@@_miniright_code_ #1 _box }
             {
-              \tl_use:N \g_@@_miniright_code_vii_tl
+              \tl_use:c { g_@@_miniright_code_ #1 _tl }
             }
-          \box_use_drop:N \l_@@_miniright_code_vii_box
+          \box_use_drop:c { l_@@_miniright_code_ #1 _box }
           \skip_vertical:N \c_zero_skip
         \@@_endminipage:
         \group_end:
         \@@_mini_apply_end:
       }
-    \bool_gset_false:N \g_@@_minipage_active_vii_bool
-    \bool_gset_true:N \g_@@_minipage_center_vii_bool
-    \tl_gclear:N \g_@@_miniright_code_vii_tl
-    \dim_gzero:N \g_@@_minipage_right_vii_dim
+    \bool_gset_false:c { g_@@_minipage_active_ #1 _bool }
+    \bool_gset_false:c { g_@@_minipage_center_ #1 _bool }
+    \tl_gclear:c { g_@@_miniright_code_ #1 _tl }
+    \dim_gzero:c { g_@@_minipage_right_ #1 _dim }
+  }
+\@@_after_env:nn {enumext*}
+  {
+    \@@_print_mini_right:n { vii }
     \bool_gset_false:N \g_@@_starred_bool
   }
 %    \end{macrocode}
+% \end{macro}
 %
 % \begin{macro}[int]{\@@_start_mini_viii:, \@@_stop_mini_viii:}
 %   The functions \myhlc|\@@_start_mini_viii:| and \myhlc|\@@_stop_mini_viii:| for the
@@ -15868,7 +16018,7 @@ all the worksheets are as follows:
         \@@_mini_apply_end:
       }
     \bool_gset_false:N \g_@@_minipage_active_viii_bool
-    \bool_gset_true:N \g_@@_minipage_center_viii_bool
+    \bool_gset_false:N \g_@@_minipage_center_viii_bool
     \tl_gclear:N \g_@@_miniright_code_viii_tl
     \dim_gzero:N \g_@@_minipage_right_viii_dim
   }
@@ -15879,19 +16029,9 @@ all the worksheets are as follows:
 %
 % \begin{macro}{enumext*}
 %    The environment accepts an optional \myoarg{key \textnormal{\textcolor{gray}{=}} val} argument in `|#1|'
-%    that is processed after checking where it is running. The environment is
-%    generated and a temporary definition is given to \myhlc|\@@_stop_item_tmp_vii:| equal to
-%    \myhlc|\@@_first_item_tmp_vii:| and next to |\item| equal to the switch
-%    \myhlc|\@@_item_switch_vii:| (\S\ref{subsec:item-nested}), which decides whether
-%    |\item| belongs to \myenv*[no-index]{enumext*} (\myhlc|\@@_start_item_tmp_vii:|, redefined
-%    later) or to a standard list nested inside it; the nesting depth of
-%    the \myenv*[no-index]{enumext*} environment is stored in \myhlc|\l_@@_base_depth_int|.
-%    Unlike the implementation used by the \mypkg[no-index]{shortlst} package, the values of
-%    \myhlc|\rightskip| and \myhlc|\@rightskip| are not set equal to
-%    \myhlc|\@flushglue|, whose value is
-%    \mydim{0.0pt plus 1.0 fil}; in the tests performed this fails in
-%    some circumstances and different results are obtained when using
-%    \hologo{pdfTeX} and \hologo{LuaTeX}.
+%    that is processed after checking where it is running. The list is opened
+%    and closed with the functions \myhlc|\@@_start_starred_list:nn| and
+%    \myhlc|\@@_stop_starred_list:n|.
 %    \begin{macrocode}
 \NewDocumentEnvironment{enumext*}{ o }
   {
@@ -15899,16 +16039,47 @@ all the worksheets are as follows:
     \@@_parse_keys_vii:n {#1}
     \@@_before_list_vii:
     \@@_start_store_level_vii:
+    \@@_start_starred_list:nn { enumext* } { vii }
+  }
+  {
+    \@@_stop_starred_list:n { vii }
+    \@@_after_list_vii:
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_start_starred_list:nn, \@@_stop_starred_list:n}
+%    These functions open and close the list of the \emph{horizontal} environments
+%    \myenv*[no-index]{enumext*}, \myenv*[no-index]{keyans*} and those created with
+%    |\newenumext|. The \mymeta{name} of the environment is passed in `|#1|' and its
+%    \mymeta{suffix} in `|#2|'. The list is opened and a temporary definition is given to
+%    \myhlc|\@@_stop_item_tmp_X:| equal to
+%    \myhlc|\@@_first_item_tmp_X:| and next to |\item| equal to the switch
+%    \myhlc|\@@_item_switch_X:| (\S\ref{subsec:item-nested}), which decides whether
+%    |\item| belongs to the environment (\myhlc|\@@_start_item_tmp_X:|, redefined
+%    later) or to a standard list nested inside it; the nesting depth of
+%    the environment is stored in \myhlc|\l_@@_base_depth_int|.
+%    Unlike the implementation used by the \mypkg[no-index]{shortlst} package, the values of
+%    \myhlc|\rightskip| and \myhlc|\@rightskip| are not set equal to
+%    \myhlc|\@flushglue|, whose value is
+%    \mydim{0.0pt plus 1.0 fil}; in the tests performed this fails in
+%    some circumstances and different results are obtained when using
+%    \hologo{pdfTeX} and \hologo{LuaTeX}.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_start_starred_list:nn
+  {
     \@@_nested_save:
     \@@_start_list:nn { }
       {
-        \@@_list_arg_two_vii:
-        \@@_before_keys_exec_vii:
+        \use:c { @@_list_arg_two_ #2 : }
+        \use:c { @@_before_keys_exec_ #2 : }
       }
     \legacy_if_set_true:n { @nmbrlist }
-    \IfDocumentMetadataT { \tag_suspend:n {enumext*} }
-    \@@_starred_columns_set_vii:
-    \item[] \scan_stop:
+    \@@_if_base:nT { itemize }     { \legacy_if_set_false:n { @nmbrlist } }
+    \@@_if_base:nT { description } { \legacy_if_set_false:n { @nmbrlist } }
+    \IfDocumentMetadataT { \tag_suspend:n {#1} }
+    \use:c { @@_starred_columns_set_ #2 : }
+    \@@_item_std:w [] \scan_stop:
 %    \end{macrocode}
 %   For compatibility with \emph{tagged} \texttt{PDF} in \hologo{LaTeX}
 %   release 2026-06-01, |\setcounter| is set at this point in the
@@ -15916,20 +16087,21 @@ all the worksheets are as follows:
 %   Tim Prescott (\texttt{@teepeemm}) in \href{https://github.com/pablgonz/enumext/issues/5}{enumext* nested in enumext starts at 2 with DocumentMetadata}
 %   this was caused by the \mypkg[no-index]{latex-lab-block}\cite{latexlab} update in this release.
 %    \begin{macrocode}
-    \@@_counter_set:vn { l_@@_counter_vii_tl }
-      { \int_eval:n { \int_use:c { l_@@_start_vii_int } - 1 } }
-    \cs_set_eq:NN \@@_stop_item_tmp_vii: \@@_first_item_tmp_vii:
-    \cs_set_eq:NN \item \@@_item_switch_vii:
+    \@@_counter_set:vn { l_@@_counter_ #2 _tl }
+      { \int_eval:n { \int_use:c { l_@@_start_ #2 _int } - 1 } }
+    \cs_set_eq:cc
+      { @@_stop_item_tmp_ #2 : } { @@_first_item_tmp_ #2 : }
+    \cs_set_eq:Nc \item { @@_item_switch_ #2 : }
     \int_set:Nn \l_@@_base_depth_int { \@listdepth }
     \bool_set_false:N \l_@@_trivlist_bool
     \ignorespaces
   }
+\cs_new_protected:Nn \@@_stop_starred_list:n
   {
     % {tag=text-unit}
     \IfDocumentMetadataT { \tag_struct_end:n {tag=semantic-para} }
-    \@@_stop_item_tmp_vii:
-    \@@_remove_extra_parsep_vii:
-    \@@_after_list_vii:
+    \use:c { @@_stop_item_tmp_ #1 : }
+    \use:c { @@_remove_extra_parsep_ #1 : }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -15948,6 +16120,7 @@ all the worksheets are as follows:
 \cs_new_protected:Nn \@@_safe_exec_vii:
   {
     \@@_inline_nested_check:
+    \@@_horizontal_nested_check:n { enumext* }
     \@@_enumext_view:
     \@@_is_not_nested:
     \@@_internal_mini_page:
@@ -15979,7 +16152,7 @@ all the worksheets are as follows:
 %
 % \begin{important}*
 %  Here it is necessary to check the status of \myhlc|\l_@@_resume_count_vii_bool|
-%  in case the key \mykey{resume} is set using |\setenumext{enumext*}{resume}|.
+%  in case the key \mykey{resume} is set using |\setenumext[enumext*]{resume}|.
 %  The \mymeta{keys} \mykey{series}, \mykey{resume} \emph{with value} and
 %  \mykey{resume*} set with that command are executed here
 %  (\S\ref{subsubsec:series-default}), also when the environment has no
@@ -16109,8 +16282,7 @@ all the worksheets are as follows:
         \ignorespaces
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_first_item_tmp:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_first_item_tmp:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -16141,8 +16313,7 @@ all the worksheets are as follows:
         \use:c { @@_item_peek_args_ #2 : }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_start_item_tmp:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_start_item_tmp:nn
 %    \end{macrocode}
 %   The function \myhlc|\@@_item_peek_args_vii:| handles the |\item|\myparg{number}.
 %   It looks for the argument `|(|';
@@ -16159,8 +16330,7 @@ all the worksheets are as follows:
           { \use:c { @@_joined_item_ #2 :w } (1) }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_item_peek_args:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_item_peek_args:nn
 %    \end{macrocode}
 %   The function \myhlc|\@@_joined_item_vii:w| first sets the \emph{width} of the box that stores
 %   the content passed to |\item| by calling \myhlc|\@@_starred_joined_item_vii:n|. Then it looks
@@ -16177,7 +16347,7 @@ all the worksheets are as follows:
           { \use:c { @@_standard_item_ #2 :w } }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_joined_item:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_joined_item:nn
 %    \end{macrocode}
 %   The function \myhlc|\@@_standard_item_vii:w| will first look for the
 %   argument `|[|', if present it will set the state of the variable
@@ -16211,19 +16381,24 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_standard_item:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_standard_item:nn
 %    \end{macrocode}
 %   The hooks used by the functions above differ between both environments. In
-%   \myenv*[no-index]{enumext*} they do nothing. In \myenv*[no-index]{keyans*} the hook of
+%   \myenv*[no-index]{enumext*} and in the environments created with |\newenumext|
+%   they do nothing. In \myenv*[no-index]{keyans*} the hook of
 %   the standard |\item| sets \myhlc|\l_@@_item_wrap_key_bool| to false, the hook of the
 %   starred |\item*| prints its optional argument and the hook of the
 %   \mykey[env]{mini-env} key does nothing.
 %    \begin{macrocode}
-\cs_new_eq:NN \@@_standard_item_hook_vii: \prg_do_nothing:
+\cs_new_protected:Nn \@@_define_item_hooks:n
+  {
+    \cs_new_eq:cN { @@_standard_item_hook_ #1 : } \prg_do_nothing:
+    \cs_new_eq:cN { @@_item_opt_hook_ #1 : } \prg_do_nothing:
+  }
+\@@_define_item_hooks:n { vii }
+\@@_register_level_generator:nN { hs } \@@_define_item_hooks:n
 \cs_new_protected:Nn \@@_standard_item_hook_viii:
   { \bool_set_false:N \l_@@_item_wrap_key_bool }
-\cs_new_eq:NN \@@_item_opt_hook_vii: \prg_do_nothing:
 \cs_new_eq:NN \@@_item_opt_hook_viii: \@@_keyans_show_item_opt_viii:
 \cs_new_eq:NN \@@_stop_store_level_viii: \prg_do_nothing:
 %    \end{macrocode}
@@ -16231,39 +16406,48 @@ all the worksheets are as follows:
 %   auxiliary functions \myhlc|aux_i:w|, \myhlc|aux_ii:w|, and \myhlc|aux_iii:w| execute |\item*|,
 %   |\item*|\myoarg{symbol} and |\item*|\myoarg{symbol}\myoarg{offset}.
 %    \begin{macrocode}
-\cs_new_protected:Npn \@@_starred_item_vii:w
+\cs_new_protected:Nn \@@_define_starred_item:n
   {
-    \bool_set_true:N \l_@@_item_starred_vii_bool
-    \bool_set_true:N \l_@@_wrap_label_vii_bool
-    \peek_meaning:NTF [
-      { \@@_starred_item_vii_aux_i:w }
-      { \@@_starred_item_vii_aux_ii:w }
-  }
-\cs_new_protected:Npn \@@_starred_item_vii_aux_i:w [#1]
-  {
-    \tl_gset:Nn \g_@@_item_symbol_aux_vii_tl {#1}
-    \@@_starred_item_vii_aux_ii:w
-  }
-\cs_new_protected:Npn \@@_starred_item_vii_aux_ii:w
-  {
-    \peek_meaning:NTF [
-      { \@@_starred_item_vii_aux_iii:w }
+    \cs_new_protected:cpn { @@_starred_item_ #1 :w }
       {
-        \dim_set_eq:NN \l_@@_item_symbol_sep_vii_dim \l_@@_labelsep_vii_dim
+        \bool_set_true:c { l_@@_item_starred_ #1 _bool }
+        \bool_set_true:c { l_@@_wrap_label_ #1 _bool }
+        \peek_meaning:NTF [
+          { \use:c { @@_starred_item_ #1 _aux_i:w } }
+          { \use:c { @@_starred_item_ #1 _aux_ii:w } }
+      }
+    \cs_new_protected:cpn { @@_starred_item_ #1 _aux_i:w } [##1]
+      {
+        \tl_gset:cn { g_@@_item_symbol_aux_ #1 _tl } {##1}
+        \use:c { @@_starred_item_ #1 _aux_ii:w }
+      }
+    \cs_new_protected:cpn { @@_starred_item_ #1 _aux_ii:w }
+      {
+        \peek_meaning:NTF [
+          { \use:c { @@_starred_item_ #1 _aux_iii:w } }
+          {
+            \dim_set_eq:cc
+              { l_@@_item_symbol_sep_ #1 _dim } { l_@@_labelsep_ #1 _dim }
+            \legacy_if_set_true:n { @noitemarg }
+            \use:c { @@_start_item_ #1 :w }
+              [ \use:c { l_@@_label_ #1 _tl } ] \ignorespaces
+          }
+      }
+    \cs_new_protected:cpn { @@_starred_item_ #1 _aux_iii:w } [##1]
+      {
+        \dim_set:cn { l_@@_item_symbol_sep_ #1 _dim } {##1}
         \legacy_if_set_true:n { @noitemarg }
-        \@@_start_item_vii:w [ \l_@@_label_vii_tl ] \ignorespaces
+        \use:c { @@_start_item_ #1 :w }
+          [ \use:c { l_@@_label_ #1 _tl } ] \ignorespaces
       }
   }
-\cs_new_protected:Npn \@@_starred_item_vii_aux_iii:w [#1]
-  {
-    \dim_set:Nn \l_@@_item_symbol_sep_vii_dim {#1}
-    \legacy_if_set_true:n { @noitemarg }
-    \@@_start_item_vii:w [ \l_@@_label_vii_tl ] \ignorespaces
-  }
+\@@_define_starred_item:n { vii }
+\@@_register_level_generator:nN { hs } \@@_define_starred_item:n
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_fake_make_label_vii:n}
+% \begin{macro}[int]{\@@_fake_make_label_vii:n, \@@_fake_label_content:nn,
+%                    \@@_label_extra_set:nn, \l_@@_label_extra_dim}
 %   The \myhlc|\@@_fake_make_label_vii:n| function will be in charge of
 %   handling the definition of |\item|. First it increments the counter
 %   \icounter[no-index]{enumXvii} for the enumerated items and activates support for
@@ -16289,53 +16473,96 @@ all the worksheets are as follows:
 % \end{important}
 %
 %    \begin{macrocode}
-\cs_new_protected_nopar:Nn \@@_fake_make_label_vii:n
+\dim_new:N \l_@@_label_extra_dim
+\cs_new_protected:Nn \@@_define_fake_make_label:n
   {
-    \legacy_if:nT { @noitemarg }
+    \cs_new_protected_nopar:cpn { @@_fake_make_label_ #1 :n } ##1
       {
-        \legacy_if_set_false:n { @noitemarg }
-        \legacy_if:nT { @nmbrlist }
+        \legacy_if:nT { @noitemarg }
           {
-            \IfDocumentMetadataT
+            \legacy_if_set_false:n { @noitemarg }
+            \legacy_if:nT { @nmbrlist }
               {
-                \bool_if:NT \l_@@_hyperref_bool
+                \IfDocumentMetadataT
                   {
-                    \legacy_if_set_true:n { @hyper@item }
+                    \bool_if:NT \l_@@_hyperref_bool
+                      {
+                        \legacy_if_set_true:n { @hyper@item }
+                      }
+                  }
+                \@@_counter_refstep:v { l_@@_counter_ #1 _tl }
+                \bool_if:NT \l_@@_check_answers_bool
+                  {
+                    \int_gincr:N \g_@@_item_number_int
+                    \bool_set_true:N \l_@@_item_number_bool
                   }
               }
-            \@@_counter_refstep:v { l_@@_counter_vii_tl }
-            \bool_if:NT \l_@@_check_answers_bool
+          }
+        \bool_if:cT { l_@@_item_starred_ #1 _bool }
+          {
+            \tl_if_blank:vT { g_@@_item_symbol_aux_ #1 _tl }
               {
-                \int_gincr:N \g_@@_item_number_int
-                \bool_set_true:N \l_@@_item_number_bool
+                \tl_gset_eq:cc
+                  { g_@@_item_symbol_aux_ #1 _tl }
+                  { l_@@_item_symbol_ #1 _tl }
+              }
+            \mode_leave_vertical:
+            \hbox_overlap_left:n
+              {
+                \use:c { g_@@_item_symbol_aux_ #1 _tl }
+                \tex_kern:D \use:c { l_@@_item_symbol_sep_ #1 _dim }
+              }
+            \tl_gclear:c { g_@@_item_symbol_aux_ #1 _tl }
+          }
+        \@@_label_extra_set:nn {#1} {##1}
+        \makebox
+          [ \dim_eval:n
+              {
+                \use:c { l_@@_labelwidth_ #1 _dim }
+                + \l_@@_label_extra_dim
+              } ]
+          [ \use:c { l_@@_align_label_ #1 _str } ]
+          { \@@_fake_label_content:nn {#1} {##1} }
+        \skip_horizontal:c { l_@@_labelsep_ #1 _dim } \ignorespaces
+      }
+  }
+\cs_new_protected:Nn \@@_fake_label_content:nn
+  {
+    \tl_use:c { l_@@_label_font_style_ #1 _tl }
+    \bool_if:cTF { l_@@_wrap_label_ #1 _bool }
+      { \use:c { @@_wrapper_label_ #1 :n } {#2} }
+      {#2}
+  }
+\prg_generate_conditional_variant:Nnn \tl_if_blank:n { v } { T }
+\@@_define_fake_make_label:n { vii }
+\@@_register_level_generator:nN { hs } \@@_define_fake_make_label:n
+%    \end{macrocode}
+%   In the environments created with the \mykey{base} |description| the label is
+%   usually wider than \mykey{labelwidth}. The function
+%   \myhlc|\@@_label_extra_set:nn| saves in \myhlc|\l_@@_label_extra_dim| what is
+%   missing, which is added to the box of the label and subtracted from the width of
+%   the \emph{\enquote{item content}}, so the label pushes the text to the right instead
+%   of overlapping it. In the rest of the environments it is always zero.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_label_extra_set:nn
+  {
+    \dim_zero:N \l_@@_label_extra_dim
+    \@@_if_base:nT { description }
+      {
+        \hbox_set:Nn \l_@@_label_width_by_box
+          {
+            \IfDocumentMetadataT { \SuspendTagging { enumext } }
+            \@@_fake_label_content:nn {#1} {#2}
+          }
+        \dim_set:Nn \l_@@_label_extra_dim
+          {
+            \dim_max:nn { \c_zero_dim }
+              {
+                \box_wd:N \l_@@_label_width_by_box
+                - \use:c { l_@@_labelwidth_ #1 _dim }
               }
           }
       }
-    \bool_if:NT \l_@@_item_starred_vii_bool
-      {
-        \tl_if_blank:VT \g_@@_item_symbol_aux_vii_tl
-          {
-            \tl_gset_eq:NN
-              \g_@@_item_symbol_aux_vii_tl \l_@@_item_symbol_vii_tl
-          }
-        \mode_leave_vertical:
-        \hbox_overlap_left:n
-          {
-            \g_@@_item_symbol_aux_vii_tl
-            \tex_kern:D \l_@@_item_symbol_sep_vii_dim
-          }
-        \tl_gclear:N \g_@@_item_symbol_aux_vii_tl
-      }
-    \makebox[ \l_@@_labelwidth_vii_dim ][ \l_@@_align_label_vii_str ]
-      {
-        \tl_use:N \l_@@_label_font_style_vii_tl
-        \bool_if:NTF \l_@@_wrap_label_vii_bool
-          {
-            \@@_wrapper_label_vii:n {#1}
-          }
-          {#1}
-      }
-    \skip_horizontal:N \l_@@_labelsep_vii_dim \ignorespaces
   }
 %    \end{macrocode}
 % \end{macro}
@@ -16416,7 +16643,9 @@ all the worksheets are as follows:
 %   The function \myhlc|\@@_nested_save:| is run before the \myenv[no-index]{list} of the
 %   environment is opened and \myhlc|\@@_nested_reset:| is run inside the item,
 %   after the label has been typeset; it stores the depth of lists, sets the
-%   boolean to false and restores the saved values.
+%   boolean to false and restores the saved values. It also subtracts from
+%   |\itemwidth| the width that a wide label takes from the item
+%   (\S\ref{cmd:item-enumext-starred}).
 %    \begin{macrocode}
 \cs_new_protected_nopar:Nn \@@_nested_save:
   {
@@ -16429,6 +16658,8 @@ all the worksheets are as follows:
     \bool_set_false:N \l_@@_trivlist_bool
     \dim_set_eq:NN \labelwidth \l_@@_outer_labelwidth_dim
     \dim_set_eq:NN \labelsep \l_@@_outer_labelsep_dim
+    \dim_sub:Nn \itemwidth { \l_@@_label_extra_dim }
+    \dim_zero:N \l_@@_label_extra_dim
   }
 %    \end{macrocode}
 %   At the beginning of the document \myhlc|\trivlist| is replaced by a version
@@ -16456,7 +16687,7 @@ all the worksheets are as follows:
     \cs_new_protected_nopar:cn { @@_item_switch_ #2 : }
       { \@@_item_switch:c { @@_start_item_tmp_ #2 : } }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_item_switch:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_item_switch:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -16538,7 +16769,14 @@ all the worksheets are as follows:
 % \end{important}
 %
 %    \begin{macrocode}
-          \@@_minipage:w [ t ]{ \use:c { l_@@_joined_width_ #2 _dim } }
+          \@@_minipage:w [ t ]
+            {
+              \dim_eval:n
+                {
+                  \use:c { l_@@_joined_width_ #2 _dim }
+                  - \l_@@_label_extra_dim
+                }
+            }
             \@@_nested_reset:
             \dim_set_eq:Nc \parindent { l_@@_listparindent_ #2 _dim }
             \skip_set_eq:Nc \parskip { l_@@_parsep_ #2 _skip }
@@ -16554,7 +16792,7 @@ all the worksheets are as follows:
             \tl_use:c { l_@@_after_list_args_ #2 _tl }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_start_item:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_start_item:nn
 %    \end{macrocode}
 %   The \myhlc|\@@_stop_item_vii:| function will finish fetching |\item|
 %   and \emph{\enquote{item content}} by closing the \myenv[no-index]{minipage}
@@ -16593,7 +16831,7 @@ all the worksheets are as follows:
           }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_stop_item:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_stop_item:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -16679,7 +16917,7 @@ all the worksheets are as follows:
         \noindent
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist { \@@_define_item_break:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_item_break:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -16712,12 +16950,11 @@ all the worksheets are as follows:
             \para_end:
             \skip_vertical:n { -\use:c { l_@@_itemsep_ #2 _skip } }
             \skip_vertical:N \c_zero_skip
-            \int_gzero:c { g_@@_item_count_all_ #2 _int }
           }
+        \int_gzero:c { g_@@_item_count_all_ #2 _int }
       }
   }
-\clist_map_inline:Nn \c_@@_star_envs_clist
-  { \@@_define_remove_extra_parsep:nn #1 }
+\@@_generate_starred:nN { p } \@@_define_remove_extra_parsep:nn
 %    \end{macrocode}
 % \end{macro}
 %
@@ -16745,30 +16982,10 @@ all the worksheets are as follows:
     \@@_safe_exec_viii:
     \@@_parse_keys_viii:n {#1}
     \@@_before_list_viii:
-    \@@_nested_save:
-    \@@_start_list:nn { }
-      {
-        \@@_list_arg_two_viii:
-        \@@_before_keys_exec_viii:
-      }
-    \legacy_if_set_true:n { @nmbrlist }
-    \IfDocumentMetadataT { \tag_suspend:n {keyans*} }
-    \@@_starred_columns_set_viii:
-    \item[] \scan_stop:
-    % Set start counter
-    \@@_counter_set:vn { l_@@_counter_viii_tl }
-      { \int_eval:n { \int_use:c { l_@@_start_viii_int } - 1 } }
-    \cs_set_eq:NN \@@_stop_item_tmp_viii: \@@_first_item_tmp_viii:
-    \cs_set_eq:NN \item \@@_item_switch_viii:
-    \int_set:Nn \l_@@_base_depth_int { \@listdepth }
-    \bool_set_false:N \l_@@_trivlist_bool
-    \ignorespaces
+    \@@_start_starred_list:nn { keyans* } { viii }
   }
   {
-    % {tag=text-unit}
-    \IfDocumentMetadataT { \tag_struct_end:n {tag=semantic-para} }
-    \@@_stop_item_tmp_viii:
-    \@@_remove_extra_parsep_viii:
+    \@@_stop_starred_list:n { viii }
     \@@_check_starred_cmd:n { item }
     \@@_after_list_viii:
   }
@@ -16791,6 +17008,7 @@ all the worksheets are as follows:
 \cs_new_protected:Nn \@@_safe_exec_viii:
   {
     \@@_inline_nested_check:
+    \@@_horizontal_nested_check:n { keyans* }
     \@@_enumext_view:
     \bool_lazy_or:nnF { \l_@@_store_active_bool } { \@@_in_keyans_p: }
       {
@@ -17740,10 +17958,12 @@ all the worksheets are as follows:
 %   \l_@@_new_counter_tl,
 %   \l_@@_new_name_tl,
 %   \l_@@_new_ok_bool,
+%   \l_@@_in_horizontal_tl,
 % }
 %   Internal variables used by the commands |\newenumext| and |\provideenumext|
 %   (\S\ref{cmd:newenumext}). The sequence \myhlc|\g_@@_new_envs_seq| contains the
-%   names of the environments created.
+%   names of the environments created and \myhlc|\l_@@_in_horizontal_tl| the name
+%   of the \emph{horizontal} one that is open.
 %    \begin{macrocode}
 \seq_new:N  \g_@@_new_envs_seq
 \tl_new:N   \l_@@_new_base_tl
@@ -17751,12 +17971,14 @@ all the worksheets are as follows:
 \tl_new:N   \l_@@_new_counter_tl
 \tl_new:N   \l_@@_new_name_tl
 \bool_new:N \l_@@_new_ok_bool
+\tl_new:N   \l_@@_in_horizontal_tl
 %    \end{macrocode}
 % \end{variable}
 %
 % \subsubsection{Definition of error messages for \cs[no-index]{newenumext}}
 %
-% \begin{macro}[int]{new-env-exists, new-env-counter, new-env-depth}
+% \begin{macro}[int]{new-env-exists, new-env-counter, new-env-depth,
+%                    new-env-horizontal}
 %   Messages used by |\newenumext| command.
 %    \begin{macrocode}
 \msg_new:nnnn { enumext } { new-env-exists }
@@ -17781,15 +18003,23 @@ all the worksheets are as follows:
   {
     Received:~'#2'.
   }
+\msg_new:nnnn { enumext } { new-env-horizontal }
+  {
+    The~environment~'#1'~can't~be~nested~in~'#2'~\msg_line_context:.
+  }
+  {
+    The~horizontal~lists~can't~be~inside~each~other.
+  }
 %    \end{macrocode}
 % \end{macro}
 %
 % \subsubsection{Definition of keys for \cs[no-index]{newenumext}}
 %
 %   The \mymeta{keys} of the optional argument of |\newenumext| are the
-%   \mykey{base} of the list, the \mykey{depth} with the number of levels and the
+%   \mykey{base} of the list, the \mykey{depth} with the number of levels, the
 %   \mykey{counter}, which is the prefix of the counters of the levels or the list
-%   of their names.
+%   of their names, and \mykey{horizontal}, which creates an environment like
+%   \myenv*[no-index]{enumext*}.
 %    \begin{macrocode}
 \keys_define:nn { enumext / newenumext }
   {
@@ -17800,6 +18030,8 @@ all the worksheets are as follows:
     depth .value_required:n = true,
     counter .tl_set:N = \l_@@_new_counter_tl,
     counter .value_required:n = true,
+    horizontal .bool_set:N = \l_@@_new_horizontal_bool,
+    horizontal .value_required:n = true,
   }
 %    \end{macrocode}
 %
@@ -17825,14 +18057,18 @@ all the worksheets are as follows:
 %   The function \myhlc|\@@_new_env:nn| reads the \mymeta{keys}, builds the lists of
 %   \mymeta{suffixes} and counters, creates the levels with
 %   \myhlc|\@@_new_list_levels:nnn|, sets the default labels of the base and
-%   defines the environment and its selectors for |\setenumext|.
+%   defines the environment and its selectors for |\setenumext|. A
+%   \emph{horizontal} environment always has only one level.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_new_env:nn #1#2
   {
     \tl_set:Nn \l_@@_new_base_tl { enumerate }
     \int_set:Nn \l_@@_new_depth_int { 4 }
     \tl_set:Nn \l_@@_new_counter_tl {#2}
+    \bool_set_false:N \l_@@_new_horizontal_bool
     \keys_set:nn { enumext / newenumext } {#1}
+    \bool_if:NT \l_@@_new_horizontal_bool
+      { \int_set:Nn \l_@@_new_depth_int { 1 } }
     \int_compare:nNnTF { \l_@@_new_depth_int } < { 1 }
       {
         \msg_error:nnne { enumext } { new-env-depth } {#2}
@@ -17842,6 +18078,7 @@ all the worksheets are as follows:
         \@@_new_env_counters:n {#2}
         \@@_new_env_check:nT {#2} { \@@_new_env_create:n {#2} }
       }
+    \bool_set_false:N \l_@@_new_horizontal_bool
   }
 \cs_new_protected:Npn \@@_new_env_create:n #1
   {
@@ -17861,7 +18098,9 @@ all the worksheets are as follows:
     \str_if_eq:VnT \l_@@_new_base_tl { description }
       { \@@_new_env_description:n {#1} }
     \@@_new_env_selectors:n {#1}
-    \@@_new_env_define:n {#1}
+    \bool_if:NTF \l_@@_new_horizontal_bool
+      { \@@_new_env_define_starred:n {#1} }
+      { \@@_new_env_define:n {#1} }
   }
 \cs_new_protected:Npn \@@_new_env_check:nT #1#2
   {
@@ -17936,14 +18175,19 @@ all the worksheets are as follows:
 %   With the \mykey{base} |description| the levels have no label for |\item|
 %   without optional argument, the labels are in bold face and the text is
 %   indented by |2.5em|, as in the \myenv[no-index]{description} environment of
-%   \hologo{LaTeX}.
+%   \hologo{LaTeX}. In a \emph{horizontal} environment the text is not indented.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_new_env_description:n #1
   {
     \int_step_inline:nn { \l_@@_new_depth_int }
       {
         \keys_set:nn { enumext / #1 / level-##1 }
-          { label = {}, font = \bfseries, list-indent = 2.5em }
+          { label = {}, font = \bfseries }
+        \bool_if:NF \l_@@_new_horizontal_bool
+          {
+            \keys_set:nn { enumext / #1 / level-##1 }
+              { list-indent = 2.5em }
+          }
       }
   }
 %    \end{macrocode}
@@ -17980,6 +18224,7 @@ all the worksheets are as follows:
 % \end{macro}
 %
 % \begin{macro}[int]{\@@_new_env_define:n, \@@_new_env_begin:nn, \@@_new_env_end:,
+%                    \@@_new_env_state:n, \@@_new_env_keys:n, \@@_new_env_many:,
 %                    \@@_ensure_block_level:n}
 %   The new environment counts its own levels, like the \myenv[no-index]{enumerate}
 %   and \myenv[no-index]{itemize} environments of \hologo{LaTeX}: nested in other
@@ -17988,6 +18233,11 @@ all the worksheets are as follows:
 %   \hologo{LaTeX} lists after the sixth level, such as \myhlc|\@listvii|, and their
 %   \texttt{std-list-}\mymeta{n} instances for tagging are created when needed.
 %   The answer layer is disabled inside it.
+%
+%   The functions \myhlc|\@@_new_env_state:n|, \myhlc|\@@_new_env_keys:n| and
+%   \myhlc|\@@_new_env_many:| are shared with the \emph{horizontal} environments. They
+%   set the state of the environment, process the \mymeta{keys} of its
+%   \emph{optional argument} and prepare the depth of the lists.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_new_env_define:n #1
   {
@@ -17998,38 +18248,22 @@ all the worksheets are as follows:
 \cs_new_protected:Npn \@@_new_env_begin:nn #1#2
   {
     \@@_internal_mini_page:
-    \tl_set:Nn \l_@@_list_name_tl {#1}
-    \tl_set:Nn \l_@@_envir_name_tl {#1}
     \int_incr:c { l_@@_ #1 _depth_int }
-    \int_set_eq:Nc \l_@@_level_int { l_@@_ #1 _depth_int }
+    \@@_new_env_state:n {#1}
     \int_compare:nNnT { \l_@@_level_int } > { \@@_max_depth: }
       {
         \msg_fatal:nnne { enumext } { list-too-deep } {#1}
           { \@@_max_depth: }
       }
-    \bool_set_false:N \l_@@_standard_bool
-    \bool_set_false:N \l_@@_starred_bool
-    \bool_set_false:N \l_@@_check_answers_bool
-    \bool_set_false:N \l_@@_store_active_bool
-    \tl_clear:N \l_@@_store_name_tl
-    \tl_if_novalue:nF {#2}
-      {
-        \str_clear:N \l_@@_series_name_str
-        \@@_series_default_exec:en { \@@_level: } {#2}
-        \@@_labelwidth_reset:
-        \keys_set:en
-          { \@@_level_family:n { \int_use:N \l_@@_level_int } } {#2}
-        \@@_parse_series:n {#2}
-      }
+    \@@_new_env_keys:n {#2}
     \@@_inline_force:
     \bool_if:cTF { l_@@_inline_ \@@_level: _bool }
       {
-        \tl_if_novalue:nF {#2} { \@@_inline_check:n {#2} }
+        \@@_inline_check:n {#2}
         \@@_inline_begin:
       }
       {
-        \cs_set:Npn \@toodeep { \global \advance \@listdepth \@ne }
-        \@@_ensure_block_level:n { \int_eval:n { \@listdepth + 1 } }
+        \@@_new_env_many:
         \@@_label_style_setup:
         \@@_before_list:
         \@@_start_list:nn
@@ -18050,6 +18284,31 @@ all the worksheets are as follows:
       { \@@_inline_end: }
       { \@@_second_part: }
   }
+\cs_new_protected:Npn \@@_new_env_state:n #1
+  {
+    \tl_set:Nn \l_@@_list_name_tl {#1}
+    \tl_set:Nn \l_@@_envir_name_tl {#1}
+    \int_set_eq:Nc \l_@@_level_int { l_@@_ #1 _depth_int }
+    \bool_set_false:N \l_@@_standard_bool
+    \bool_set_false:N \l_@@_starred_bool
+    \bool_set_false:N \l_@@_check_answers_bool
+    \bool_set_false:N \l_@@_store_active_bool
+    \tl_clear:N \l_@@_store_name_tl
+  }
+\cs_new_protected:Npn \@@_new_env_keys:n #1
+  {
+    \str_clear:N \l_@@_series_name_str
+    \@@_series_default_exec:en { \@@_level: } {#1}
+    \@@_labelwidth_reset:
+    \keys_set:en
+      { \@@_level_family:n { \int_use:N \l_@@_level_int } } {#1}
+    \@@_parse_series:n {#1}
+  }
+\cs_new_protected:Npn \@@_new_env_many:
+  {
+    \cs_set:Npn \@toodeep { \global \advance \@listdepth \@ne }
+    \@@_ensure_block_level:n { \int_eval:n { \@listdepth + 1 } }
+  }
 \cs_new_protected:Npn \@@_ensure_block_level:n #1
   {
     \int_compare:nNnT {#1} > { 6 }
@@ -18064,6 +18323,71 @@ all the worksheets are as follows:
       }
   }
 \prg_generate_conditional_variant:Nnn \str_if_eq:nn { vn } { T }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_new_env_define_starred:n, \@@_new_env_begin_starred:nn,
+%                    \@@_new_env_end_starred:, \@@_horizontal_nested_check:n,
+%                    \@@_define_stop_store_level:n}
+%   The \emph{horizontal} environments use the functions of
+%   \myenv*[no-index]{enumext*} (\S\ref{env:starred}), created again for their
+%   \mymeta{suffix}, but the \mymeta{keys} \mykey{ref}, \mykey{series}, \mykey{resume},
+%   \mykey{resume*}, \mykey{reset} and \mykey{reset*} are those of a first level of
+%   \myenv*[no-index]{enumext}.
+%
+%   The \emph{horizontal} environments cannot be nested in each other. The function
+%   \myhlc|\@@_horizontal_nested_check:n| returns an error if the environment whose
+%   \mymeta{name} is passed in `|#1|' is nested in one of those created with
+%   |\newenumext|; it is also used by \myenv*[no-index]{enumext*} and
+%   \myenv*[no-index]{keyans*}.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_horizontal_nested_check:n #1
+  {
+    \tl_if_empty:NF \l_@@_in_horizontal_tl
+      {
+        \msg_error:nnnV { enumext } { new-env-horizontal } {#1}
+          \l_@@_in_horizontal_tl
+      }
+  }
+\cs_new_protected:Nn \@@_define_stop_store_level:n
+  { \cs_new_eq:cN { @@_stop_store_level_ #1 : } \prg_do_nothing: }
+\@@_register_level_generator:nN { hs } \@@_define_stop_store_level:n
+\cs_new_protected:Npn \@@_new_env_define_starred:n #1
+  {
+    \NewDocumentEnvironment {#1} { O{} }
+      { \@@_new_env_begin_starred:nn {#1} {##1} }
+      { \@@_new_env_end_starred: }
+    \@@_after_env:nn {#1} { \@@_print_mini_right:n { #1 @ i } }
+  }
+\cs_new_protected:Npn \@@_new_env_begin_starred:nn #1#2
+  {
+    \@@_inline_nested_check:
+    \int_compare:nNnT { \l_@@_level_h_int } > { 0 }
+      { \tl_set:Nn \l_@@_in_horizontal_tl { enumext* } }
+    \int_compare:nNnT { \l_@@_keyans_level_h_int } > { 0 }
+      { \tl_set:Nn \l_@@_in_horizontal_tl { keyans* } }
+    \@@_horizontal_nested_check:n {#1}
+    \tl_set:Nn \l_@@_in_horizontal_tl {#1}
+    \@@_internal_mini_page:
+    \int_set:cn { l_@@_ #1 _depth_int } { 1 }
+    \@@_new_env_state:n {#1}
+    \@@_new_env_keys:n {#2}
+    \@@_new_env_many:
+    \use:c { @@_vspace_above_ \@@_level: : }
+    \use:c { @@_before_args_exec_ \@@_level: : }
+    \use:c { @@_start_mini_ \@@_level: : }
+    \@@_start_starred_list:ne {#1} { \@@_level: }
+  }
+\cs_new_protected:Npn \@@_new_env_end_starred:
+  {
+    \@@_stop_starred_list:e { \@@_level: }
+    \use:c { @@_stop_mini_ \@@_level: : }
+    \use:c { @@_after_stop_list_ \@@_level: : }
+    \use:c { @@_vspace_below_ \@@_level: : }
+    \@@_standard_save_counter:
+  }
+\cs_generate_variant:Nn \@@_start_starred_list:nn { ne }
+\cs_generate_variant:Nn \@@_stop_starred_list:n { e }
 %    \end{macrocode}
 % \end{macro}
 %

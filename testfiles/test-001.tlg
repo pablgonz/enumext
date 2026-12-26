@@ -2020,7 +2020,7 @@ TEST 15: [15] item de fila completa con item-break
 l. ...  }
 --- pieza inferior ---
 > \box...=
-\vbox(30.22+0.0)x345.0, direction TLT
+\vbox(34.22+0.0)x345.0, direction TLT
 .\glue(\splittopskip) 3.06
 .\hbox(6.94+1.94)x333.88702, glue set 99.55702fil, shifted 11.11298, direction TLT
 ..\TU/lmr/m/n/10 r
@@ -2125,8 +2125,6 @@ l. ...  }
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -4.0 plus -2.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -2501,7 +2499,7 @@ l. ...  }
 TEST 19: [19] item-break=false
 ============================================================
 > \box...=
-\vbox(28.99+0.0)x345.0, direction TLT
+\vbox(24.99+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -2571,6 +2569,8 @@ TEST 19: [19] item-break=false
 ..\glue(\rightskip) 0.0
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
+.\glue -4.0 plus -2.0 minus -1.0
+.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -2582,7 +2582,7 @@ l. ...  }
 TEST 20: [20] enumext* con list-offset=10pt (item-break)
 ============================================================
 > \box...=
-\vbox(79.05+0.0)x345.0, direction TLT
+\vbox(83.05+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -2917,8 +2917,6 @@ TEST 20: [20] enumext* con list-offset=10pt (item-break)
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -4.0 plus -2.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -3286,7 +3284,7 @@ l. ...\KEYPAIR{20}{enumext*}{list-offset=10pt}
 TEST 22: [21] enumext* con list-offset=-10pt (item-break)
 ============================================================
 > \box...=
-\vbox(79.05+0.0)x345.0, direction TLT
+\vbox(83.05+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -3621,8 +3619,6 @@ TEST 22: [21] enumext* con list-offset=-10pt (item-break)
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -4.0 plus -2.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -3990,7 +3986,7 @@ l. ...\KEYPAIR{21}{enumext*}{list-offset=-10pt}
 TEST 24: [22] enumext* con labelwidth=30pt,labelsep=10pt (item-break)
 ============================================================
 > \box...=
-\vbox(79.05+0.0)x345.0, direction TLT
+\vbox(83.05+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -4325,8 +4321,6 @@ TEST 24: [22] enumext* con labelwidth=30pt,labelsep=10pt (item-break)
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -4.0 plus -2.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -4694,7 +4688,7 @@ l. ......{enumext*}{labelwidth=30pt,labelsep=10pt}
 TEST 26: [23] enumext* con itemindent=15pt (item-break)
 ============================================================
 > \box...=
-\vbox(79.05+0.0)x345.0, direction TLT
+\vbox(83.05+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -5033,8 +5027,6 @@ TEST 26: [23] enumext* con itemindent=15pt (item-break)
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -4.0 plus -2.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -5406,7 +5398,7 @@ l. ...\KEYPAIR{23}{enumext*}{itemindent=15pt}
 TEST 28: [24] enumext* con rightmargin=20pt (item-break)
 ============================================================
 > \box...=
-\vbox(79.05+0.0)x325.0, direction TLT
+\vbox(83.05+0.0)x325.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -5741,8 +5733,6 @@ TEST 28: [24] enumext* con rightmargin=20pt (item-break)
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -4.0 plus -2.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -6110,7 +6100,7 @@ l. ...\KEYPAIR{24}{enumext*}{rightmargin=20pt}
 TEST 30: [25] enumext* con listparindent=12pt (item-break)
 ============================================================
 > \box...=
-\vbox(79.05+0.0)x345.0, direction TLT
+\vbox(83.05+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -6445,8 +6435,6 @@ TEST 30: [25] enumext* con listparindent=12pt (item-break)
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -4.0 plus -2.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -6814,7 +6802,7 @@ l. ...\KEYPAIR{25}{enumext*}{listparindent=12pt}
 TEST 32: [26] enumext* con align=right,labelwidth=25pt (item-break)
 ============================================================
 > \box...=
-\vbox(79.05+0.0)x345.0, direction TLT
+\vbox(83.05+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -7149,8 +7137,6 @@ TEST 32: [26] enumext* con align=right,labelwidth=25pt (item-break)
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -4.0 plus -2.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -7518,7 +7504,7 @@ l. ......6}{enumext*}{align=right,labelwidth=25pt}
 TEST 34: [27] enumext* con list-offset=10pt,labelwidth=30pt,labelsep=8pt,rightmargin=20pt,itemindent=15pt (item-break)
 ============================================================
 > \box...=
-\vbox(91.05+0.0)x325.0, direction TLT
+\vbox(95.05+0.0)x325.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -7860,8 +7846,6 @@ TEST 34: [27] enumext* con list-offset=10pt,labelwidth=30pt,labelsep=8pt,rightma
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -4.0 plus -2.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -8663,7 +8647,7 @@ Package enumext Info: Storage 'claveunob': items = 1, answers = 1, difference = 
 Package enumext Info: Answers in 'claveunob' (enumext): OK, items = answers.
 (enumext)             Started on line ... and closed on line ....
 > \box...=
-\vbox(111.89+0.0)x345.0, direction TLT
+\vbox(113.89+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 10.0 plus 4.0 minus 5.0
 .\glue -10.0 plus -4.0 minus -5.0
@@ -9058,8 +9042,6 @@ Package enumext Info: Answers in 'claveunob' (enumext): OK, items = answers.
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -2.0 plus -1.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 4.0 plus 2.0 minus 1.0
 .\glue -4.0 plus -2.0 minus -1.0
@@ -9078,7 +9060,7 @@ l. ......sep=8pt,rightmargin=20pt,itemindent=15pt}
 TEST 38: [29] \string \centering \space y \string \raggedright \space (item-break)
 ============================================================
 > \box...=
-\vbox(45.0+0.0)x345.0, direction TLT
+\vbox(41.0+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -9221,6 +9203,8 @@ TEST 38: [29] \string \centering \space y \string \raggedright \space (item-brea
 ..\glue(\rightskip) 0.0 plus 1.0fil
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
+.\glue -4.0 plus -2.0 minus -1.0
+.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -9231,7 +9215,7 @@ l. ...  }
 TEST 39: [29] \string \centering \space y \string \raggedright \space (caja)
 ============================================================
 > \box...=
-\vbox(45.0+0.0)x345.0, direction TLT
+\vbox(41.0+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -9386,6 +9370,8 @@ TEST 39: [29] \string \centering \space y \string \raggedright \space (caja)
 ..\glue(\rightskip) 0.0
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
+.\glue -4.0 plus -2.0 minus -1.0
+.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.

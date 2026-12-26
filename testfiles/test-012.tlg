@@ -3707,14 +3707,14 @@ TEST 1: Show PDF Tags
        <text-block xmlns="https://www.latex-project.org/ns/dflt"
           id="ID.0628"
           xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-          Layout:TextAlign="Justify"
+          Layout:TextAlign="Center"
           rolemaps-to="P"
          >
         <Figure xmlns="http://iso.org/pdf2/ssn"
            id="ID.0629"
            alt="An uppercase letter A"
            xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-           Layout:BBox="{ 392.44008, 384.11444, 418.0406, 403.31484 }"
+           Layout:BBox="{ 422.15952, 384.11444, 447.76004, 403.31484 }"
           >
          <?MarkedContent page="4" ?>
         </Figure>
@@ -3926,14 +3926,14 @@ TEST 1: Show PDF Tags
        <text-block xmlns="https://www.latex-project.org/ns/dflt"
           id="ID.0667"
           xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-          Layout:TextAlign="Justify"
+          Layout:TextAlign="Center"
           rolemaps-to="P"
          >
         <Figure xmlns="http://iso.org/pdf2/ssn"
            id="ID.0668"
            alt="An uppercase letter A"
            xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-           Layout:BBox="{ 392.44008, 287.87296, 418.0406, 307.07336 }"
+           Layout:BBox="{ 422.15952, 287.87296, 447.76004, 307.07336 }"
           >
          <?MarkedContent page="4" ?>
         </Figure>
@@ -4145,14 +4145,14 @@ TEST 1: Show PDF Tags
        <text-block xmlns="https://www.latex-project.org/ns/dflt"
           id="ID.0706"
           xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-          Layout:TextAlign="Justify"
+          Layout:TextAlign="Center"
           rolemaps-to="P"
          >
         <Figure xmlns="http://iso.org/pdf2/ssn"
            id="ID.0707"
            alt="An uppercase letter A"
            xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-           Layout:BBox="{ 392.44008, 199.60158, 418.0406, 218.80198 }"
+           Layout:BBox="{ 422.15952, 199.60158, 447.76004, 218.80198 }"
           >
          <?MarkedContent page="4" ?>
         </Figure>
@@ -4388,14 +4388,14 @@ TEST 1: Show PDF Tags
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
               id="ID.0750"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-              Layout:TextAlign="Justify"
+              Layout:TextAlign="Center"
               rolemaps-to="P"
              >
             <Figure xmlns="http://iso.org/pdf2/ssn"
                id="ID.0751"
                alt="An uppercase letter A"
                xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-               Layout:BBox="{ 392.44008, 621.03873, 418.0406, 640.23913 }"
+               Layout:BBox="{ 422.15952, 621.03873, 447.76004, 640.23913 }"
               >
              <?MarkedContent page="5" ?>
             </Figure>
@@ -4940,14 +4940,14 @@ TEST 1: Show PDF Tags
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
               id="ID.0848"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-              Layout:TextAlign="Justify"
+              Layout:TextAlign="Center"
               rolemaps-to="P"
              >
             <Figure xmlns="http://iso.org/pdf2/ssn"
                id="ID.0849"
                alt="An uppercase letter A"
                xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-               Layout:BBox="{ 392.44008, 346.80234, 418.0406, 366.00274 }"
+               Layout:BBox="{ 422.15952, 346.80234, 447.76004, 366.00274 }"
               >
              <?MarkedContent page="5" ?>
             </Figure>
@@ -5216,14 +5216,14 @@ TEST 1: Show PDF Tags
            <text-block xmlns="https://www.latex-project.org/ns/dflt"
               id="ID.0897"
               xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-              Layout:TextAlign="Justify"
+              Layout:TextAlign="Center"
               rolemaps-to="P"
              >
             <Figure xmlns="http://iso.org/pdf2/ssn"
                id="ID.0898"
                alt="An uppercase letter A"
                xmlns:Layout="http://iso.org/pdf/ssn/Layout"
-               Layout:BBox="{ 392.44008, 216.51852, 418.0406, 235.71892 }"
+               Layout:BBox="{ 422.15952, 216.51852, 447.76004, 235.71892 }"
               >
              <?MarkedContent page="5" ?>
             </Figure>

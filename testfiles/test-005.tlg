@@ -2804,8 +2804,6 @@ Package enumext Info: Answers in 'kam' (enumext): OK, items = answers.
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue 0.0
-.\glue 0.0
 .\penalty -51
 .\glue 0.0
 ! OK.
@@ -5089,8 +5087,6 @@ Package enumext Info: Answers in 'kav' (enumext): OK, items = answers.
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue 0.0
-.\glue 0.0
 .\penalty -51
 .\glue 0.0
 ! OK.

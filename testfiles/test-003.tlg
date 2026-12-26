@@ -3350,7 +3350,7 @@ first
 first
 after
 > \box...=
-\vbox(27.05+0.0)x345.0, direction TLT
+\vbox(23.05+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -3420,6 +3420,8 @@ after
 ..\glue(\rightskip) 0.0
 .\glue(\parskip) 4.0 plus 2.0 minus 1.0
 .\glue(\parskip) 0.0
+.\glue -4.0 plus -2.0 minus -1.0
+.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 ! OK.
@@ -4099,13 +4101,13 @@ TEST 35: [35] mini-right en enumext*
 ============================================================
 Overfull \hbox (91.66702pt too wide) in paragraph at lines ...
 [] [] 
-\hbox(0.0+19.05)x250.0, direction TLT
+\hbox(0.0+15.27)x250.0, direction TLT
 .\localpar
 ..\localinterlinepenalty=0
 ..\localbrokenpenalty=0
 ..\localleftbox=null
 ..\localrightbox=null
-.\vbox(0.0+19.05)x203.66913, direction TLT
+.\vbox(0.0+15.05)x203.66913, direction TLT
 ..\glue 0.0
 ..\penalty -51
 ..\glue 8.0 plus 2.0 minus 4.0
@@ -4176,13 +4178,16 @@ Overfull \hbox (91.66702pt too wide) in paragraph at lines ...
 ...\glue(\rightskip) 0.0
 ..\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ..\glue(\parskip) 0.0
+..\glue -4.0 plus -2.0 minus -1.0
+..\glue 0.0
 ..\penalty -51
 .\glue 0.0 plus 1.0fill
 .\vbox(0.0+15.27)x137.9979, direction TLT
 ..\glue 0.0
 ..\glue 8.0 plus 2.0 minus 4.0
 ..\vbox(7.05+0.22)x137.9979, direction TLT
-...\hbox(7.05+0.22)x137.9979, glue set 49.6279fil, direction TLT
+...\hbox(7.05+0.22)x137.9979, glue set 24.81395fil, direction TLT
+....\glue(\leftskip) 0.0 plus 1.0fil
 ....\localpar
 .....\localinterlinepenalty=0
 .....\localbrokenpenalty=0
@@ -4215,24 +4220,24 @@ Overfull \hbox (91.66702pt too wide) in paragraph at lines ...
 ....\TU/lmr/m/n/10 o
 ....\TU/lmr/m/n/10 .
 ....\penalty 10000
-....\glue(\parfillskip) 0.0 plus 1.0fil
-....\glue(\rightskip) 0.0
+....\glue(\parfillskip) 0.0
+....\glue(\rightskip) 0.0 plus 1.0fil
 .\penalty 10000
 .\glue(\parfillskip) 0.0 plus 1.0fil
 .\glue(\rightskip) 0.0
 > \box...=
-\vbox(27.05+0.0)x250.0, direction TLT
+\vbox(23.27+0.0)x250.0, direction TLT
 .\penalty 10000
 .\glue 0.0
 .\glue(\parskip) 0.0 plus 1.0
 .\glue(\parskip) 0.0
-.\hbox(0.0+19.05)x250.0, direction TLT
+.\hbox(0.0+15.27)x250.0, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\vbox(0.0+19.05)x203.66913, direction TLT
+..\vbox(0.0+15.05)x203.66913, direction TLT
 ...\glue 0.0
 ...\penalty -51
 ...\glue 8.0 plus 2.0 minus 4.0
@@ -4303,13 +4308,16 @@ Overfull \hbox (91.66702pt too wide) in paragraph at lines ...
 ....\glue(\rightskip) 0.0
 ...\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ...\glue(\parskip) 0.0
+...\glue -4.0 plus -2.0 minus -1.0
+...\glue 0.0
 ...\penalty -51
 ..\glue 0.0 plus 1.0fill
 ..\vbox(0.0+15.27)x137.9979, direction TLT
 ...\glue 0.0
 ...\glue 8.0 plus 2.0 minus 4.0
 ...\vbox(7.05+0.22)x137.9979, direction TLT
-....\hbox(7.05+0.22)x137.9979, glue set 49.6279fil, direction TLT
+....\hbox(7.05+0.22)x137.9979, glue set 24.81395fil, direction TLT
+.....\glue(\leftskip) 0.0 plus 1.0fil
 .....\localpar
 ......\localinterlinepenalty=0
 ......\localbrokenpenalty=0
@@ -4342,8 +4350,8 @@ Overfull \hbox (91.66702pt too wide) in paragraph at lines ...
 .....\TU/lmr/m/n/10 o
 .....\TU/lmr/m/n/10 .
 .....\penalty 10000
-.....\glue(\parfillskip) 0.0 plus 1.0fil
-.....\glue(\rightskip) 0.0
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
@@ -4358,13 +4366,13 @@ TEST 36: [36] mini-right* y mini-sep en enumext*
 ============================================================
 Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 [] [] 
-\hbox(0.0+30.94)x250.0, direction TLT
+\hbox(0.0+26.94)x250.0, direction TLT
 .\localpar
 ..\localinterlinepenalty=0
 ..\localbrokenpenalty=0
 ..\localleftbox=null
 ..\localrightbox=null
-.\vbox(0.0+30.94)x178.54936, direction TLT
+.\vbox(0.0+26.94)x178.54936, direction TLT
 ..\glue 0.0
 ..\penalty -51
 ..\glue 8.0 plus 2.0 minus 4.0
@@ -4438,6 +4446,8 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 ...\glue(\rightskip) 0.0
 ..\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ..\glue(\parskip) 0.0
+..\glue -4.0 plus -2.0 minus -1.0
+..\glue 0.0
 ..\penalty -51
 .\glue 0.0 plus 1.0fill
 .\vbox(0.0+15.27)x137.9979, direction TLT
@@ -4486,18 +4496,18 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 .\glue(\parfillskip) 0.0 plus 1.0fil
 .\glue(\rightskip) 0.0
 > \box...=
-\vbox(38.94+0.0)x250.0, direction TLT
+\vbox(34.94+0.0)x250.0, direction TLT
 .\penalty 10000
 .\glue 0.0
 .\glue(\parskip) 0.0 plus 1.0
 .\glue(\parskip) 0.0
-.\hbox(0.0+30.94)x250.0, direction TLT
+.\hbox(0.0+26.94)x250.0, direction TLT
 ..\localpar
 ...\localinterlinepenalty=0
 ...\localbrokenpenalty=0
 ...\localleftbox=null
 ...\localrightbox=null
-..\vbox(0.0+30.94)x178.54936, direction TLT
+..\vbox(0.0+26.94)x178.54936, direction TLT
 ...\glue 0.0
 ...\penalty -51
 ...\glue 8.0 plus 2.0 minus 4.0
@@ -4571,6 +4581,8 @@ Overfull \hbox (66.54726pt too wide) in paragraph at lines ...
 ....\glue(\rightskip) 0.0
 ...\glue(\parskip) 4.0 plus 2.0 minus 1.0
 ...\glue(\parskip) 0.0
+...\glue -4.0 plus -2.0 minus -1.0
+...\glue 0.0
 ...\penalty -51
 ..\glue 0.0 plus 1.0fill
 ..\vbox(0.0+15.27)x137.9979, direction TLT
@@ -4632,7 +4644,7 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <6> on input line ....
 > \box...=
-\vbox(52.49692+0.0)x345.0, direction TLT
+\vbox(56.49692+0.0)x345.0, direction TLT
 .\penalty -51
 .\glue 8.0 plus 3.0 minus 4.0
 .\glue -8.0 plus -3.0 minus -4.0
@@ -4781,8 +4793,6 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 ..\penalty 10000
 ..\glue(\parfillskip) 0.0 plus 1.0fil
 ..\glue(\rightskip) 0.0
-.\glue -4.0 plus -2.0 minus -1.0
-.\glue 0.0
 .\penalty -51
 .\glue 8.0 plus 2.0 minus 4.0
 .\insert253, natural size 9.66336; split(6.65,2.85002); float cost 20000
