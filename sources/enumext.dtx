@@ -4966,6 +4966,20 @@ all the worksheets are as follows:
 %    default values of the level, see \myhlc|\@@_level_defaults:Nnn|). They are run once for the levels of
 %    \myenv*[no-index]{enumext} when the package is loaded and can be run again for
 %    the levels of other list environments.
+%
+%    The generators follow a naming convention: \myhlc|\@@_new_vars_|\meta{name}|:n|
+%    creates the variables of a level and \myhlc|\@@_define_keys_|\meta{name}|:nn| and
+%    \myhlc|\@@_define_|\meta{name}|:nn| define its keys and its internal functions.
+%    Each generator is documented next to the variables, keys or functions it creates,
+%    in the section of the key that uses them. The generators for the levels are
+%    registered right after their definition, with \myhlc|\@@_generate:nnN| or with
+%    \myhlc|\@@_register_level_generator:nN| when nothing is created for the other
+%    environments; a generator that is not registered is not run for the levels of
+%    \myenv*[no-index]{enumext} nor for the environments created with |\newenumext|
+%    (\S\ref{cmd:newenumext}). The generators used only by
+%    \myenv*[no-index]{enumext*}, \myenv*[no-index]{keyans*} or the answer environments
+%    are run with |\clist_map_inline:Nn| over their group of suffixes and are not
+%    registered. The counters are created by \myhlc|\@@_new_list_levels:nnnn|.
 %    \begin{macrocode}
 \tl_new:N \g_@@_level_generators_tl
 \cs_new_protected:Npn \@@_register_level_generator:nN #1#2
