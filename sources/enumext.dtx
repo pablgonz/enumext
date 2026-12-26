@@ -587,9 +587,10 @@
 % Reserved words 7 (enumext cmd)
     keywordstyle  = [7]{\color{module_name}},%
     keywords      = [7]{enumext, keyans, keyanspic, getkeyans, anskey, anspic, item, anskey*, itemwidth,%
-                    enumextmeta, setenumext, printkeyans, miniright, labelbx, mywrap, descitemwd, theenumXi,%
+                    enumextmeta, setenumext, printkeyans, miniright, mywrap, descitemwd, theenumXi,%
                     theenumXii, theenumXiii, setenumextmeta, foreachkeyans, theenumX, theenumXiv, theenumXv,%
-                    theenumXvii, theenumXviii, resetenumext, AddEnumextCounter},%
+                    theenumXvii, theenumXviii, resetenumext, AddEnumextCounter, newenumext,%
+                    provideenumext, tasks, points, bullets, terms},%
 % Reserved words 8 (keyname) KEYS and counters
     keywordstyle  = [8]{\color{keyname}},%
     keywords      = [8]{save-ans, wrap-ans, save-ref, show-pos, show-ans, columns, list-offset, enumXi, enumX,%
@@ -598,12 +599,13 @@
                     store-env, print-env, write-out, force-eol, write-env, overwrite, unknown, base-fix,%
                     midsep, wrapper, label-pos, label-sep, layout-sty, layout-sep, layout-top, lang, tagging,%
                     pdfversion, pdfstandard, testphase, alt, mark-sep, wrap-ans*, mark-ans, beginpenalty,%
-                    midpenalty, endpenalty, reset, resume, resume*, reset*, item-break},%
+                    midpenalty, endpenalty, reset, resume, resume*, reset*, item-break, series, noitemsep,%
+                    inline, itemjoin, afterlabel, style, base, depth, counter, align},%
 % Reserved words 9 (values)
     keywordstyle  = [9]{\color{ltcmd_arg}},%
     keywords      = [9]{m, s, M, VIII, viii, v, E, t, l, A, XXIII, true, false, test, sample, above, below, ua-2,%
                     phase-III, en-US, math, title, table, firstaid, on, Verbatim, env, myseq, the, red, blue,%
-                    gray, pt, em},%
+                    gray, pt, em, standard, sameline, nextline, multiline, enumerate},%
 % Reserved words 10 (signature)
     keywordstyle  = [10]{\color{sigargs}},%
     keywords      = [10]{J, D, N, NN, Nee, Nnn, nn, Ne, w, n, wN},%
@@ -825,15 +827,6 @@
     \raisebox{2\fboxsep}{%
     \noindent\colorbox{black}{\textcolor{white}{\makebox[\dimeval{\labelwidth-2\fboxsep}][c]{\small\textbf{\vphantom{67}#1}}}}%
     \colorbox{lightgray}{\phantom{\rule[-\dp\satbox]{\dimeval{\linewidth-2\fboxsep}}{\dimeval{\dp\satbox+\ht\satbox}}}}}%
-  }
-% For non-numbered list samples, need ´%´ at end (prevent wrong unwanted spaces)
-\NewDocumentCommand \labelbx { s +m }
-  {%
-    \SuspendTagging{\parbox}%
-    \IfBooleanTF{#1}
-      {\strut\smash{\parbox[t]{\labelwidth}{\leavevmode\raggedright{#2}}}}%
-      {\strut\smash{\parbox[t]{\labelwidth}{\leavevmode\raggedleft{#2}}}}%
-    \ResumeTagging{\parbox}%
   }
 % For azetina sample
 \newlength{\itemwd}
@@ -1260,7 +1253,8 @@
 % |\foreachkeyans| to print a range of \emph{stored content}, |\miniright|
 % for \myenv[no-index]{minipage}, |\setenumext| to config \myoarg{key \textnormal{\textcolor{gray}{=}} val},
 % |\setenumextmeta| to add a \emph{\enquote{meta-key}} and |\resetenumext|
-% to reset counters.
+% to reset counters. New list environments with the same \mymeta{keys} can be
+% created using |\newenumext| and |\provideenumext|.
 %
 % \subsubsection{Public counters}
 %
@@ -1277,6 +1271,11 @@
 % in the document, the package will return a \emph{\enquote{fatal error}}
 % and abort the load.
 % \end{important}
+%
+% The environments created with |\newenumext| have their own counters, one for
+% each level, whose names are set by the \mykey{counter} key (\S\ref{sec:newenumext}).
+% If one of them already exists the command returns an error and the
+% environment is not created.
 %
 % \subsubsection{Public dimension}
 %
@@ -1447,7 +1446,8 @@
 %
 % The package \mypkg*[no-index]{enumext} provides two main list environments, the
 % \emph{vertical} environment \myenv*[no-index]{enumext} and the \emph{horizontal}
-% environment \myenv*[no-index]{enumext*}.
+% environment \myenv*[no-index]{enumext*}. Other \emph{vertical} environments can be
+% created with the command |\newenumext| (\S\ref{sec:newenumext}).
 %
 % \begin{function}{enumext,enumext*}
 %   \begin{syntax}
@@ -1689,22 +1689,28 @@
 %       \cmdexamp{setenumext}[enumext\textnormal{\textcolor{gray}{,}} level]{key \textnormal{\textcolor{gray}{=}} val}
 %       \cmdexamp{setenumext}[enumext*]{key \textnormal{\textcolor{gray}{=}} val}
 %       \cmdexamp{setenumext}[keyans]{key \textnormal{\textcolor{gray}{=}} val}
+%       \cmdexamp{setenumext}[name\textnormal{\textcolor{gray}{,}} level]{key \textnormal{\textcolor{gray}{=}} val}
 %     \end{minipage}\hfill\begin{minipage}[t]{0.45\linewidth}
 %       \cmdexamp{setenumext}[keyans*]{key \textnormal{\textcolor{gray}{=}} val}
 %       \cmdexamp{setenumext}[print\textnormal{\textcolor{gray}{,}} level]{key \textnormal{\textcolor{gray}{=}} val}
 %       \cmdexamp{setenumext}[print\textnormal{\textcolor{gray}{,}} \textnormal{\textcolor{red}{*}}]{key \textnormal{\textcolor{gray}{=}} val}
 %       \cmdexamp{setenumext}[print*]{key \textnormal{\textcolor{gray}{=}} val}
+%       \cmdexamp{setenumext}[name]{key \textnormal{\textcolor{gray}{=}} val}
 %     \end{minipage}
 %   \end{syntax}
 %
 % The command \ics*{setenumext} sets the \mymeta{keys} on a global basis
 % for environments \myenv*[no-index]{enumext}, \myenv*[no-index]{enumext*}, \myenv*[no-index]{keyans},
-% \myenv*[no-index]{keyans*} and the |\printkeyans| command.
-% It also sets the environments created with |\newenumext|
-% (\S\ref{sec:newenumext}).
+% \myenv*[no-index]{keyans*}, for the environments created with |\newenumext|
+% (\S\ref{sec:newenumext}) and for the |\printkeyans| command.
 % It can be used both in the preamble and in the body of the document
 % as many times as desired.
 % \end{function}
+%
+% For an environment created with |\newenumext| the \mymeta{level} is a number
+% from |1| to its \mykey{depth}. The \mymeta{name} alone sets the \mymeta{keys} for
+% \emph{\enquote{all levels}} of the environment, and several levels
+% can be given separated by commas, for example |\setenumext[tasks,2,3]{nosep}|.
 %
 % The \mymeta{keys} set in the \emph{optional argument} of environments and
 % commands have the \emph{highest precedence}, overriding both
@@ -1712,16 +1718,57 @@
 % passed, the \emph{first level} of the environment \myenv*[no-index]{enumext} will be
 % taken by default.
 %
+% The keys \mykey{series}, \mykey{resume} \emph{\enquote{with value}} and
+% \mykey{resume*} act on the list in which they are executed. When they are set
+% by this command they are executed at the beginning of \emph{each list} of that
+% level, before the \mymeta{keys} of the \emph{optional argument}. If the
+% \emph{optional argument} contains \mykey{series}, \mykey{resume} or
+% \mykey{resume*}, only the latter are used. In this way the lists of a document can
+% continue the same series, which is started by the first one:
+%
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=single]
+\setenumext[enumext*]{columns=2,resume=mysheet}
+\begin{enumext*}[series=mysheet,label=\Alph*.]
+  \item One
+  \item Two
+\end{enumext*}
+\begin{enumext*}
+  \item Three
+  \item Four
+\end{enumext*}
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% \begingroup
+% \setenumext[enumext*]{columns=2,resume=mysheet}
+% \begin{enumext*}[series=mysheet,label=\Alph*.]
+%   \item One
+%   \item Two
+% \end{enumext*}
+% \begin{enumext*}
+%   \item Three
+%   \item Four
+% \end{enumext*}
+% \endgroup
+%
+% The \mymeta{keys} saved are replaced each time one of them is set again with
+% this command, and the key \mykey{resume} \emph{\enquote{without value}}
+% removes them.
+%
 % \begin{important}*
-% For security reasons the keys \mykey{resume} \emph{\enquote{with value}},
-% \mykey{resume*}, \mykey{reset}, \mykey{reset*}, \mykey{series} and
-% \mykey{save-ans} they can NOT be set by this command and are ignored.
+% The keys \mykey{reset}, \mykey{reset*} and \mykey{save-ans} can NOT be set by
+% this command, they are ignored with a warning.
 % The key \mykey{save-ans} that activates the \emph{\enquote{storage system}}
 % must be passed directly in the \emph{optional argument} of the
 % \emph{\enquote{first level}} of the environment in which they are executed.
 % \end{important}
 %
-% \section{The command \cs[no-index]{setenumextmeta}}
+% \section{The command \cs[no-index]{setenumextmeta}}\label{sec:setenumextmeta}
 %
 % \begin{function}{\setenumextmeta}
 %   \begin{syntax}
@@ -1730,6 +1777,7 @@
 %     |\setenumextmeta|\myoarg{\textnormal{\textcolor{argnum}{\texttt{3}}}}\mymarg{key name}\mymarg{key-one \textnormal{\textcolor{gray}{=}} val\textnormal{\textcolor{gray}{,}} key-two \textnormal{\textcolor{gray}{=}} val\textnormal{\textcolor{gray}{,}} \dots}
 %     |\setenumextmeta|\myoarg{\textnormal{\textcolor{argnum}{\texttt{4}}}}\mymarg{key name}\mymarg{key-one \textnormal{\textcolor{gray}{=}} val\textnormal{\textcolor{gray}{,}} key-two \textnormal{\textcolor{gray}{=}} val\textnormal{\textcolor{gray}{,}} \dots}
 %     |\setenumextmeta|\myoarg{\textnormal{\textcolor{star}{\texttt{*}}}}\mymarg{key name}\mymarg{key-one \textnormal{\textcolor{gray}{=}} val\textnormal{\textcolor{gray}{,}} key-two \textnormal{\textcolor{gray}{=}} val\textnormal{\textcolor{gray}{,}} \dots}
+%     |\setenumextmeta|\myoarg{name\textnormal{\textcolor{gray}{,}} level}\mymarg{key name}\mymarg{key-one \textnormal{\textcolor{gray}{=}} val\textnormal{\textcolor{gray}{,}} key-two \textnormal{\textcolor{gray}{=}} val\textnormal{\textcolor{gray}{,}} \dots}
 %     |\setenumextmeta*|\mymarg{key name}\mymarg{key-one \textnormal{\textcolor{gray}{=}} val\textnormal{\textcolor{gray}{,}} key-two \textnormal{\textcolor{gray}{=}} val\textnormal{\textcolor{gray}{,}} \dots}
 %   \end{syntax}
 %   The command \ics*{setenumextmeta} adds a new \emph{\enquote{meta-key}}
@@ -1751,6 +1799,12 @@
 % \myenv*[no-index]{enumext} environment and the \myenv*[no-index]{enumext*} environment
 % and it can be used like any other key so |\begin{enumext}[midsep]|
 % and |\begin{enumext*}[midsep]| will be valid.
+%
+% For the environments created with |\newenumext| (\S\ref{sec:newenumext}) the
+% \emph{optional argument} is the \mymeta{name} of the environment followed by its
+% levels, or only the \mymeta{name} for \emph{\enquote{all levels}}. The
+% \emph{starred argument} `|*|' does not include these environments. For example:
+% |\setenumextmeta[tasks]{midsep}{topsep=3pt, partopsep=0pt}|.
 %
 % \section{The command \cs{newenumext}}\label{sec:newenumext}
 %
@@ -1775,7 +1829,8 @@
 % the items take their label from the optional argument of |\item|, in bold
 % face, and the text is indented by |2.5em|, as in the
 % \myenv[no-index]{description} environment; the key \mykey{style}
-% (\S\ref{subsec:keys-style}) gives other layouts.
+% (\S\ref{subsec:keys-style}) gives other layouts. Examples of both are
+% shown in \S\ref{sec:unordered-lists}.
 %
 % \keyexampcmd{depth}{integer}{4}[newenumext]
 % The number of levels of the environment.
@@ -1790,9 +1845,12 @@
 % Each new environment counts its own levels, as the \myenv[no-index]{enumerate}
 % and \myenv[no-index]{itemize} environments of \hologo{LaTeX} do: an
 % \myenv*[no-index]{enumext} nested in it starts at its first level, and the
-% other way round. Its levels are set with |\setenumext| (\S\ref{sec:setenumext}),
-% using the \mymarg{name} followed by the levels, or only the \mymarg{name} for
-% all of them. The levels can go beyond the six of \hologo{LaTeX}.
+% other way round. The levels can go beyond the six of \hologo{LaTeX}.
+% The commands |\setenumext| (\S\ref{sec:setenumext}), |\setenumextmeta|
+% (\S\ref{sec:setenumextmeta}) and |\resetenumext| (\S\ref{subsubsec:resetenumext})
+% accept the \mymeta{name} of the environment followed by the levels, or only the
+% \mymeta{name} for all of them. The series created with the key \mykey{series}
+% belong to the environment in which they are created.
 % With the \mykey{inline} key (\S\ref{subsec:keys-inline}) the environment is
 % typeset inside the paragraph.
 %
@@ -1846,6 +1904,12 @@
 % for the \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} environments; and the keys
 % \mykey{mini-right}, \mykey{mini-right*} which are only available for
 % the \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} environments.
+%
+% The environments created with |\newenumext| (\S\ref{sec:newenumext}) accept the
+% same \mymeta{keys} as \myenv*[no-index]{enumext}, including \mykey{series},
+% \mykey{resume}, \mykey{resume*}, \mykey{reset} and \mykey{reset*}. The keys
+% \mykey{inline}, \mykey{itemjoin}, \mykey{itemjoin*}, \mykey{afterlabel} and
+% \mykey{style} are only available for them and for \myenv*[no-index]{enumext}.
 %
 % All \mymeta{keys} related to vertical or horizontal spacing accept a
 % \emph{\enquote{skip}} or \emph{\enquote{dim}} expression if passed
@@ -2416,7 +2480,8 @@
 %
 % \begin{important}*
 %   The following \mymeta{keys} are available only for the \myenv*[no-index]{enumext}
-%   and \myenv*[no-index]{enumext*} environments.
+%   and \myenv*[no-index]{enumext*} environments and for the environments created
+%   with |\newenumext| (\S\ref{sec:newenumext}).
 % \end{important}
 %
 % \keyexampcmd{series}{series name}{not used}[env]
@@ -2518,10 +2583,12 @@
 %       \cmdexamp{resetenumext}[\textnormal{\textcolor{argnum}{\texttt{1}}}]{some counter}
 %       \cmdexamp{resetenumext}[\textnormal{\textcolor{argnum}{\texttt{2}}}]{some counter}
 %       \cmdexamp{resetenumext}[\textnormal{\textcolor{argnum}{\texttt{3}}}]{some counter}
+%       \cmdexamp{resetenumext}[name\textnormal{\textcolor{gray}{,}} level]{some counter}
 %     \end{minipage}\hfill\begin{minipage}[t]{0.45\linewidth}
 %       \cmdexamp{resetenumext}[\textnormal{\textcolor{argnum}{\texttt{4}}}]{some counter}
 %       \cmdexamp{resetenumext}[\textnormal{\textcolor{star}{\texttt{*}}}]{some counter}
 %       \cmdexamp{resetenumext\textcolor{star}{*}}{some counter}
+%       \cmdexamp{resetenumext}[name]{some counter}
 %     \end{minipage}
 %   \end{syntax}
 %
@@ -2545,6 +2612,10 @@
 % The \emph{starred argument} `|*|' will \emph{\enquote{reset}} the
 % values for \emph{\enquote{all levels}} of the \myenv*[no-index]{enumext} and
 % \myenv*[no-index]{enumext*} environments.
+%
+% For the environments created with |\newenumext| (\S\ref{sec:newenumext}) the
+% \emph{optional argument} is the \mymeta{name} of the environment followed by its
+% levels, or only the \mymeta{name} for \emph{\enquote{all levels}}.
 %
 % \subsection{Keys for \env{multicols}}\label{subsec:keys-multicols}
 %
@@ -2660,21 +2731,21 @@
 %<*example>
 % \fi
 \begin{examplecode}[frame=single]
-The colours are
+The seasons are
 \begin{enumext}[inline,label=\alph*),itemjoin={,~},itemjoin*={, and~}]
-  \item red \item green \item blue
+  \item spring \item summer \item autumn \item winter
 \end{enumext}
-and that is all.
+in that order.
 \end{examplecode}
 % \iffalse
 %</example>
 % \fi
 %
-% The colours are
+% The seasons are
 % \begin{enumext}[inline,label=\alph*),itemjoin={,~},itemjoin*={, and~}]
-%   \item red \item green \item blue
+%   \item spring \item summer \item autumn \item winter
 % \end{enumext}
-% and that is all.
+% in that order.
 %
 % \subsection{Key for the style of the labels}\label{subsec:keys-style}
 %
@@ -2705,8 +2776,8 @@ and that is all.
 \begin{examplecode}[frame=single]
 \newenumext[base=description]{terms}
 \begin{terms}[style=nextline,labelwidth=6em]
-  \item[Short] A short label.
-  \item[A much longer label] The text starts in the next line.
+  \item[Short] The text stays in this line.
+  \item[Something much longer] The text starts in a new line.
 \end{terms}
 \end{examplecode}
 % \iffalse
@@ -2715,8 +2786,8 @@ and that is all.
 %
 % \newenumext[base=description]{terms}
 % \begin{terms}[style=nextline,labelwidth=6em]
-%   \item[Short] A short label.
-%   \item[A much longer label] The text starts in the next line.
+%   \item[Short] The text stays in this line.
+%   \item[Something much longer] The text starts in a new line.
 % \end{terms}
 %
 % \section{The storage system}\label{sec:storage-system}
@@ -4149,86 +4220,104 @@ all the worksheets are as follows:
 %   \myattachfile{enumext-05}
 %
 % \item The file \myfile{enumext-06.tex} contains the tests for the environments
-%   \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} for \emph{fake} \myenv[no-index]{itemize} and \myenv[no-index]{description}.
+%   \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} used as \myenv[no-index]{itemize} and \myenv[no-index]{description}.
 %   \myattachfile{enumext-06}
 %
 % \item The file \myfile{enumext-07.tex} contains the tests for starting the
 %   environments with |\setenumext{resume}|, the |\resetenumext| command
 %   and the \mykey{series}, \mykey{resume}, \mykey{resume*} and \mykey{reset} keys.
 %   \myattachfile{enumext-07}
+%
+% \item The file \myfile{enumext-08.tex} contains the tests for the environments
+%   created with |\newenumext| using the three values of the key \mykey{base}, the
+%   key \mykey{style} and the lists inside the paragraph with the key \mykey{inline}.
+%   \myattachfile{enumext-08}
 % \end{itemize}
 %
-% \section{The way of non-enumerated lists}
+% \section{Unordered and description lists}\label{sec:unordered-lists}
 %
-% It is possible to use (or abuse) the \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} environments to
-% mimic \emph{non-enumerated} list environments such as \myenv[no-index]{itemize} and
-% \myenv[no-index]{description}, clearly the \mymeta{keys} to \emph{\enquote{store answers}},
-% the \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and \myenv*[no-index]{keyanspic} environments lose their
-% sense and it is not the focus of \mypkg*[no-index]{enumext} package, but, why not
-% to do it?.
-%
-% Other uses of the \myenv*[no-index]{enumext} environment that can be helpful for
-% specific purposes are shown as examples. The \emph{trick}
-% to generate these \emph{\enquote{fake environments}} is to set \mykey{label}|={}|
-% or \mykey{label}|=|\mymarg{some} and play with the \mykey{list-indent}, \mykey{list-offset},
-% \mykey{font} and \mykey{wrap-label} keys.
+% The command |\newenumext| (\S\ref{sec:newenumext}) creates \emph{non-enumerated} list
+% environments with the values |itemize| and |description| of the key \mykey{base}.
+% They accept the same \mymeta{keys} as \myenv*[no-index]{enumext}, so they can be
+% used with \mykey{columns}, \mykey{mini-env} or \mykey{wrap-label} among others.
 %
 % \begin{important}*
-%  With \emph{tagged} \texttt{PDF} a list whose \mykey{label} does not use the
-%  counter of the level is declared as \emph{unordered}, as it happens in
-%  \myenv[no-index]{itemize}. It is not declared as \emph{description}, so
-%  the \emph{fake} \myenv[no-index]{description} environments are also
-%  \emph{unordered}. When the \mykey{label} uses one of the standard counter styles
-%  |\arabic|, |\alph|, |\Alph|, |\roman| or |\Roman| the list is declared as
-%  \emph{Decimal}, \emph{LowerAlpha}, \emph{UpperAlpha}, \emph{LowerRoman} or
-%  \emph{UpperRoman} respectively; any other numbered \mykey{label} stays \emph{Ordered}.
+%  With \emph{tagged} \texttt{PDF} the lists with the base |itemize| are declared as
+%  \emph{Unordered} and the lists with the base |description| as \emph{Description}.
+%  In the rest of the lists the declaration depends on the \mykey{label}: if it does not
+%  use the counter of the level the list is \emph{Unordered}, if it uses
+%  one of the standard counter styles |\arabic|, |\alph|, |\Alph|, |\roman| or
+%  |\Roman| the list is \emph{Decimal}, \emph{LowerAlpha}, \emph{UpperAlpha},
+%  \emph{LowerRoman} or \emph{UpperRoman} respectively, and any other
+%  numbered \mykey{label} stays \emph{Ordered}.
 % \end{important}
 %
-% \subsection*{Fake \texttt{itemize} environment}\label{subsec:fake-itemize}
+% \subsection*{The base \texttt{itemize}}\label{subsec:base-itemize}
 %
-% The \mykey{label} key is set here using the default settings in
-% \hologo{LaTeX} for the four levels |\textbullet|, |\textendash|, |\textasteriskcentered|
-% and |\textperiodcentered| together with the
-% \mykey{nosep} key to reduce the vertical spaces in the left side example and set the
-% \mykey{label} key in \emph{mathematical mode} for the right side as
-% |\ast|, |\diamond|, |\circ| and |\star| for the four levels
-% together with the \mykey{nosep} key
+% The four levels have the default labels of \hologo{LaTeX}: |\textbullet|, |\textendash|,
+% |\textasteriskcentered| and |\textperiodcentered|. The following code creates
+% the environment |bullets| and reduces its vertical spaces in all levels:
 %
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=none]
+\newenumext[base=itemize]{bullets}
+\setenumext[bullets]{nosep}
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% The example on the left side uses the default labels, and in the one on the right side
+% the key \mykey{label} is set in \emph{mathematical mode} to |\ast|, |\diamond|,
+% |\circ| and |\star| for the four levels, for example
+% |\setenumext[bullets,1]{label=$\ast$}|.
+%
+% \newenumext[base=itemize]{bullets}
+% \setenumext[bullets]{nosep}
 % \noindent\begin{minipage}[t]{0.45\linewidth}
-% \begin{enumext}[nosep, label=\textbullet]
+% \begin{bullets}
 %  \item First level item
-%    \begin{enumext}[nosep,label=\normalfont\bfseries\textendash]
+%    \begin{bullets}
 %      \item Second level item
-%        \begin{enumext}[nosep,label=\textasteriskcentered]
+%        \begin{bullets}
 %          \item Third level item
-%            \begin{enumext}[nosep,label=\textperiodcentered]
+%            \begin{bullets}
 %                \item Fourth level item
-%            \end{enumext}
-%        \end{enumext}
-%    \end{enumext}
+%            \end{bullets}
+%        \end{bullets}
+%    \end{bullets}
 %  \item First level item
-% \end{enumext}
+% \end{bullets}
 % \end{minipage}\hfill\begin{minipage}[t]{0.45\linewidth}
-% \begin{enumext}[nosep, label=$\ast$]
+% \setenumext[bullets,1]{label=$\ast$}
+% \setenumext[bullets,2]{label=$\diamond$}
+% \setenumext[bullets,3]{label=$\circ$}
+% \setenumext[bullets,4]{label=$\star$}
+% \begin{bullets}
 %  \item First level item
-%    \begin{enumext}[nosep,label=$\diamond$]
+%    \begin{bullets}
 %      \item Second level item
-%        \begin{enumext}[nosep,label=$\circ$]
+%        \begin{bullets}
 %          \item Third level item
-%            \begin{enumext}[nosep,label=$\star$]
+%            \begin{bullets}
 %                \item Fourth level item
-%            \end{enumext}
-%        \end{enumext}
-%    \end{enumext}
+%            \end{bullets}
+%        \end{bullets}
+%    \end{bullets}
 %  \item First level item
-% \end{enumext}
+% \end{bullets}
 % \end{minipage}
 %
-% \subsection*{Fake \texttt{description} environment}\label{subsec:fake-description}
+% \subsection*{The base \texttt{description}}\label{subsec:base-description}
 %
-% Here \mykey{label}|={}| and |list-indent=2.5em,font=\bfseries| are set.
+% |\newenumext[base=description]{terms}| creates the environment |terms| used in
+% the following examples. Its default layout is the same as in the
+% \myenv[no-index]{description} environment, here with the keys
+% \mykey{noitemsep} and \mykey{topsep}|=3pt|:
 %
-% \begin{enumext}[label={},list-indent=2.5em,font=\bfseries,noitemsep,topsep=3pt]
+% \begin{terms}[noitemsep,topsep=3pt]
 %  \item[SomeThing] A short one-line description.
 %  \item[] This is an entry \emph{without} a label.
 %  \item[Something] A short \emph{one-line} description text.
@@ -4237,11 +4326,11 @@ all the worksheets are as follows:
 %
 %    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
 %    tempor incididunt ut labore et dolore magna aliqua.
-% \end{enumext}
+% \end{terms}
 %
 % Adding |list-indent=0pt| gives the \emph{widest style}:
 %
-% \begin{enumext}[label={},list-indent=0pt,font=\bfseries,noitemsep,topsep=3pt]
+% \begin{terms}[list-indent=0pt,noitemsep,topsep=3pt]
 %  \item[SomeThing] A short one-line description.
 %  \item[] This is an entry \emph{without} a label.
 %  \item[Something] A short \emph{one-line} description text.
@@ -4250,7 +4339,7 @@ all the worksheets are as follows:
 %
 %    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
 %    tempor incididunt ut labore et dolore magna aliqua.
-% \end{enumext}
+% \end{terms}
 %
 % \begin{important}*
 % The small space at the beginning of the \emph{\enquote{unlabeled entry}} corresponds to
@@ -4268,7 +4357,8 @@ all the worksheets are as follows:
 %
 % \subsection*{Description indented by label}\label{subsec:description-indented}
 %
-% Here \mykey{label}|={}| is set and a convenient value is given to
+% With the key \mykey{style}|=sameline| (\S\ref{subsec:keys-style}) all the text is
+% aligned after the \mymeta{label}. A convenient value is given to
 % \mykey{labelsep} and \mykey{labelwidth}, for example taking the
 % \emph{longest label} as reference and passing it as value using:
 %
@@ -4283,18 +4373,18 @@ all the worksheets are as follows:
 %</example>
 % \fi
 %
-% and then use \mykey{labelsep}|=4pt,|\mykey{labelwidth}|=\descitemwd,font=\bfseries|.
+% and then use |style=sameline|, \mykey{labelsep}|=4pt| and \mykey{labelwidth}|=\descitemwd|.
 %
 % \newlength{\descitemwd}
 % \settowidth{\descitemwd}{\textbf{Something long}}
-% \begin{enumext}[label={},labelsep=4pt,labelwidth=\descitemwd,font=\bfseries,noitemsep,topsep=3pt]
+% \begin{terms}[style=sameline,labelsep=4pt,labelwidth=\descitemwd,noitemsep,topsep=3pt]
 %  \item[SomeThing] A short one-line description.
 %  \item[] This is an entry \textit{without} a label.
 %  \item[Something] A short one-line description.
 %  \item[Something long] A much longer description. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
 %    Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis.
 %    Curabitur dictum gravida mauris.
-% \end{enumext}
+% \end{terms}
 %
 % The environment can be translated so that the \mymeta{labels} are on
 % the left margin calculating the value passed to the \mykey{list-offset}
@@ -4302,65 +4392,40 @@ all the worksheets are as follows:
 % \mykey{labelwidth} and \mykey{labelsep} keys finally resulting as
 % \mykey{list-offset}|={-\descitemwd - 4pt}|.
 %
-% \begin{enumext}[label={},labelsep=4pt,labelwidth=\descitemwd,list-offset={-\descitemwd-4pt}, font=\bfseries,noitemsep,topsep=3pt]
+% \begin{terms}[style=sameline,labelsep=4pt,labelwidth=\descitemwd,list-offset={-\descitemwd-4pt},noitemsep,topsep=3pt]
 %  \item[SomeThing] A short one-line description.
 %  \item This is an entry \textit{without} a label.
 %  \item[Something] A short one-line description.
 %  \item[Something long] A much longer description. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
 %    Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis.
 %    Curabitur dictum gravida mauris.
-% \end{enumext}
+% \end{terms}
 %
 % Adding \mykey{align}|=right| gives:
 %
-% \begin{enumext}[label={},align=right,labelsep=4pt,labelwidth=\descitemwd,list-offset={-\descitemwd - 4pt}, font=\bfseries,noitemsep,topsep=3pt]
+% \begin{terms}[style=sameline,align=right,labelsep=4pt,labelwidth=\descitemwd,list-offset={-\descitemwd - 4pt},noitemsep,topsep=3pt]
 %  \item[SomeThing] A short one-line description.
 %  \item This is an entry \textit{without} a label.
 %  \item[Something] A short one-line description.
 %  \item[Something long] A much longer description. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
 %    Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis.
 %    Curabitur dictum gravida mauris.
-% \end{enumext}
+% \end{terms}
 %
 % \begin{important}*
 % At this point \mykey{list-offset}|={-\descitemwd - 4pt}| instead of
 % |list-offset={-\labelwidth - \labelsep}|,
 % this is because the parameters |\labelwidth| and |\labelsep| take the
-% default values, as if \mykey{label} had not been set.
+% default values, as if the \mymeta{keys} had not been set.
 % \end{important}
 %
 % \subsection*{Description with multi-line labels}\label{subsec:description-multiline}
 %
-% The \mykey{label} key does not accept \emph{multiline material}, this
-% is where the \mykey{wrap-label} and \mykey{wrap-label*} keys comes into
-% play. Unlike the \mypkg[no-index]{enumitem} package, the \mykey{align} key only
-% supports three options, so a command is created in the
-% style |\parleft| of \mypkg[no-index]{enumitem} that allows placing \emph{multiline labels}
-% using |\parbox|.
-% Since version 2.9 the key \mykey{style}|=multiline| (\S\ref{subsec:keys-style})
-% does the same without a new command; the example is kept to show how the
-% \mykey{wrap-label*} key works.
+% With the key \mykey{style}|=multiline| the \mymeta{label} is typeset in a box with
+% the width set by \mykey{labelwidth}, so it can be broken into lines, also with
+% |\\|. Changing only the \mykey{style} of the last example gives:
 %
-% \iffalse
-%<*example>
-% \fi
-\begin{examplecode}[frame=none]
-\NewDocumentCommand \labelbx { s +m }
-  {%
-    \SuspendTagging{\parbox}%
-    \IfBooleanTF{#1}
-      {\strut\smash{\parbox[t]{\labelwidth}{\leavevmode\raggedright{#2}}}}%
-      {\strut\smash{\parbox[t]{\labelwidth}{\leavevmode\raggedleft{#2}}}}%
-    \ResumeTagging{\parbox}%
-  }
-\end{examplecode}
-% \iffalse
-%</example>
-% \fi
-%
-% Now it is only necessary to set |wrap-label*={\labelbx{#1}}|.
-%
-% \begin{enumext}[mode-box,label={},labelsep=4pt,labelwidth=\descitemwd,list-offset=-\dimeval{\descitemwd+4pt}, wrap-label*={\labelbx{#1}}, font=\bfseries,noitemsep,topsep=3pt]
+% \begin{terms}[style=multiline,align=right,labelsep=4pt,labelwidth=\descitemwd,list-offset={-\descitemwd - 4pt},noitemsep,topsep=3pt]
 %  \item[SomeThing] A short one-line description.
 %  \item This is an entry \textit{without} a label.
 %  \item[Something] A short one-line description.
@@ -4375,7 +4440,36 @@ all the worksheets are as follows:
 %  \item[SoMeThInG \\ LoNg] A much longer description. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
 %    Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis.
 %    Curabitur dictum gravida mauris.
-% \end{enumext}
+% \end{terms}
+%
+% \subsection*{Using the environment \texttt{enumext}}\label{subsec:unordered-enumext}
+%
+% The \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} environments can also be
+% used for these lists by setting \mykey{label}|={}| or \mykey{label}|=|\mymarg{some}
+% together with the \mykey{list-indent}, \mykey{list-offset}, \mykey{font}
+% and \mykey{wrap-label} keys. This is the only way to get a \emph{horizontal}
+% list with \myenv*[no-index]{enumext*}, for example:
+%
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=single]
+\begin{enumext*}[label=\textbullet,columns=3,nosep]
+  \item One \item Two \item Three
+\end{enumext*}
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% \begin{enumext*}[label=\textbullet,columns=3,nosep]
+%   \item One \item Two \item Three
+% \end{enumext*}
+%
+% \begin{important}*
+%  With \emph{tagged} \texttt{PDF} these lists are declared as \emph{Unordered}. To get
+%  a list declared as \emph{Description} the base |description| must be used.
+% \end{important}
 %
 % \section*{Final notes}
 %
@@ -4508,6 +4602,16 @@ all the worksheets are as follows:
 %     \mykey{widest} keys;
 %   \item \myfile{test-023}: the notes of \myfile{test-017} without |\makesavenoteenv|, which
 %     the package applies itself;
+%   \item \myfile{test-024} and \myfile{test-025}: the environments created with
+%     |\newenumext|, with the keys \mykey{base}, \mykey{depth} and \mykey{counter}, their
+%     messages and their structure tree with |tagging=on|;
+%   \item \myfile{test-026} and \myfile{test-027}: the \mykey{inline} key measured with
+%     boxes and its structure tree with |tagging=on|;
+%   \item \myfile{test-028} and \myfile{test-029}: the \mykey{style} key and the base
+%     |description|, measured with boxes and with |tagging=on|;
+%   \item \myfile{test-030}: the \mykey{series}, \mykey{resume} and \mykey{resume*} keys set
+%     with |\setenumext|, and the commands |\setenumextmeta| and |\resetenumext|
+%     with the environments created with |\newenumext|;
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -4617,6 +4721,23 @@ all the worksheets are as follows:
 % \settowidth{\descrwidth}{\textsf{v1.0, (ctan), 2024-11-01} }
 % \begin{description}[font=\small\sffamily,leftmargin=1.1\descrwidth,labelwidth=1.1\descrwidth,labelsep=0pt,itemindent=0pt,nosep,noitemsep]
 %  \item [\fileversion{} (ctan), \filedate]
+%    \begin{itemize}
+%      \item New commands |\newenumext| and |\provideenumext| to create list environments
+%        with their own levels and counters, based on \myenv[no-index]{enumerate},
+%        \myenv[no-index]{itemize} or \myenv[no-index]{description}.
+%      \item New key \mykey{inline} to typeset a level of a list inside the paragraph, with the
+%        keys \mykey{itemjoin}, \mykey{itemjoin*} and \mykey{afterlabel}.
+%      \item New key \mykey{style} to place the text after the label, with the values
+%        |standard|, |sameline|, |nextline| and |multiline|.
+%      \item |\setenumext| accepts the keys \mykey{series}, \mykey{resume} \emph{with value} and
+%        \mykey{resume*}, which are executed at the beginning of each list, and
+%        writes a warning for \mykey{reset}, \mykey{reset*} and \mykey{save-ans}.
+%      \item Fixed the error in \myenv*[no-index]{enumext*} without \emph{optional argument}
+%        nested in a list with the \mykey{series} key.
+%      \item \emph{Tagged} \texttt{PDF}: the spaces around the symbol of |\item*| and
+%        the \mykey{mark-ans} key no longer add space characters to the label.
+%    \end{itemize}
+%  \item [v2.8 (ctan), 2026-12-13]
 %    \begin{itemize}
 %      \item |\AddEnumextCounter| accepts an optional list of values, so the \mykey{start*}
 %        and \mykey{widest} keys can take a string with the registered style.
@@ -8896,16 +9017,22 @@ all the worksheets are as follows:
 %   \l_@@_resume_series_X_bool,
 %   \l_@@_resume_star_key_X_bool,
 %   \g_@@_resume_last_keys_X_tl,
+%   \l_@@_series_default_X_tl,
+%   \l_@@_series_local_bool,
 % }
 %   Internal variables used by \mykey{resume}, \mykey{resume*} and
-%   \mykey{series} keys (\S\ref{key:series}).
+%   \mykey{series} keys (\S\ref{key:series}). The token list
+%   \myhlc|\l_@@_series_default_X_tl| contains these \mymeta{keys} when they
+%   are set with the |\setenumext| command.
 %    \begin{macrocode}
-\tl_new:N \l_@@_series_name_tl
+\tl_new:N   \l_@@_series_name_tl
+\bool_new:N \l_@@_series_local_bool
 \cs_new_protected:Nn \@@_new_vars_series:n
   {
     \bool_new:c { l_@@_resume_series_ #1 _bool   }
     \bool_new:c { l_@@_resume_star_key_ #1 _bool }
     \tl_new:c   { g_@@_resume_last_keys_ #1 _tl  }
+    \tl_new:c   { l_@@_series_default_ #1 _tl    }
   }
 \@@_generate:nVN { s } \c_@@_suffix_enum_clist
   \@@_new_vars_series:n
@@ -8930,11 +9057,12 @@ all the worksheets are as follows:
   {
     The~series~'#1'~for~the~resume~key~does~not~exist~at~level~
     \int_use:N \l_@@_level_int
-    \c_space_tl of~enumext~environment~\msg_line_context:.
+    \c_space_tl of~\l_@@_list_name_tl \c_space_tl environment~
+    \msg_line_context:.
   }
   {
     Define~the~series~with~the~key~'series'~at~that~level~in~
-    a~previous~'enumext'~environment~and~check~the~name.
+    a~previous~'\l_@@_list_name_tl'~environment~and~check~the~name.
   }
 %    \end{macrocode}
 % \end{macro}
@@ -9546,6 +9674,118 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
+% \subsubsection{Internal functions for the keys set by \cs[no-index]{setenumext}}\label{subsubsec:series-default}
+%
+% The keys \mykey{series}, \mykey{resume}|=|\mymarg{series name} and
+% \mykey{resume*} act on the list in which they are executed, so they cannot be
+% executed by |\setenumext|, where there is no list. That command only saves
+% them and they are executed at the beginning of each list, before the
+% \mymeta{keys} of the \emph{optional argument}.
+%
+% \begin{macro}[int]{\@@_series_default_save:nn, \@@_series_default_save_key:n,
+%                    \@@_series_default_save_pair:nn, \@@_series_default_put:n}
+%   The function \myhlc|\@@_series_default_save:nn| is executed by |\setenumext|
+%   (\S\ref{cmd:setenumext}) and saves in \myhlc|\l_@@_series_default_X_tl| the keys
+%   \mykey{series}, \mykey{resume} \emph{with value} and \mykey{resume*} of the
+%   \mymeta{keys} passed in `|#2|' for the level with the \mymeta{suffix} passed in
+%   `|#1|'. The key \mykey{resume} \emph{without value} only removes what was
+%   saved, since it is executed by |\setenumext|. The \mymeta{keys} that cannot be
+%   set by |\setenumext| write a warning.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_series_default_save:nn
+  {
+    \tl_clear:N \l_@@_setkey_series_tl
+    \bool_set_false:N \l_@@_series_local_bool
+    \keyval_parse:NNn
+      \@@_series_default_save_key:n
+      \@@_series_default_save_pair:nn {#2}
+    \bool_if:NT \l_@@_series_local_bool
+      {
+        \tl_set_eq:cN
+          { l_@@_series_default_ #1 _tl } \l_@@_setkey_series_tl
+      }
+  }
+\cs_new_protected:Nn \@@_series_default_save_key:n
+  {
+    \str_case:nn {#1}
+      {
+        { resume } { \@@_series_default_put:n { } }
+        { resume* } { \@@_series_default_put:n { resume*, } }
+        { reset } { \msg_warning:nnn { enumext } { not-set-key } {#1} }
+        { reset* } { \msg_warning:nnn { enumext } { not-set-key } {#1} }
+      }
+  }
+\cs_new_protected:Nn \@@_series_default_save_pair:nn
+  {
+    \str_case:nn {#1}
+      {
+        { series }
+          { \@@_series_default_put:n { series = {#2}, } }
+        { resume }
+          {
+            \tl_if_blank:nTF {#2}
+              { \@@_series_default_put:n { } }
+              { \@@_series_default_put:n { resume = {#2}, } }
+          }
+        { save-ans }
+          { \msg_warning:nnn { enumext } { not-set-key } {#1} }
+      }
+  }
+\cs_new_protected:Nn \@@_series_default_put:n
+  {
+    \bool_set_true:N \l_@@_series_local_bool
+    \tl_put_right:Nn \l_@@_setkey_series_tl {#1}
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_series_default_exec:nn, \@@_series_default_exec:en,
+%                    \@@_series_local:n, \@@_series_local:nn}
+%   The function \myhlc|\@@_series_default_exec:nn| is executed at the beginning
+%   of the environments and executes the \mymeta{keys} saved for the level with the
+%   \mymeta{suffix} passed in `|#1|'. The \emph{optional argument} of the environment
+%   is passed in `|#2|': if it contains one of the keys \mykey{series},
+%   \mykey{resume} or \mykey{resume*} the saved \mymeta{keys} are not executed, so a
+%   list that starts a series does not try to continue it. They are not executed
+%   by |\printkeyans| either.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_series_default_exec:nn
+  {
+    \bool_lazy_or:nnF
+      { \l_@@_print_keyans_cmd_bool }
+      { \tl_if_empty_p:c { l_@@_series_default_ #1 _tl } }
+      {
+        \bool_set_false:N \l_@@_series_local_bool
+        \keyval_parse:NNn \@@_series_local:n \@@_series_local:nn {#2}
+        \bool_if:NF \l_@@_series_local_bool
+          {
+            \str_if_eq:nnTF {#1} { vii }
+              {
+                \keys_set:nv { enumext / enumext* }
+                  { l_@@_series_default_ #1 _tl }
+              }
+              {
+                \keys_set:ev
+                  { \@@_level_family:n { \int_use:N \l_@@_level_int } }
+                  { l_@@_series_default_ #1 _tl }
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_series_default_exec:nn { e }
+\cs_new_protected:Nn \@@_series_local:n
+  {
+    \str_case:nn {#1}
+      {
+        { series } { \bool_set_true:N \l_@@_series_local_bool }
+        { resume } { \bool_set_true:N \l_@@_series_local_bool }
+        { resume* } { \bool_set_true:N \l_@@_series_local_bool }
+      }
+  }
+\cs_new_protected:Nn \@@_series_local:nn { \@@_series_local:n {#1} }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsection{The \cs{resetenumext} command}\label{cmd:resetenumext}
 %
 % Sometimes it is necessary to be able to reset the \emph{\enquote{counters}}
@@ -9557,8 +9797,8 @@ all the worksheets are as follows:
 % Jonathan P. Spratte (\texttt{@Skillmon}) in \href{https://tex.stackexchange.com/q/746644}{Correct
 % implementation of optional argument (comma-separated) in expl3}.
 %
-% \begin{macro}[int]{out-of-range}
-% Message used by |\resetenumext| command.
+% \begin{macro}[int]{out-of-range, unknown-new-env}
+% Messages used by |\resetenumext| command.
 %    \begin{macrocode}
 \msg_new:nnnn { enumext } { out-of-range }
   {
@@ -9567,13 +9807,27 @@ all the worksheets are as follows:
   {
     Received:~'#1'.
   }
+\msg_new:nnnn { enumext } { unknown-new-env }
+  {
+    The~environment~'#1'~has~not~been~created~with~
+    \iow_char:N\\newenumext~\msg_line_context:.
+  }
+  {
+    The~optional~argument~must~be~1,~2,~3,~4,~'*'~or~the~name~of~an~
+    environment~created~with~\iow_char:N\\newenumext.
+  }
 %    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}[int]{\@@_standard_reset:nn, \@@_starred_reset:n,
 %                    \@@_reset_count_resume:nn, \@@_reset_count_resume:en,
-%                    \@@_reset_count_resume_all:n, \@@_reset_count_resume_levels:n}
-%   Internal functions used by the \ics*{resetenumext} command.
+%                    \@@_reset_count_resume_all:n, \@@_reset_count_resume_levels:n,
+%                    \@@_reset_count_resume_new:n, \@@_reset_level:nn}
+%   Internal functions used by the \ics*{resetenumext} command. The function
+%   \myhlc|\@@_reset_count_resume_new:n| is used for the levels of the environments
+%   created with |\newenumext| (\S\ref{cmd:newenumext}) and the function
+%   \myhlc|\@@_reset_level:nn| for the levels of \myenv*[no-index]{enumext} and for
+%   \myenv*[no-index]{enumext*}.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_standard_reset:nn #1 %#2
   {
@@ -9603,6 +9857,37 @@ all the worksheets are as follows:
         \@@_reset_count_resume:nn {##1} {#1}
       }
   }
+\cs_new_protected:Nn \@@_reset_count_resume_new:n
+  {
+    \@@_new_env_levels:
+    \seq_map_inline:Nn \l_@@_setkey_tmpa_seq
+      {
+        \@@_reset_count_resume:en
+          {
+            \clist_item:cn { c_@@_ \l_@@_setkey_tmpa_tl _suffix_clist } {##1}
+          }
+          {#1}
+      }
+  }
+\cs_new_protected:Nn \@@_reset_level:nn
+  {
+    \str_if_eq:nnTF {#1} { * }
+      { \@@_starred_reset:n {#2} }
+      {
+        \regex_match:nnTF { \A \s* [A-Za-z] } {#1}
+          { \msg_error:nnn { enumext } { unknown-new-env } {#1} }
+          {
+            \bool_lazy_and:nnTF
+              { \int_compare_p:nNn {#1} > { 0 } }
+              { \int_compare_p:nNn {#1} < { 5 } }
+              { \@@_standard_reset:nn {#1} {#2} }
+              {
+                \msg_error:nne { enumext } { out-of-range }
+                  { \int_eval:n {#1} }
+              }
+          }
+      }
+  }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -9612,8 +9897,9 @@ all the worksheets are as follows:
 %   environments along with the \emph{\enquote{internal counters}} used by
 %   the keys \mykey[env]{resume} \emph{without value} and \mykey[env]{resume*}
 %   according to the value of \mymarg{some counter}. It accepts a \emph{starred argument}
-%   `|*|' in `|#1|', an optional argument in `|#2|' with the level from 1 to 4 or the
-%   character `|*|', and the mandatory \mymarg{some counter} in `|#3|'.
+%   `|*|' in `|#1|', an optional argument in `|#2|' with the level from 1 to 4, the
+%   character `|*|' or the \mymeta{name} of an environment created with |\newenumext|
+%   followed by its levels, and the mandatory \mymarg{some counter} in `|#3|'.
 %    \begin{macrocode}
 \NewDocumentCommand \resetenumext { s o m }
   {
@@ -9627,18 +9913,9 @@ all the worksheets are as follows:
             \@@_reset_count_resume_levels:n {#3}
           }
           {
-            \str_if_eq:nnTF {#2} { * }
-              { \@@_starred_reset:n {#3} }
-              {
-                \bool_lazy_and:nnTF
-                  { \int_compare_p:nNn {#2} > { 0 } }
-                  { \int_compare_p:nNn {#2} < { 5 } }
-                  { \@@_standard_reset:nn {#2} {#3} }
-                  {
-                    \msg_error:nne { enumext } { out-of-range }
-                      { \int_eval:n {#2} }
-                  }
-              }
+            \@@_if_new_env:nTF {#2}
+              { \@@_reset_count_resume_new:n {#3} }
+              { \@@_reset_level:nn {#2} {#3} }
           }
       }
   }
@@ -9653,7 +9930,8 @@ all the worksheets are as follows:
 %
 % \begin{macro}[int]{reset, reset*}
 %     Defines the keys \mykey[env]{reset} and \mykey[env]{reset*} for the \emph{\enquote{all levels}}
-%     of \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*}.
+%     of \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*}, and for the levels of
+%     the environments created with |\newenumext| (\S\ref{cmd:newenumext}).
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_define_keys_reset:n
   {
@@ -12255,8 +12533,8 @@ all the worksheets are as follows:
 %  drawn with \mypkg[no-index]{tikz}, \ldots) still increases the height of the line as it does with
 %  the standard |\makelabel|. With \emph{tagged} \texttt{PDF} and \hologo{LaTeX}
 %  releases older than 2027-06-01 a multi-line label made with |\parbox[t]| needs
-%  |\leavevmode| at the start of the paragraph and the tagging suspended (see
-%  |\labelbx| in \S\ref{subsec:description-multiline}); otherwise the box starts
+%  |\leavevmode| at the start of the paragraph and the tagging suspended with
+%  |\SuspendTagging|; otherwise the box starts
 %  in \emph{vertical mode}, the baseline is lost and the structure is not valid.
 %  Without tagging, or with \hologo{LaTeX} 2027-06-01 or later, it is not needed.
 %  The style |multiline| of the \mykey{style} key does it automatically.
@@ -13667,7 +13945,8 @@ all the worksheets are as follows:
 %
 % \begin{macro}[int]{\@@_parse_keys:n}
 %  The \myhlc|\@@_parse_keys:n| function first clears the
-%  variable \myhlc|\l_@@_series_name_str| used by the key \mykey[env]{series} and then
+%  variable \myhlc|\l_@@_series_name_str| used by the key \mykey[env]{series}, executes
+%  the \mymeta{keys} saved by |\setenumext| (\S\ref{subsubsec:series-default}) and then
 %  checks if it is at the \emph{\enquote{first level}}; if so, it
 %  processes the \mymeta{keys} and then executes the function
 %  \myhlc|\@@_parse_series:n| used by the key \mykey{series} and calls the
@@ -13682,6 +13961,7 @@ all the worksheets are as follows:
     \tl_if_novalue:nF {#1}
       {
         \str_clear:N \l_@@_series_name_str
+        \@@_series_default_exec:en { \@@_level: } {#1}
         \@@_labelwidth_reset:
         \int_compare:nNnTF { \l_@@_level_int } = { 1 }
           {
@@ -15700,6 +15980,10 @@ all the worksheets are as follows:
 % \begin{important}*
 %  Here it is necessary to check the status of \myhlc|\l_@@_resume_count_vii_bool|
 %  in case the key \mykey{resume} is set using |\setenumext{enumext*}{resume}|.
+%  The \mymeta{keys} \mykey{series}, \mykey{resume} \emph{with value} and
+%  \mykey{resume*} set with that command are executed here
+%  (\S\ref{subsubsec:series-default}), also when the environment has no
+%  \emph{optional argument}.
 % \end{important}
 %
 %    \begin{macrocode}
@@ -15709,9 +15993,15 @@ all the worksheets are as follows:
       {
         \@@_resume_last_counter:
       }
-    \tl_if_novalue:nF {#1}
+    \str_clear:N \l_@@_series_name_str
+    \tl_if_novalue:nTF {#1}
       {
-        \str_clear:N \l_@@_series_name_str
+        \@@_series_default_exec:nn { vii } { }
+        \str_if_empty:NF \l_@@_series_name_str
+          { \@@_parse_series:n { } }
+      }
+      {
+        \@@_series_default_exec:nn { vii } {#1}
         \@@_labelwidth_reset:
         \keys_set:nn { enumext / enumext* } {#1}
         \bool_if:NF \l_@@_print_keyans_cmd_bool
@@ -17154,6 +17444,7 @@ all the worksheets are as follows:
 %   \l_@@_setkey_tmpa_int,
 %   \l_@@_setkey_tmpa_seq,
 %   \l_@@_setkey_tmpb_seq,
+%   \l_@@_setkey_series_tl,
 % }
 %   Internal variables used by the command |\setenumext| (\S\ref{cmd:setenumext}).
 %    \begin{macrocode}
@@ -17162,6 +17453,7 @@ all the worksheets are as follows:
 \int_new:N \l_@@_setkey_tmpa_int
 \seq_new:N \l_@@_setkey_tmpa_seq
 \seq_new:N \l_@@_setkey_tmpb_seq
+\tl_new:N  \l_@@_setkey_series_tl
 %    \end{macrocode}
 % \end{variable}
 %
@@ -17190,6 +17482,20 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
+% \subsubsection{Definition of messages for \cs[no-index]{setenumext}}
+%
+% \begin{macro}[int]{not-set-key}
+% Warning written when a \mymeta{key} that only makes sense in the
+% \emph{optional argument} of an environment is passed to |\setenumext|.
+%    \begin{macrocode}
+\msg_new:nnn { enumext } { not-set-key }
+  {
+    The~key~'#1'~can't~be~set~with~\iow_char:N\\setenumext~and~is~ignored~
+    \msg_line_context:.
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsubsection{Definition of keys for \cs[no-index]{setenumext}}
 %
 % \begin{macro}[int]{enumext-1, enumext-2, enumext-3, enumext-4, enumext*,
@@ -17201,46 +17507,11 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \keys_define:nn { enumext / meta-families }
   {
-    enumext-1 .code:n =
-      {
-        \@@_labelwidth_reset:
-        \keys_set:ne { enumext / level-1 }
-          {
-            \@@_filter_level:n {#1}
-          }
-      },
-    enumext-2 .code:n =
-      {
-        \@@_labelwidth_reset:
-        \keys_set:ne { enumext / level-2 }
-          {
-            \@@_filter_level:n {#1}
-          }
-      },
-    enumext-3 .code:n =
-      {
-        \@@_labelwidth_reset:
-        \keys_set:ne { enumext / level-3 }
-          {
-            \@@_filter_level:n {#1}
-          }
-      },
-    enumext-4 .code:n =
-      {
-        \@@_labelwidth_reset:
-        \keys_set:ne { enumext / level-4 }
-          {
-            \@@_filter_level:n {#1}
-          }
-      },
-    enumext*  .code:n =
-      {
-        \@@_labelwidth_reset:
-        \keys_set:ne { enumext / enumext* }
-          {
-            \@@_filter_level:n {#1}
-          }
-      },
+    enumext-1 .code:n = { \@@_set_level:nnn { level-1 } { i } {#1} },
+    enumext-2 .code:n = { \@@_set_level:nnn { level-2 } { ii } {#1} },
+    enumext-3 .code:n = { \@@_set_level:nnn { level-3 } { iii } {#1} },
+    enumext-4 .code:n = { \@@_set_level:nnn { level-4 } { iv } {#1} },
+    enumext*  .code:n = { \@@_set_level:nnn { enumext* } { vii } {#1} },
     keyans    .code:n  =
       {
         \@@_labelwidth_reset:
@@ -17265,7 +17536,21 @@ all the worksheets are as follows:
 % \subsubsection{Internal functions for \cs[no-index]{setenumext}}
 %
 % \begin{macro}[int]{\@@_filter_level:n, \@@_filter_level_key:n,
-%                    \@@_filter_level_pair:nn}
+%                    \@@_filter_level_pair:nn, \@@_set_level:nnn, \@@_set_level:nen}
+%   The function \myhlc|\@@_set_level:nnn| sets the \mymeta{keys} passed in `|#3|' for the
+%   level of the \mymeta{family} passed in `|#1|' with the \mymeta{suffix} passed in `|#2|'.
+%   The \mymeta{keys} \mykey{series}, \mykey{resume} \emph{with value} and
+%   \mykey{resume*} are saved to be executed at the beginning of each list
+%   (\S\ref{subsubsec:series-default}) and the rest are set now.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_set_level:nnn
+  {
+    \@@_series_default_save:nn {#2} {#3}
+    \@@_labelwidth_reset:
+    \keys_set:ne { enumext / #1 } { \@@_filter_level:n {#3} }
+  }
+\cs_generate_variant:Nn \@@_set_level:nnn { ne }
+%    \end{macrocode}
 %   The function \myhlc|\@@_filter_level:n| will be in charge of
 %   filtering the \mymeta{keys} passed to the \myenv*[no-index]{enumext}
 %   and \myenv*[no-index]{enumext*} environments.
@@ -17369,6 +17654,40 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}[int]{\@@_if_new_env:n, \@@_new_env_levels:}
+%   The conditional \myhlc|\@@_if_new_env:nTF| checks if the first element of the
+%   \emph{optional argument} passed in `|#1|' is the \mymeta{name} of an environment
+%   created with |\newenumext| and saves it in \myhlc|\l_@@_setkey_tmpa_tl|. Then the
+%   function \myhlc|\@@_new_env_levels:| saves in \myhlc|\l_@@_setkey_tmpa_seq| the
+%   valid levels that follow the \mymeta{name}, or all the levels of the
+%   environment if there are none. Both are used by the commands |\setenumextmeta|
+%   (\S\ref{cmd:setenumextmeta}) and |\resetenumext| (\S\ref{cmd:resetenumext}).
+%    \begin{macrocode}
+\prg_new_protected_conditional:Npnn \@@_if_new_env:n #1 { TF }
+  {
+    \seq_set_from_clist:Nn \l_@@_setkey_tmpb_seq {#1}
+    \seq_pop_left:NNTF \l_@@_setkey_tmpb_seq \l_@@_setkey_tmpa_tl
+      {
+        \seq_if_in:NVTF \g_@@_new_envs_seq \l_@@_setkey_tmpa_tl
+          { \prg_return_true: }
+          { \prg_return_false: }
+      }
+      { \prg_return_false: }
+  }
+\cs_new_protected:Nn \@@_new_env_levels:
+  {
+    \seq_clear:N \l_@@_setkey_tmpa_seq
+    \seq_if_empty:NTF \l_@@_setkey_tmpb_seq
+      {
+        \int_step_inline:nn
+          { \clist_count:c { c_@@_ \l_@@_setkey_tmpa_tl _suffix_clist } }
+          { \seq_put_right:Nn \l_@@_setkey_tmpa_seq {##1} }
+      }
+      { \seq_map_function:NN \l_@@_setkey_tmpb_seq \@@_set_parse:n }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\setenumext}
 %    Defines the user command \ics*{setenumext}. It accepts an optional argument
 %    in `|#1|' that selects the environments and levels, with default value
@@ -17412,37 +17731,33 @@ all the worksheets are as follows:
 % \myenv*[no-index]{enumext} in the family |enumext/|\mymeta{name}|/level-|\mymeta{n}.
 % They do not have the answer layer: inside them the answers are not stored.
 %
-% \begin{variable}[int]{\g_@@_new_envs_seq, \l_@@_new_base_tl, \l_@@_new_depth_int,
-%                       \l_@@_new_counter_tl}
-%   The names of the environments created by |\newenumext| and the values of
-%   the \mymeta{keys} of its optional argument.
+% \subsubsection{Definition of variables for \cs[no-index]{newenumext}}
+%
+% \begin{variable}[int]{
+%   \g_@@_new_envs_seq,
+%   \l_@@_new_base_tl,
+%   \l_@@_new_depth_int,
+%   \l_@@_new_counter_tl,
+%   \l_@@_new_name_tl,
+%   \l_@@_new_ok_bool,
+% }
+%   Internal variables used by the commands |\newenumext| and |\provideenumext|
+%   (\S\ref{cmd:newenumext}). The sequence \myhlc|\g_@@_new_envs_seq| contains the
+%   names of the environments created.
 %    \begin{macrocode}
-\seq_new:N \g_@@_new_envs_seq
-\tl_new:N  \l_@@_new_base_tl
-\int_new:N \l_@@_new_depth_int
-\tl_new:N  \l_@@_new_counter_tl
+\seq_new:N  \g_@@_new_envs_seq
+\tl_new:N   \l_@@_new_base_tl
+\int_new:N  \l_@@_new_depth_int
+\tl_new:N   \l_@@_new_counter_tl
+\tl_new:N   \l_@@_new_name_tl
+\bool_new:N \l_@@_new_ok_bool
 %    \end{macrocode}
 % \end{variable}
 %
-%   The \mymeta{keys} of the optional argument of |\newenumext|: the \mykey{base}
-%   of the list (|enumerate| or |itemize|), the \mykey{depth} (the number of
-%   levels) and the \mykey{counter}, that is the prefix of the counters (one
-%   for each level, with the level in roman numerals) or the list of their names.
-%    \begin{macrocode}
-\keys_define:nn { enumext / newenumext }
-  {
-    base .choices:nn = { enumerate, itemize, description }
-      { \tl_set_eq:NN \l_@@_new_base_tl \l_keys_choice_tl },
-    base .value_required:n = true,
-    depth .int_set:N = \l_@@_new_depth_int,
-    depth .value_required:n = true,
-    counter .tl_set:N = \l_@@_new_counter_tl,
-    counter .value_required:n = true,
-  }
-%    \end{macrocode}
+% \subsubsection{Definition of error messages for \cs[no-index]{newenumext}}
 %
 % \begin{macro}[int]{new-env-exists, new-env-counter, new-env-depth}
-%   Messages used by |\newenumext|.
+%   Messages used by |\newenumext| command.
 %    \begin{macrocode}
 \msg_new:nnnn { enumext } { new-env-exists }
   {
@@ -17469,20 +17784,31 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\newenumext, \provideenumext}
-%   The command \ics*{newenumext} gives an error if the environment already
-%   exists, \ics*{provideenumext} does nothing in that case.
+% \subsubsection{Definition of keys for \cs[no-index]{newenumext}}
+%
+%   The \mymeta{keys} of the optional argument of |\newenumext| are the
+%   \mykey{base} of the list, the \mykey{depth} with the number of levels and the
+%   \mykey{counter}, which is the prefix of the counters of the levels or the list
+%   of their names.
 %    \begin{macrocode}
-\NewDocumentCommand \newenumext { O{} m }
+\keys_define:nn { enumext / newenumext }
   {
-    \@@_if_env_exist:nTF {#2}
-      { \msg_error:nnn { enumext } { new-env-exists } {#2} }
-      { \@@_new_env:nn {#1} {#2} }
+    base .choices:nn = { enumerate, itemize, description }
+      { \tl_set_eq:NN \l_@@_new_base_tl \l_keys_choice_tl },
+    base .value_required:n = true,
+    depth .int_set:N = \l_@@_new_depth_int,
+    depth .value_required:n = true,
+    counter .tl_set:N = \l_@@_new_counter_tl,
+    counter .value_required:n = true,
   }
-\NewDocumentCommand \provideenumext { O{} m }
-  {
-    \@@_if_env_exist:nF {#2} { \@@_new_env:nn {#1} {#2} }
-  }
+%    \end{macrocode}
+%
+% \subsubsection{Internal functions for \cs[no-index]{newenumext}}
+%
+% \begin{macro}[int]{\@@_if_env_exist:n}
+%   This conditional checks if the environment, or a command with the same name,
+%   already exists.
+%    \begin{macrocode}
 \prg_new_conditional:Npnn \@@_if_env_exist:n #1 { T, F, TF }
   {
     \bool_lazy_or:nnTF
@@ -17556,11 +17882,9 @@ all the worksheets are as follows:
       }
     \bool_if:NT \l_@@_new_ok_bool {#2}
   }
-\bool_new:N \l_@@_new_ok_bool
 \cs_new:Npn \@@_new_env_suffix:n #1
   { \int_compare:nNnF {#1} = { 1 } { , } \l_@@_new_name_tl @ \int_to_roman:n {#1} }
 \cs_generate_variant:Nn \@@_new_list_levels:nnn { nee }
-\tl_new:N \l_@@_new_name_tl
 \cs_new_protected:Npn \@@_new_env_counters:n #1
   {
     \tl_set:Nn \l_@@_new_name_tl {#1}
@@ -17583,8 +17907,8 @@ all the worksheets are as follows:
 %
 % \begin{macro}[int]{\@@_new_env_itemize:n}
 %   With the \mykey{base} |itemize| the levels get the labels of the
-%   \myenv[no-index]{itemize} environment (the levels after the fourth get
-%   the label of the fourth).
+%   \myenv[no-index]{itemize} environment. The levels after the fourth get
+%   the label of the fourth.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_new_env_itemize:n #1
   {
@@ -17637,9 +17961,8 @@ all the worksheets are as follows:
           {
             #1 - ##1 .code:n =
               {
-                \@@_labelwidth_reset:
-                \keys_set:ne { enumext / #1 / level-##1 }
-                  { \@@_filter_level:n {####1} }
+                \@@_set_level:nen { #1 / level-##1 }
+                  { \clist_item:cn { c_@@_ #1 _suffix_clist } {##1} } {####1}
               },
           }
       }
@@ -17661,8 +17984,8 @@ all the worksheets are as follows:
 %   The new environment counts its own levels, like the \myenv[no-index]{enumerate}
 %   and \myenv[no-index]{itemize} environments of \hologo{LaTeX}: nested in other
 %   lists it starts again at its first level. Since its levels are added to
-%   those of the other lists, |\@toodeep| is redefined inside it and the
-%   \hologo{LaTeX} lists after the sixth level (|\@listvii|\ldots) and their
+%   those of the other lists, \myhlc|\@toodeep| is redefined inside it and the
+%   \hologo{LaTeX} lists after the sixth level, such as \myhlc|\@listvii|, and their
 %   \texttt{std-list-}\mymeta{n} instances for tagging are created when needed.
 %   The answer layer is disabled inside it.
 %    \begin{macrocode}
@@ -17692,6 +18015,7 @@ all the worksheets are as follows:
     \tl_if_novalue:nF {#2}
       {
         \str_clear:N \l_@@_series_name_str
+        \@@_series_default_exec:en { \@@_level: } {#2}
         \@@_labelwidth_reset:
         \keys_set:en
           { \@@_level_family:n { \int_use:N \l_@@_level_int } } {#2}
@@ -17743,10 +18067,31 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}{\newenumext, \provideenumext}
+%   Defines the user commands \ics*{newenumext} and \ics*{provideenumext}. Both
+%   accept an optional \myoarg{key \textnormal{\textcolor{gray}{=}} val} argument in
+%   `|#1|' and the mandatory \mymarg{name} of the environment in `|#2|'. The first one
+%   gives an error if the environment already exists, the second one does
+%   nothing in that case.
+%    \begin{macrocode}
+\NewDocumentCommand \newenumext { O{} m }
+  {
+    \@@_if_env_exist:nTF {#2}
+      { \msg_error:nnn { enumext } { new-env-exists } {#2} }
+      { \@@_new_env:nn {#1} {#2} }
+  }
+\NewDocumentCommand \provideenumext { O{} m }
+  {
+    \@@_if_env_exist:nF {#2} { \@@_new_env:nn {#1} {#2} }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsection{The command \cs{setenumextmeta}}\label{cmd:setenumextmeta}
 %
 % The command \ics*{setenumextmeta} will be responsible for adding new
-% \emph{\enquote{meta-keys}} for the \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} environments.
+% \emph{\enquote{meta-keys}} for the \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*} environments
+% and for the environments created with |\newenumext| (\S\ref{cmd:newenumext}).
 % The implementation code was given by Jonathan P. Spratte (\texttt{@Skillmon})
 % answer in \href{https://tex.stackexchange.com/a/747159}{Simplify syntax for command that adds \texttt{.meta} key to existing keys (l3keys)}.
 %
@@ -17825,9 +18170,12 @@ all the worksheets are as follows:
 % \subsubsection{Internal functions for \cs[no-index]{setenumextmeta}}
 %
 % \begin{macro}[int]{\@@_key_set_meta:nnn, \@@_key_def_meta:nnn,
-%                    \@@_key_def_meta:Vnn}
+%                    \@@_key_def_meta:Vnn, \@@_key_new_meta:nnn,
+%                    \@@_key_new_level:nnn, \@@_key_new_level:enn}
 %   The internal functions \myhlc|\@@_key_set_meta:nnn| and \myhlc|\@@_key_def_meta:nnn|
 %   will check the \emph{optional argument} and create the \emph{\enquote{meta-key}}.
+%   The function \myhlc|\@@_key_new_meta:nnn| does the same for the level passed in
+%   `|#3|' of the environments created with |\newenumext|.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_key_set_meta:nnn #1
   {
@@ -17849,6 +18197,24 @@ all the worksheets are as follows:
       }
   }
 \cs_generate_variant:Nn \@@_key_def_meta:nnn { V }
+\cs_new_protected:Nn \@@_key_new_meta:nnn
+  {
+    \@@_key_new_level:enn
+      { enumext / \l_@@_setkey_tmpa_tl / level-#3 } {#1} {#2}
+  }
+\cs_new_protected:Nn \@@_key_new_level:nnn
+  {
+    \keys_if_exist:nnTF {#1} {#2}
+      { \msg_error:nnn { enumext } { already-defined } {#2} }
+      {
+        \keys_define:nn {#1}
+          {
+            #2 .meta:n = {#3},
+            #2 .value_forbidden:n = true
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_key_new_level:nnn { e }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -17856,7 +18222,8 @@ all the worksheets are as follows:
 %   Now the user command is created, taking care that \texttt{unknown}
 %   cannot be passed as an argument. It accepts a \emph{starred argument} `|*|'
 %   in `|#1|', an optional argument in `|#2|' that selects the environments and
-%   levels, with default value |enumext,1|, the name of the new \emph{\enquote{meta-key}}
+%   levels, with default value |enumext,1|, or the \mymeta{name} of an environment
+%   created with |\newenumext| followed by its levels, the name of the new \emph{\enquote{meta-key}}
 %   in `|#3|' and the \mymeta{keys} it sets in `|#4|'. With the \emph{starred argument}
 %   the \emph{\enquote{meta-key}} is defined for the four levels of
 %   \myenv*[no-index]{enumext} and for \myenv*[no-index]{enumext*}.
@@ -17872,7 +18239,15 @@ all the worksheets are as follows:
               { \@@_key_set_meta:nnn { enumext, ##1 } {#3} {#4} }
             \@@_key_set_meta:nnn { enumext* } {#3} {#4}
           }
-          { \@@_key_set_meta:nnn {#2} {#3} {#4} }
+          {
+            \@@_if_new_env:nTF {#2}
+              {
+                \@@_new_env_levels:
+                \seq_map_tokens:Nn \l_@@_setkey_tmpa_seq
+                  { \@@_key_new_meta:nnn {#3} {#4} }
+              }
+              { \@@_key_set_meta:nnn {#2} {#3} {#4} }
+          }
       }
   }
 %    \end{macrocode}

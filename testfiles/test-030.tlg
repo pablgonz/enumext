@@ -1,0 +1,311 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+=== A. resume=nombre en un entorno de newenumext ===
+============================================================
+TEST 1: [1] series local: no se ejecuta el resume heredado
+============================================================
+Defining \g__enumext_series_ej_tareas@i_tl on line ...
+Defining \g__enumext_series_ej_tareas@i_int on line ...
+\g__enumext_series_ej_tareas@i_int=\count...
+tareasi: 1 (debe ser 1)
+============================================================
+============================================================
+TEST 2: [2] sin argumento opcional continua la serie y su label
+============================================================
+tareasi: 3 (debe ser 3)
+tareasii: 1 (debe ser 1)
+============================================================
+============================================================
+TEST 3: [3] start local gana
+============================================================
+tareasi: 9 (debe ser 9)
+============================================================
+============================================================
+TEST 4: [4] resume local sin valor: otra cuenta
+============================================================
+tareasi: 1 (debe ser 1)
+============================================================
+============================================================
+TEST 5: [5] la serie sigue donde quedo
+============================================================
+tareasi: 10 (debe ser 10)
+============================================================
+============================================================
+TEST 6: [6] setenumext es local al grupo
+============================================================
+tareasi: 1 (debe ser 1)
+tareasi: 11 (debe ser 11)
+============================================================
+============================================================
+TEST 7: [7] resume sin valor reemplaza a resume=ej
+============================================================
+tareasi: 2 (debe ser 2)
+============================================================
+=== B. enumext y enumext* ===
+============================================================
+TEST 8: [8] series en enumext* sin argumento opcional
+============================================================
+Defining \g__enumext_series_h_vii_tl on line ...
+Defining \g__enumext_series_h_vii_int on line ...
+\g__enumext_series_h_vii_int=\count...
+enumXvii: 1 (debe ser 1)
+enumXvii: 3 (debe ser 3)
+enumXvii: 4 (debe ser 4)
+enumXvii: 5 (debe ser 5)
+============================================================
+============================================================
+TEST 9: [9] resume* en enumext
+============================================================
+enumXi: 1 (debe ser 1)
+enumXi: 2 (debe ser 2)
+enumXi: 3 (debe ser 3)
+============================================================
+============================================================
+TEST 10: [10] enumext* sin argumento opcional dentro de una serie
+============================================================
+Defining \g__enumext_series_a_i_tl on line ...
+Defining \g__enumext_series_a_i_int on line ...
+\g__enumext_series_a_i_int=\count...
+enumXvii: 1 (debe ser 1)
+enumXi: 3 (debe ser 3)
+============================================================
+============================================================
+TEST 11: [11] segundo nivel de enumext
+============================================================
+Defining \g__enumext_series_b_ii_tl on line ...
+Defining \g__enumext_series_b_ii_int on line ...
+\g__enumext_series_b_ii_int=\count...
+enumXii: 1 (debe ser 1)
+enumXii: 3 (debe ser 3)
+============================================================
+=== C. setenumextmeta ===
+Defining key enumext/tareas/level-1/romano on line ...
+Defining key enumext/puntos/level-1/raya on line ...
+Defining key enumext/puntos/level-2/raya on line ...
+Defining key enumext/tareas/level-2/caja on line ...
+============================================================
+TEST 12: [12] nombre y nivel
+============================================================
+> \box...=
+\vbox(49.66+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 10.0 plus 4.0 minus 5.0
+.\glue -10.0 plus -4.0 minus -5.0
+.\glue 6.0 plus 2.0 minus 4.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(7.16+0.22)x319.99702, glue set 312.49701fil, shifted 25.00298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(6.83+0.22)x0.0, direction TLT
+...\glue 0.0
+...\glue -21.67
+...\glue -3.33298
+...\hbox(6.83+0.22)x21.67, glue set 7.78fill, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 I
+....\TU/lmr/m/n/10 V
+....\TU/lmr/m/n/10 .
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 A
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 8.0 plus 4.0 minus 2.0
+.\glue -8.0 plus -4.0 minus -2.0
+.\glue 6.0 plus 3.0 minus 1.0
+.\glue(\parskip) 2.0 plus 1.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\baselineskip) 4.28
+.\hbox(7.5+2.5)x300.55405, glue set 291.24405fil, shifted 44.44595, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(7.5+2.5)x2.23, direction TLT
+...\glue 0.0
+...\glue -16.11
+...\glue -3.33298
+...\hbox(7.5+2.5)x18.34, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 [
+....\TU/lmr/m/n/10 (
+....\TU/lmr/m/n/10 a
+....\TU/lmr/m/n/10 )
+....\TU/lmr/m/n/10 ]
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 B
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 4.0 plus 2.0 minus 1.0
+.\glue -4.0 plus -2.0 minus -1.0
+.\glue 8.0 plus 3.0 minus 2.0
+.\glue -10.5 plus -3.0 minus -2.0
+.\penalty -51
+.\glue 2.5
+.\glue 8.0 plus 3.0 minus 2.0
+.\glue -8.0 plus -3.0 minus -2.0
+.\glue 10.0 plus 3.0 minus 5.0
+! OK.
+<argument> ... {tareas} \end {tareas}} \showbox 0 
+l. ...  }
+============================================================
+============================================================
+TEST 13: [13] solo el nombre: todos los niveles
+============================================================
+> \box...=
+\vbox(47.16+0.0)x345.0, direction TLT
+.\penalty -51
+.\glue 10.0 plus 4.0 minus 5.0
+.\glue -10.0 plus -4.0 minus -5.0
+.\glue 6.0 plus 2.0 minus 4.0
+.\glue(\parskip) 4.0 plus 2.0 minus 1.0
+.\glue(\parskip) 0.0
+.\hbox(7.16+0.0)x336.66702, glue set 329.16702fil, shifted 8.33298, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(2.77+0.0)x0.0, direction TLT
+...\glue 0.0
+...\glue -5.0
+...\glue -3.33298
+...\hbox(2.77+0.0)x5.0, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 –
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 A
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 8.0 plus 4.0 minus 2.0
+.\glue -8.0 plus -4.0 minus -2.0
+.\glue 6.0 plus 3.0 minus 1.0
+.\glue(\parskip) 2.0 plus 1.0 minus 1.0
+.\glue(\parskip) 0.0
+.\glue(\baselineskip) 5.17
+.\hbox(6.83+0.0)x328.33405, glue set 321.25403fil, shifted 16.66595, direction TLT
+..\localpar
+...\localinterlinepenalty=0
+...\localbrokenpenalty=0
+...\localleftbox=null
+...\localrightbox=null
+..\hbox(2.77+0.0)x0.0, direction TLT
+...\glue 0.0
+...\glue -5.0
+...\glue -3.33298
+...\hbox(2.77+0.0)x5.0, direction TLT
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\kern0.0
+....\TU/lmr/m/n/10 –
+....\glue 0.0 plus 1.0fill
+...\glue 3.33298
+..\penalty 0
+..\TU/lmr/m/n/10 B
+..\penalty 10000
+..\glue(\parfillskip) 0.0 plus 1.0fil
+..\glue(\rightskip) 0.0
+.\penalty -51
+.\glue 4.0 plus 2.0 minus 1.0
+.\glue -4.0 plus -2.0 minus -1.0
+.\glue 8.0 plus 3.0 minus 2.0
+.\glue -8.0 plus -3.0 minus -2.0
+.\penalty -51
+.\glue 8.0 plus 3.0 minus 2.0
+.\glue -8.0 plus -3.0 minus -2.0
+.\glue 10.0 plus 3.0 minus 5.0
+! OK.
+<argument> ... {puntos} \end {puntos}} \showbox 0 
+l. ...  }
+============================================================
+=== D. resetenumext ===
+\c@unidad=\count...
+\c@parte=\count...
+tareasi: 1 (debe ser 1)
+tareasi: 2 (debe ser 2)
+tareasi: 1 (debe ser 1)
+=== E. Avisos y errores ===
+============================================================
+TEST 14: [14] keys not set
+============================================================
+Package enumext Warning: The key 'reset' can't be set with \setenumext and is ignored on line ....
+Package enumext Warning: The key 'reset*' can't be set with \setenumext and is ignored on line ....
+Package enumext Warning: The key 'save-ans' can't be set with \setenumext and is ignored on line ....
+============================================================
+============================================================
+TEST 15: [15] unknown environment
+============================================================
+! Package enumext Error: The environment 'otra' has not been created with \newenumext on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......t } { \resetenumext [ otra ] { unidad } }
+The optional argument must be 1, 2, 3, 4, '*' or the name of an environment created with \newenumext.
+============================================================
+============================================================
+TEST 16: [16] invalid level
+============================================================
+! Package enumext Error: The level '7' is not valid on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ...... \resetenumext [ tareas, 7 ] { unidad } }
+The optional argument must be a family followed by the levels 1 to 4, for example 'tareas,1'.
+============================================================
+============================================================
+TEST 17: [17] invalid level
+============================================================
+! Package enumext Error: The level '3' is not valid on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......umextmeta [ puntos, 3 ] { x } { nosep } }
+The optional argument must be a family followed by the levels 1 or 2, for example 'puntos,1'.
+============================================================
+============================================================
+TEST 18: [18] meta key exists
+============================================================
+! Package enumext Error: The key 'romano' is already defined on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......meta [ tareas, 1 ] { romano } { nosep } }
+Choose another name for the meta key.
+============================================================
+============================================================
+TEST 19: [19] key of the package
+============================================================
+! Package enumext Error: The key 'label' is already defined on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......tmeta [ tareas, 1 ] { label } { nosep } }
+Choose another name for the meta key.
+============================================================
+============================================================
+TEST 20: [20] unknown series
+============================================================
+! Package enumext Error: The series 'no' for the resume key does not exist at level 1 of tareas environment on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......] \item \VAL {tareasi} {1} \end{tareas} }
+Define the series with the key 'series' at that level in a previous 'tareas' environment and check the name.
+tareasi: 1 (debe ser 1)
+============================================================

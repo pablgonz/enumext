@@ -1,0 +1,110 @@
+% arara: lualatex: { branch: developer, draft: true }
+% arara: lualatex: { branch: developer, draft: true }
+% arara: lualatex: { branch: developer }
+% arara: clean: { extensions: [ aux, log, out] }
+% arara: move: { files: [ enumext-08-luamml-mathml.html ], target: 'enumext-08-mathml.html' }
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+\documentclass{article}
+\usepackage[top=2cm,bottom=2cm,left=3cm,right=3cm]{geometry}
+\usepackage{unicode-math,hyperref,enumext}
+\hypersetup
+  {
+    colorlinks = true,
+    pdftitle   = {Test tagged PDF for enumext package},
+  }
+\newenumext[counter=task]{tasks}
+\newenumext[base=itemize]{bullets}
+\newenumext[base=description]{terms}
+\setenumextmeta[tasks,1]{roman}{label=\Roman*.}
+\newlength{\descitemwd}
+\settowidth{\descitemwd}{\textbf{Something long}}
+\begin{document}
+
+\section{The base \texttt{enumerate}}
+
+\begin{tasks}[roman]
+  \item First task
+  \item Second task
+    \begin{tasks}
+      \item First step
+      \item Second step
+        \begin{enumext}
+          \item An \texttt{enumext} list starts at its first level
+        \end{enumext}
+    \end{tasks}
+\end{tasks}
+
+\section{Lists that continue a series}
+
+\setenumext[tasks,1]{resume=sheet}
+\begin{tasks}[series=sheet, label=\Alph*.]
+  \item One
+  \item Two
+\end{tasks}
+\begin{tasks}
+  \item Three
+\end{tasks}
+
+\section{The base \texttt{itemize}}
+
+\begin{bullets}[nosep]
+  \item First level item
+    \begin{bullets}[nosep]
+      \item Second level item
+        \begin{bullets}[nosep]
+          \item Third level item
+            \begin{bullets}[nosep]
+              \item Fourth level item
+            \end{bullets}
+        \end{bullets}
+    \end{bullets}
+  \item First level item
+\end{bullets}
+
+\section{The base \texttt{description}}
+
+\begin{terms}
+  \item[Something] A short description.
+  \item[Something long] A much longer description text may take
+    more than one line or more than one paragraph.
+
+    This is the second paragraph of the description.
+\end{terms}
+
+\begin{terms}[style=sameline, labelwidth=\descitemwd]
+  \item[Something] A short description.
+  \item[Something long] A much longer description text may take
+    more than one line, so it is aligned after the widest label.
+\end{terms}
+
+\begin{terms}[style=nextline, labelwidth=5em]
+  \item[Some] A short description.
+  \item[Something long] The text starts on a new line.
+\end{terms}
+
+\begin{terms}[style=multiline, align=right, labelwidth=\descitemwd]
+  \item[Something] A short description.
+  \item[Something \\ long] A much longer description text may take
+    more than one line, and the label is broken into lines too. This
+    text has more lines than the label.
+\end{terms}
+
+\section{Lists inside the paragraph}
+
+The seasons are
+\begin{enumext}[inline, label=\alph*), itemjoin={,~}, itemjoin*={, and~}]
+  \item spring \item summer \item autumn \item winter
+\end{enumext}
+in that order, and the steps are
+\begin{tasks}[inline, resume]
+  \item read \item write
+\end{tasks}
+one after the other.
+
+\end{document}

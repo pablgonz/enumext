@@ -1,0 +1,216 @@
+% test-030.lvt -- series y resume con \setenumext, y los comandos con \newenumext
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-030
+%             l3build check test-030
+%
+% Test de regresion de las llaves series, resume=nombre y resume* puestas con
+% \setenumext, que se ejecutan al comenzar cada lista, y de los comandos
+% \setenumextmeta y \resetenumext con los entornos creados con \newenumext.
+% Cada caso escribe en el log el valor del contador del primer item.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\newenumext{tareas}
+\newenumext[base=itemize, depth=2]{puntos}
+\newcommand\VAL[2]{\TYPE{#1: \the\value{#1} (debe ser #2)}}
+\begin{document}
+
+\START
+
+\TYPE{=== A. resume=nombre en un entorno de newenumext ===}
+
+\setenumext[tareas,1]{resume=ej}
+
+\TEST{[1] series local: no se ejecuta el resume heredado}
+  {
+    \begin{tareas}[series=ej, label=(\arabic*)]
+      \item \VAL{tareasi}{1} \item B
+    \end{tareas}
+  }
+
+\TEST{[2] sin argumento opcional continua la serie y su label}
+  {
+    \begin{tareas}
+      \item\label{t:dos}\VAL{tareasi}{3}
+      \begin{tareas}
+        \item \VAL{tareasii}{1}
+      \end{tareas}
+    \end{tareas}
+  }
+
+\TEST{[3] start local gana}
+  {
+    \begin{tareas}[start=9]
+      \item \VAL{tareasi}{9}
+    \end{tareas}
+  }
+
+\TEST{[4] resume local sin valor: otra cuenta}
+  {
+    \begin{tareas}[resume]
+      \item \VAL{tareasi}{1}
+    \end{tareas}
+  }
+
+\TEST{[5] la serie sigue donde quedo}
+  {
+    \begin{tareas}
+      \item \VAL{tareasi}{10}
+    \end{tareas}
+  }
+
+\TEST{[6] setenumext es local al grupo}
+  {
+    \begingroup
+      \setenumext[tareas,1]{resume=}
+      \begin{tareas}
+        \item \VAL{tareasi}{1}
+      \end{tareas}
+    \endgroup
+    \begin{tareas}
+      \item \VAL{tareasi}{11}
+    \end{tareas}
+  }
+
+\TEST{[7] resume sin valor reemplaza a resume=ej}
+  {
+    \setenumext[tareas,1]{resume}
+    \begin{tareas}
+      \item \VAL{tareasi}{2}
+    \end{tareas}
+  }
+
+\TYPE{=== B. enumext y enumext* ===}
+
+\TEST{[8] series en enumext* sin argumento opcional}
+  {
+    \begingroup
+    \setenumext[enumext*]{series=h}
+    \begin{enumext*}
+      \item \VAL{enumXvii}{1} \item B
+    \end{enumext*}
+    \begin{enumext*}[resume=h]
+      \item \VAL{enumXvii}{3}
+    \end{enumext*}
+    \setenumext[enumext*]{resume=h}
+    \begin{enumext*}
+      \item \VAL{enumXvii}{4}
+    \end{enumext*}
+    \begin{enumext*}[label=\Alph*)]
+      \item \VAL{enumXvii}{5}
+    \end{enumext*}
+    \endgroup
+  }
+
+\TEST{[9] resume* en enumext}
+  {
+    \begingroup
+    \begin{enumext}[label=\Roman*.]
+      \item \VAL{enumXi}{1}
+    \end{enumext}
+    \setenumext{resume*}
+    \begin{enumext}
+      \item \VAL{enumXi}{2}
+    \end{enumext}
+    \begin{enumext}
+      \item \VAL{enumXi}{3}
+    \end{enumext}
+    \endgroup
+  }
+
+\TEST{[10] enumext* sin argumento opcional dentro de una serie}
+  {
+    \begin{enumext}[series=a]
+      \item A
+        \begin{enumext*}
+          \item \VAL{enumXvii}{1}
+        \end{enumext*}
+      \item B
+    \end{enumext}
+    \begin{enumext}[resume=a]
+      \item \VAL{enumXi}{3}
+    \end{enumext}
+  }
+
+\TEST{[11] segundo nivel de enumext}
+  {
+    \begingroup
+    \setenumext[enumext,2]{resume=b}
+    \begin{enumext}
+      \item A
+        \begin{enumext}[series=b]
+          \item \VAL{enumXii}{1} \item B
+        \end{enumext}
+      \item B
+        \begin{enumext}
+          \item \VAL{enumXii}{3}
+        \end{enumext}
+    \end{enumext}
+    \endgroup
+  }
+
+\TYPE{=== C. setenumextmeta ===}
+
+\setenumextmeta[tareas,1]{romano}{label=\Roman*.}
+\setenumextmeta[puntos]{raya}{label=--}
+\setenumextmeta[tareas,2]{caja}{wrap-label={[##1]}}
+
+\TEST{[12] nombre y nivel}
+  {
+    \setbox0=\vbox{\hsize=250pt
+      \begin{tareas}[romano, start=4]
+        \item A
+          \begin{tareas}[caja]
+            \item B
+          \end{tareas}
+      \end{tareas}}
+    \showbox0
+  }
+
+\TEST{[13] solo el nombre: todos los niveles}
+  {
+    \setbox0=\vbox{\hsize=250pt
+      \begin{puntos}[raya]
+        \item A
+          \begin{puntos}[raya]
+            \item B
+          \end{puntos}
+      \end{puntos}}
+    \showbox0
+  }
+
+\TYPE{=== D. resetenumext ===}
+
+\newcounter{unidad}
+\newcounter{parte}
+\resetenumext[tareas,1]{unidad}
+\resetenumext[tareas]{parte}
+
+\begin{tareas}[resume] \item A \item B \end{tareas}
+\stepcounter{unidad}
+\begin{tareas}[resume] \item \VAL{tareasi}{1} \end{tareas}
+\begin{tareas}[resume] \item \VAL{tareasi}{2} \end{tareas}
+\stepcounter{parte}
+\begin{tareas}[resume] \item \VAL{tareasi}{1} \end{tareas}
+
+\TYPE{=== E. Avisos y errores ===}
+
+\ExplSyntaxOn
+\TEST { [14]~keys~not~set } { \setenumext { reset, reset*, save-ans = x } }
+\TEST { [15]~unknown~environment } { \resetenumext [ otra ] { unidad } }
+\TEST { [16]~invalid~level } { \resetenumext [ tareas, 7 ] { unidad } }
+\TEST { [17]~invalid~level } { \setenumextmeta [ puntos, 3 ] { x } { nosep } }
+\TEST { [18]~meta~key~exists } { \setenumextmeta [ tareas, 1 ] { romano } { nosep } }
+\TEST { [19]~key~of~the~package } { \setenumextmeta [ tareas, 1 ] { label } { nosep } }
+\TEST { [20]~unknown~series }
+  { \begin{tareas}[resume=no] \item \VAL {tareasi} {1} \end{tareas} }
+\ExplSyntaxOff
+
+\END
