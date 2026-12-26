@@ -1428,11 +1428,15 @@
 %</example>
 % \fi
 %
+% Write also |\makesavenoteenv{tasks}| for each environment, here |tasks|, that has
+% been created with |\newenumext| (\S\ref{sec:newenumext}).
+%
 % \begin{important}
 %  With \emph{tagged} \texttt{PDF} active and \mypkg[no-index]{footnotehyper}
 %  v2.0 or later loaded, the package \mypkg*[no-index]{enumext} uses it for the
-%  notes and applies |\makesavenoteenv| to \myenv*[no-index]{enumext} and
-%  \myenv*[no-index]{enumext*} itself, so it is not necessary to write it. If \mypkg[no-index]{footnotehyper} is not loaded, or it is an older version
+%  notes and applies |\makesavenoteenv| to \myenv*[no-index]{enumext},
+%  \myenv*[no-index]{enumext*} and the environments created with |\newenumext|
+%  itself, so it is not necessary to write it. If \mypkg[no-index]{footnotehyper} is not loaded, or it is an older version
 %  that is not compatible with \emph{tagged} \texttt{PDF}, the package redefines
 %  |\footnote| internally and the \enquote{links} are not produced; in
 %  \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} the notes are
@@ -4677,6 +4681,11 @@ all the worksheets are as follows:
 %     with the environments created with |\newenumext|;
 %   \item \myfile{test-031} and \myfile{test-032}: the environments created with
 %     the \mykey{horizontal} key, measured with boxes and with |tagging=on|;
+%   \item \myfile{test-033}: the keys in the environments created with |\newenumext|
+%     give the same boxes as in \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*};
+%   \item \myfile{test-034}, \myfile{test-035} and \myfile{test-036}: |\footnote| in these
+%     environments, with the \mykey{inline} and \mykey{mini-env} keys and in nested
+%     lists, without tagging, with |tagging=on| and with \mypkg[no-index]{footnotehyper};
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -4805,6 +4814,9 @@ all the worksheets are as follows:
 %        looked for the series in both environments.
 %      \item Fixed the \mykey{mini-right} key, which only centered the content the first
 %        time it was used in the document.
+%      \item Fixed |\footnote| in the \mykey{mini-right} key and in \myenv*[no-index]{enumext*}
+%        nested in a list with the \mykey{mini-env} key, whose notes stayed
+%        inside the \myenv[no-index]{minipage}.
 %      \item Fixed the space below \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*},
 %        which depended on the number of items of the previous environments.
 %      \item \emph{Tagged} \texttt{PDF}: the spaces around the symbol of |\item*| and
@@ -6210,6 +6222,14 @@ all the worksheets are as follows:
 %    First, the necessary rules are defined using \emph{\enquote{hooks}} to
 %    determine if the \mypkg[no-index]{hyperref} package is loaded.
 %    \begin{macrocode}
+\cs_new_protected:Nn \@@_save_notes_env:n
+  {
+    \bool_if:NT \l_@@_footnotehyper_tag_bool
+      {
+        \AddToHook { env/#1/before } [ enumext ] { \savenotes }
+        \AddToHook { env/#1/after  } [ enumext ] { \spewnotes }
+      }
+  }
 \hook_gput_code:nnn { begindocument } { enumext } { \@@_after_hyperref: }
 \hook_gset_rule:nnnn { begindocument } { enumext } { after } { hyperref }
 %    \end{macrocode}
@@ -6243,7 +6263,9 @@ all the worksheets are as follows:
 %   \myenv*[no-index]{enumext*}: it adds |\savenotes| and |\spewnotes| to their
 %   |env/.../before| and |env/.../after| hooks with the label |enumext|. The
 %   \myenv*[no-index]{keyans} and \myenv*[no-index]{keyans*} environments are always
-%   inside one of them. If the user also writes |\makesavenoteenv|, the notes are
+%   inside one of them. This is done by \myhlc|\@@_save_notes_env:n|, which is
+%   also executed for the environments created with |\newenumext|
+%   (\S\ref{cmd:newenumext}). If the user also writes |\makesavenoteenv|, the notes are
 %   saved twice and printed in the same order.
 %    \begin{macrocode}
 \bool_if:NT \l_@@_footnotes_key_bool
@@ -6259,15 +6281,10 @@ all the worksheets are as follows:
 \IfDocumentMetadataT
   {
     \IfPackageAtLeastT { footnotehyper } { 2026/11/12 }
-      {
-        \bool_set_true:N \l_@@_footnotehyper_tag_bool
-        \clist_map_inline:nn { enumext, enumext* }
-          {
-            \AddToHook { env/##1/before } [ enumext ] { \savenotes }
-            \AddToHook { env/##1/after  } [ enumext ] { \spewnotes }
-          }
-      }
+      { \bool_set_true:N \l_@@_footnotehyper_tag_bool }
   }
+\clist_map_function:nN { enumext, enumext* } \@@_save_notes_env:n
+\seq_map_function:NN \g_@@_new_envs_seq \@@_save_notes_env:n
   }
 %    \end{macrocode}
 % \end{macro}
@@ -6329,6 +6346,7 @@ all the worksheets are as follows:
 %   \g_@@_footnote_starred_int_seq,
 %   \g_@@_footnote_box,
 %   \l_@@_footnote_wd_dim,
+%   \l_@@_footnote_mini_int,
 % }
 %   Internal variables used for redefinition of |\footnote| (\S\ref{subsec:footnote}).
 %    \begin{macrocode}
@@ -6430,6 +6448,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \box_new:N \g_@@_footnote_box
 \dim_new:N \l_@@_footnote_wd_dim
+\int_new:N \l_@@_footnote_mini_int
 \IfDocumentMetadataT
   {
     \NewSocketPlug { fntext/process } { enumextsave }
@@ -6492,30 +6511,48 @@ all the worksheets are as follows:
 % \end{macro}
 %
 % \begin{macro}[int]{\@@_renew_footnote_standard:, \@@_print_footnote_standard:,
-%                    \@@_renew_footnote_starred:, \@@_print_footnote_starred:}
+%                    \@@_renew_footnote_starred:, \@@_print_footnote_starred:,
+%                    \@@_print_footnote_starred_aux:, \@@_if_footnote_standard:}
 %   The redefinition of |\footnote| is encapsulated to pass it to the internal
 %   \myhlc|\@@_mini_page| environment used by the \mykey[env]{mini-env}
-%   key in the \myenv*[no-index]{enumext} and \myenv*[no-index]{keyans} environments. It is
+%   key in the \myenv*[no-index]{enumext} and \myenv*[no-index]{keyans} environments and in
+%   those created with |\newenumext| (\S\ref{cmd:newenumext}). The conditional
+%   \myhlc|\@@_if_footnote_standard:T| is false inside the items of a \emph{horizontal}
+%   environment, which has its own redefinition. It is
 %   executed when the \mypkg[no-index]{footnotehyper} package does not manage the
 %   notes: when it is not loaded or, with \emph{tagged} \texttt{PDF} active,
 %   when its version does not support it. In this last case the notes of the
 %   \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} environments are
 %   printed with \myhlc|\@@_print_footnote_mini_tagged:|.
 %    \begin{macrocode}
+\prg_new_protected_conditional:Npnn \@@_if_footnote_standard: { T }
+  {
+    \bool_lazy_and:nnTF
+      { \tl_if_empty_p:N \l_@@_in_horizontal_tl }
+      {
+        \bool_lazy_or_p:nn
+          { \g_@@_standard_bool }
+          { \int_compare_p:nNn { \l_@@_level_h_int } = { 0 } }
+      }
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
 \cs_new_protected:Nn \@@_renew_footnote_standard:
   {
-    \bool_if:NT \g_@@_standard_bool
+    \@@_if_footnote_standard:T
       {
         \IfDocumentMetadataTF
           {
             \bool_if:NF \l_@@_footnotehyper_tag_bool
               {
+                \int_incr:N \l_@@_footnote_mini_int
                 \@@_renew_footnote:
               }
           }
           {
             \bool_if:NF \l_@@_footnotes_key_bool
               {
+                \int_incr:N \l_@@_footnote_mini_int
                 \@@_renew_footnote:
               }
           }
@@ -6523,19 +6560,29 @@ all the worksheets are as follows:
   }
 \cs_new_protected:Nn \@@_print_footnote_standard:
   {
-    \bool_if:NT \g_@@_standard_bool
+    \@@_if_footnote_standard:T
       {
         \IfDocumentMetadataTF
           {
             \bool_if:NF \l_@@_footnotehyper_tag_bool
               {
-                \@@_print_footnote:
+                \int_compare:nNnT { \l_@@_footnote_mini_int } = { 1 }
+                  {
+                    \@@_print_footnote:
+                    \@@_print_footnote_starred_aux:
+                  }
+                \int_decr:N \l_@@_footnote_mini_int
               }
           }
           {
             \bool_if:NF \l_@@_footnotes_key_bool
               {
-                \@@_print_footnote:
+                \int_compare:nNnT { \l_@@_footnote_mini_int } = { 1 }
+                  {
+                    \@@_print_footnote:
+                    \@@_print_footnote_starred_aux:
+                  }
+                \int_decr:N \l_@@_footnote_mini_int
               }
           }
       }
@@ -6543,7 +6590,10 @@ all the worksheets are as follows:
 %    \end{macrocode}
 %   The redefinition of |\footnote| is encapsulated to pass it to the
 %   \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} environments. It is executed
-%   under the same conditions.
+%   under the same conditions. The integer \myhlc|\l_@@_footnote_mini_int| counts the
+%   \myhlc|\@@_mini_page| environments that are open: if the environment is nested in
+%   a list that uses the \mykey[env]{mini-env} key, the notes are printed after the
+%   outermost of them.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_renew_footnote_starred:
   {
@@ -6563,6 +6613,11 @@ all the worksheets are as follows:
   }
 \cs_new_protected:Nn \@@_print_footnote_starred:
   {
+    \int_compare:nNnT { \l_@@_footnote_mini_int } = { 0 }
+      { \@@_print_footnote_starred_aux: }
+  }
+\cs_new_protected:Nn \@@_print_footnote_starred_aux:
+  {
     \IfDocumentMetadataTF
       {
         \bool_if:NF \l_@@_footnotehyper_tag_bool
@@ -6580,7 +6635,9 @@ all the worksheets are as follows:
 %    \end{macrocode}
 %   In \myenv*[no-index]{enumext*} and \myenv*[no-index]{keyans*} environments it is necessary to use
 %   \emph{\enquote{hooks}} to print |\footnote| with support for
-%   \emph{tagged} \texttt{PDF} when the redefinition above is used.
+%   \emph{tagged} \texttt{PDF} when the redefinition above is used. The same is done
+%   for each \emph{horizontal} environment created with |\newenumext|
+%   (\S\ref{cmd:newenumext}).
 %    \begin{macrocode}
 \@@_after_env:nn { enumext* }
   {
@@ -13762,7 +13819,9 @@ all the worksheets are as follows:
 %   the list, as in the environments created with |\newenumext|. The functions
 %   \myhlc|\@@_inline_struct_begin:n|, \myhlc|\@@_inline_mc_begin:n| and the
 %   others are the functions of \mypkg[no-index]{tagpdf} when |\DocumentMetadata|
-%   is used and do nothing otherwise.
+%   is used and do nothing otherwise. The content of each item is a |text-block|
+%   inside the |LBody|, since the mark of a |\footnote| is only valid inside a
+%   paragraph.
 %    \begin{macrocode}
 \IfDocumentMetadataTF
   {
@@ -13796,8 +13855,9 @@ all the worksheets are as follows:
   {
     \bool_if:NT \l_@@_inline_open_bool
       {
-            \unskip
-            \@@_inline_mc_end:
+              \unskip
+              \@@_inline_mc_end:
+            \@@_inline_struct_end:
           \@@_inline_struct_end:
         \@@_inline_struct_end:
         \hbox_set_end:
@@ -13885,8 +13945,9 @@ all the worksheets are as follows:
         \@@_inline_artifact:n
           { \tl_use:c { l_@@_afterlabel_ \@@_level: _tl } }
         \@@_inline_struct_begin:n { tag = LBody }
-          \@@_inline_mc_begin:n { }
-            \ignorespaces
+          \@@_inline_struct_begin:n { tag = text-block }
+            \@@_inline_mc_begin:n { }
+              \ignorespaces
   }
 \cs_new_protected:Nn \@@_inline_end:
   {
@@ -15939,7 +16000,8 @@ all the worksheets are as follows:
 % \begin{macro}[int]{\@@_print_mini_right:n}
 %  Finally the function \myhlc|\@@_print_mini_right:n| is executed after the environment. The
 %  \mymarg{code} passed to the \mykey{mini-right} or \mykey{mini-right*} keys and stored
-%  in the variable \myhlc|\g_@@_miniright_code_X_tl| is executed in the \myenv[no-index]{minipage}
+%  in the variable \myhlc|\g_@@_miniright_code_X_tl|, whose notes are also printed
+%  outside the \myenv[no-index]{minipage}, is executed in the \myenv[no-index]{minipage}
 %  environment on the \emph{\enquote{right side}}. For compatibility with the \mypkg{caption}
 %  package and possibly other \mymarg{code} passed to this key, it is passed to a box and then
 %  printed. Once the \myenv[no-index]{minipage} on the \emph{\enquote{right side}} is closed,
@@ -15953,6 +16015,9 @@ all the worksheets are as follows:
     \bool_if:cT { g_@@_minipage_active_ #1 _bool }
       {
         \group_begin:
+        \@@_renew_footnote_starred:
+        \IfDocumentMetadataF
+          { \bool_if:NT \l_@@_footnotes_key_bool { \savenotes } }
         \@@_minipage:w [ t ] { \use:c { g_@@_minipage_right_ #1 _dim } }
           \legacy_if_gset_false:n { @minipage }
           \skip_vertical:N \c_zero_skip
@@ -15973,6 +16038,9 @@ all the worksheets are as follows:
         \@@_endminipage:
         \group_end:
         \@@_mini_apply_end:
+        \@@_print_footnote_starred:
+        \IfDocumentMetadataF
+          { \bool_if:NT \l_@@_footnotes_key_bool { \spewnotes } }
       }
     \bool_gset_false:c { g_@@_minipage_active_ #1 _bool }
     \bool_gset_false:c { g_@@_minipage_center_ #1 _bool }
@@ -18098,6 +18166,7 @@ all the worksheets are as follows:
     \str_if_eq:VnT \l_@@_new_base_tl { description }
       { \@@_new_env_description:n {#1} }
     \@@_new_env_selectors:n {#1}
+    \@@_save_notes_env:n {#1}
     \bool_if:NTF \l_@@_new_horizontal_bool
       { \@@_new_env_define_starred:n {#1} }
       { \@@_new_env_define:n {#1} }
@@ -18357,7 +18426,11 @@ all the worksheets are as follows:
     \NewDocumentEnvironment {#1} { O{} }
       { \@@_new_env_begin_starred:nn {#1} {##1} }
       { \@@_new_env_end_starred: }
-    \@@_after_env:nn {#1} { \@@_print_mini_right:n { #1 @ i } }
+    \@@_after_env:nn {#1}
+      {
+        \@@_print_footnote_starred:
+        \@@_print_mini_right:n { #1 @ i }
+      }
   }
 \cs_new_protected:Npn \@@_new_env_begin_starred:nn #1#2
   {

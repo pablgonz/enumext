@@ -1,0 +1,92 @@
+% test-036.lvt -- notas al pie etiquetadas en los entornos de \newenumext
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-036
+%             l3build check test-036
+%
+% Test de regresion de \footnote con etiquetado (tagged PDF) en los entornos
+% creados con \newenumext y con la llave inline, con footnotehyper: enumext lo aplica solo a cada entorno.
+% Las notas deben salir en orden y la marca de una nota en una
+% lista inline debe estar en un parrafo dentro de LBody.
+\input{regression-test}
+
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{hyperref}
+\usepackage{footnotehyper}
+\usepackage{enumext}
+\hypersetup
+  {
+    pdfdisplaydoctitle = true,
+    pdftitle           = {test-036: tagged footnotes of newenumext},
+  }
+\newenumext{lista}
+\newenumext[horizontal=true]{fila}
+\begin{document}
+
+\section*{Footnotes}
+
+1. Vertical environment.
+
+\begin{lista}
+  \item One\footnote{Vertical one.}
+  \item Two\footnote{Vertical two.}
+\end{lista}
+
+2. Vertical environment with \texttt{mini-env}.
+
+\begin{lista}[mini-env=4cm]
+  \item Left\footnote{Left side.}
+  \miniright Right\footnote{Right side.}
+\end{lista}
+
+3. Horizontal environment.
+
+\begin{fila}[columns=2]
+  \item One\footnote{Horizontal one.}
+  \item Two\footnote{Horizontal two.}
+\end{fila}
+
+\begin{fila}[mini-env=4cm, mini-right={Right\footnote{Right horizontal.}}]
+  \item Left\footnote{Left horizontal.}
+\end{fila}
+
+4. List inside the
+\begin{enumext}[inline]
+  \item paragraph\footnote{Inline one.}
+  \item with
+    \begin{lista}[inline, label=\alph*)]
+      \item a nested\footnote{Inline nested.}
+      \item list
+    \end{lista}
+\end{enumext}
+and the end.
+
+5. Nested lists.
+
+\begin{enumext}
+  \item One\footnote{Outer.}
+    \begin{fila}[columns=2]
+      \item A\footnote{Inner.}
+      \item B
+    \end{fila}
+\end{enumext}
+
+\START
+
+\SHOWPDFTAGS
+
+\OMIT
+
+\end{document}

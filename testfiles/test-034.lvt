@@ -1,0 +1,92 @@
+% test-034.lvt -- notas al pie en los entornos de \newenumext (sin etiquetado)
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-034
+%             l3build check test-034
+%
+% Test de regresion de \footnote sin etiquetado en los entornos creados con
+% \newenumext, con la llave inline y con mini-env, tambien en listas
+% anidadas. Cada caso escribe los numeros de las notas que llegan al pie de
+% la pagina, en orden: no se puede perder ninguna ni quedar dentro de una
+% minipage. Los casos con etiquetado estan en test-035 y test-036.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\newenumext{lista}
+\newenumext[horizontal=true]{fila}
+\newenumext[horizontal=true, base=description]{ficha}
+\begin{document}
+
+% \NOTAS{titulo}{codigo}: compone el codigo en la pagina y escribe las notas
+% que inserta \@footnotetext fuera de una minipage.
+\makeatletter
+\newcommand\LISTA{}
+\let\ORIGINAL\@footnotetext
+\long\def\@footnotetext#1{\xdef\LISTA{\LISTA\space\@thefnmark:#1}\ORIGINAL{#1}}
+\let\MPORIGINAL\@mpfootnotetext
+\long\def\@mpfootnotetext#1{\xdef\LISTA{\LISTA\space CAJA:#1}\MPORIGINAL{#1}}
+\newcommand\NOTAS[2]
+  {%
+    \setcounter{footnote}{0}\gdef\LISTA{}%
+    #2\par
+    \TYPE{#1:\LISTA}%
+  }
+\makeatother
+
+\START
+
+\TYPE{=== A. Entornos nuevos: debe ser 1:A 2:B 3:C ===}
+
+\NOTAS{[1] vertical}
+  {\begin{lista}\item A\footnote{A}\item B\footnote{B}\end{lista}\footnote{C}}
+\NOTAS{[2] vertical con columns}
+  {\begin{lista}[columns=2]\item A\footnote{A}\item B\footnote{B}\end{lista}\footnote{C}}
+\NOTAS{[3] vertical con mini-env}
+  {\begin{lista}[mini-env=3cm]\item A\footnote{A}\miniright B\footnote{B}\end{lista}\footnote{C}}
+\NOTAS{[4] horizontal}
+  {\begin{fila}\item A\footnote{A}\item B\footnote{B}\end{fila}\footnote{C}}
+\NOTAS{[5] horizontal con item-break}
+  {\begin{fila}[columns=2, item-break=true]\item(2) A\footnote{A}\item B\footnote{B}\end{fila}\footnote{C}}
+\NOTAS{[6] horizontal con mini-right}
+  {\begin{fila}[mini-env=3cm, mini-right={B\footnote{B}}]\item A\footnote{A}\end{fila}\footnote{C}}
+\NOTAS{[7] horizontal, base description}
+  {\begin{ficha}\item[X] A\footnote{A}\item[Y] B\footnote{B}\end{ficha}\footnote{C}}
+\NOTAS{[8] horizontal con footnote[n]}
+  {\begin{fila}\item A\footnote[7]{A}\item B\footnote{B}\end{fila}\footnote{C}}
+
+\TYPE{=== B. inline ===}
+
+\NOTAS{[9] enumext}
+  {X \begin{enumext}[inline]\item A\footnote{A}\item B\footnote{B}\end{enumext} Y\footnote{C}}
+\NOTAS{[10] entorno nuevo}
+  {X \begin{lista}[inline]\item A\footnote{A}\item B\footnote{B}\end{lista} Y\footnote{C}}
+\NOTAS{[11] inline en un horizontal}
+  {\begin{fila}\item A\footnote{A} \begin{lista}[inline]\item B\footnote{B}\end{lista}\end{fila}\footnote{C}}
+
+\TYPE{=== C. Anidados ===}
+
+\NOTAS{[12] horizontal en enumext}
+  {\begin{enumext}\item A\footnote{A} \begin{fila}\item B\footnote{B}\end{fila}\end{enumext}\footnote{C}}
+\NOTAS{[13] vertical en horizontal}
+  {\begin{fila}\item A\footnote{A} \begin{lista}\item B\footnote{B}\end{lista}\end{fila}\footnote{C}}
+\NOTAS{[14] enumext con mini-env en horizontal}
+  {\begin{fila}\item A\footnote{A} \begin{enumext}[mini-env=2cm]\item B\footnote{B}\miniright D\end{enumext}\end{fila}\footnote{C}}
+\NOTAS{[15] horizontal en enumext con mini-env}
+  {\begin{enumext}[mini-env=3cm]\item A\footnote{A} \begin{fila}\item B\footnote{B}\end{fila}\miniright D\end{enumext}\footnote{C}}
+
+\TYPE{=== D. Tambien en los entornos de siempre ===}
+
+\NOTAS{[16] enumext* con mini-right}
+  {\begin{enumext*}[mini-env=3cm, mini-right={B\footnote{B}}]\item A\footnote{A}\end{enumext*}\footnote{C}}
+\NOTAS{[17] enumext* en enumext con mini-env}
+  {\begin{enumext}[mini-env=3cm]\item A\footnote{A} \begin{enumext*}\item B\footnote{B}\end{enumext*}\miniright D\end{enumext}\footnote{C}}
+\NOTAS{[18] dos niveles con mini-env}
+  {\begin{enumext}[mini-env=4cm]\item A\footnote{A} \begin{enumext}[mini-env=1cm]\item B\footnote{B}\miniright D\end{enumext}\miniright E\end{enumext}\footnote{C}}
+
+\END

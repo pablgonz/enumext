@@ -1,0 +1,143 @@
+% test-033.lvt -- las llaves en los entornos de \newenumext (sin etiquetado)
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-033
+%             l3build check test-033
+%
+% Test de regresion de las llaves en los entornos creados con \newenumext:
+% cada una debe dar las mismas cajas en enumext y en un entorno vertical, y
+% en enumext* y en uno horizontal. Se comparan las cajas completas, no solo
+% sus dimensiones. Las llaves del almacenado no existen en estos entornos.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\newenumext{lista}
+\newenumext[horizontal=true]{fila}
+\begin{document}
+
+% \SAME{entorno}{nuevo}{llaves}: compone los dos entornos con las mismas llaves
+% y escribe si las cajas y las medidas de cada item son iguales.
+\ExplSyntaxOn
+\tl_new:N \g_medidas_tl
+\box_new:N \l_uno_box
+\box_new:N \l_dos_box
+\cs_new_protected:Npn \MIDE
+  {
+    \tl_gput_right:Ne \g_medidas_tl
+      {
+        [ \dim_use:N \itemwidth , \dim_use:N \linewidth , \dim_use:N \labelsep ,
+          \dim_use:N \parindent , \skip_use:N \parskip , \skip_use:N \itemsep ,
+          \use:c { @currentlabel } , \int_use:N \interlinepenalty ]
+      }
+  }
+\tl_const:Nn \c_items_tl
+  {
+    \item Uno\MIDE \par Otro~parrafo~que~ocupa~mas~de~una~linea~del~texto.
+    \item* Dos\MIDE
+    \item [X] Tres\MIDE
+  }
+\cs_new_protected:Npn \compone:Nnn #1#2#3
+  {
+    \tl_gclear:N \g_medidas_tl
+    \vbox_set:Nn #1
+      {
+        \hsize = 200pt \linewidth = \hsize \columnwidth = \hsize
+        Texto \par
+        \begin{#2}[#3] \c_items_tl \end{#2}
+        Texto \par
+      }
+  }
+\NewDocumentCommand \SAME { m m +m }
+  {
+    \compone:Nnn \l_uno_box {#1} {#3}
+    \tl_set_eq:NN \l_tmpa_tl \g_medidas_tl
+    \compone:Nnn \l_dos_box {#2} {#3}
+    \bool_lazy_all:nTF
+      {
+        { \tl_if_eq_p:NN \l_tmpa_tl \g_medidas_tl }
+        { ! \tl_if_empty_p:N \l_tmpa_tl }
+        { \dim_compare_p:nNn { \box_ht:N \l_uno_box } = { \box_ht:N \l_dos_box } }
+        { \dim_compare_p:nNn { \box_dp:N \l_uno_box } = { \box_dp:N \l_dos_box } }
+        { \dim_compare_p:nNn { \box_wd:N \l_uno_box } = { \box_wd:N \l_dos_box } }
+      }
+      { \TYPE { #2:~ \tl_to_str:n {#3} ~->~ igual~ ( \dim_eval:n { \box_ht:N \l_dos_box } ) } }
+      {
+        \TYPE { #2:~ \tl_to_str:n {#3} ~->~ DISTINTO }
+        \TYPE { \l_tmpa_tl } \TYPE { \g_medidas_tl }
+      }
+  }
+\cs_new_protected:Npn \AMBOS #1
+  { \SAME { enumext } { lista } {#1} \SAME { enumext* } { fila } {#1} }
+\cs_new_protected:Npn \VERT { \SAME { enumext } { lista } }
+\cs_new_protected:Npn \HORI { \SAME { enumext* } { fila } }
+\ExplSyntaxOff
+
+\START
+
+\TYPE{=== A. Etiqueta ===}
+\AMBOS{label=\Alph*)}
+\AMBOS{ref=R\arabic*}
+\AMBOS{start=5}
+\AMBOS{start*=5}
+\AMBOS{widest=100}
+\AMBOS{labelwidth=1cm}
+\AMBOS{labelsep=7pt}
+\AMBOS{align=right, labelwidth=1cm}
+\AMBOS{align=center, labelwidth=1cm}
+\AMBOS{font=\bfseries\Large}
+\AMBOS{wrap-label=\fbox{#1}}
+\AMBOS{wrap-label*=\fbox{#1}}
+\AMBOS{item-sym*={+}}
+\AMBOS{item-pos*=9pt}
+\AMBOS{mode-box}
+
+\TYPE{=== B. Espacios horizontales ===}
+\AMBOS{list-offset=12pt}
+\AMBOS{list-indent=12pt}
+\AMBOS{itemindent=12pt}
+\AMBOS{rightmargin=12pt}
+\AMBOS{listparindent=12pt}
+
+\TYPE{=== C. Espacios verticales ===}
+\AMBOS{topsep=13pt}
+\AMBOS{partopsep=13pt}
+\AMBOS{parsep=13pt}
+\AMBOS{itemsep=13pt}
+\AMBOS{noitemsep}
+\AMBOS{nosep}
+\AMBOS{above=13pt}
+\AMBOS{above*=13pt}
+\AMBOS{below=13pt}
+\AMBOS{below*=13pt}
+\AMBOS{beginpenalty=33}
+\AMBOS{midpenalty=33}
+\AMBOS{endpenalty=33}
+\VERT{base-fix}
+
+\TYPE{=== D. Codigo ===}
+\AMBOS{before={\itshape}}
+\AMBOS{before*={\itshape}}
+\AMBOS{first={\itshape}}
+\AMBOS{after={Fin}}
+
+\TYPE{=== E. Columnas y minipage ===}
+\AMBOS{columns=2}
+\AMBOS{columns=2, columns-sep=20pt}
+\AMBOS{mini-env=50pt}
+\AMBOS{mini-env=50pt, mini-sep=20pt}
+\HORI{mini-env=50pt, mini-right={Der}}
+\HORI{mini-env=50pt, mini-right*={Der}}
+\HORI{item-break=true}
+
+\TYPE{=== F. Estilos (solo verticales) ===}
+\VERT{style=sameline, labelwidth=1cm}
+\VERT{style=nextline, labelwidth=1cm}
+\VERT{style=multiline, labelwidth=1cm}
+
+\END

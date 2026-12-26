@@ -1,0 +1,301 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+=== A. Etiqueta ===
+lista: label=\Alph *) -> igual (118.77pt)
+fila: label=\Alph *) -> igual (103.38pt)
+lista: ref=R\arabic * -> igual (118.77pt)
+fila: ref=R\arabic * -> igual (103.38pt)
+lista: start=5 -> igual (118.77pt)
+fila: start=5 -> igual (103.38pt)
+lista: start*=5 -> igual (118.77pt)
+fila: start*=5 -> igual (103.38pt)
+lista: widest=100 -> igual (118.77pt)
+fila: widest=100 -> igual (103.38pt)
+lista: labelwidth=1cm -> igual (118.77pt)
+fila: labelwidth=1cm -> igual (103.38pt)
+lista: labelsep=7pt -> igual (118.77pt)
+fila: labelsep=7pt -> igual (103.38pt)
+lista: align=right, labelwidth=1cm -> igual (118.77pt)
+fila: align=right, labelwidth=1cm -> igual (103.38pt)
+lista: align=center, labelwidth=1cm -> igual (118.77pt)
+fila: align=center, labelwidth=1cm -> igual (103.38pt)
+lista: font=\bfseries \Large  -> igual (118.77pt)
+fila: font=\bfseries \Large  -> igual (105.3264pt)
+lista: wrap-label=\fbox {##1} -> igual (118.77pt)
+fila: wrap-label=\fbox {##1} -> igual (105.94pt)
+lista: wrap-label*=\fbox {##1} -> igual (121.4pt)
+fila: wrap-label*=\fbox {##1} -> igual (108.56999pt)
+lista: item-sym*={+} -> igual (118.77pt)
+fila: item-sym*={+} -> igual (102.71pt)
+lista: item-pos*=9pt -> igual (118.77pt)
+fila: item-pos*=9pt -> igual (103.38pt)
+lista: mode-box -> igual (118.77pt)
+fila: mode-box -> igual (103.38pt)
+=== B. Espacios horizontales ===
+lista: list-offset=12pt -> igual (118.77pt)
+fila: list-offset=12pt -> igual (103.38pt)
+lista: list-indent=12pt -> igual (118.77pt)
+fila: list-indent=12pt -> igual (103.38pt)
+lista: itemindent=12pt -> igual (118.77pt)
+fila: itemindent=12pt -> igual (103.38pt)
+lista: rightmargin=12pt -> igual (118.77pt)
+fila: rightmargin=12pt -> igual (103.38pt)
+lista: listparindent=12pt -> igual (118.77pt)
+fila: listparindent=12pt -> igual (103.38pt)
+=== C. Espacios verticales ===
+lista: topsep=13pt -> igual (128.77pt)
+fila: topsep=13pt -> igual (113.38pt)
+lista: partopsep=13pt -> igual (140.77pt)
+fila: partopsep=13pt -> igual (103.38pt)
+lista: parsep=13pt -> igual (145.77pt)
+fila: parsep=13pt -> igual (112.38pt)
+lista: itemsep=13pt -> igual (136.77pt)
+fila: itemsep=13pt -> igual (121.38pt)
+lista: noitemsep -> igual (98.77pt)
+fila: noitemsep -> igual (91.38pt)
+lista: nosep -> igual (78.77pt)
+fila: nosep -> igual (75.38pt)
+lista: above=13pt -> igual (131.77pt)
+fila: above=13pt -> igual (116.38pt)
+lista: above*=13pt -> igual (131.77pt)
+fila: above*=13pt -> igual (116.38pt)
+lista: below=13pt -> igual (131.77pt)
+fila: below=13pt -> igual (116.38pt)
+lista: below*=13pt -> igual (131.77pt)
+fila: below*=13pt -> igual (116.38pt)
+lista: beginpenalty=33 -> igual (118.77pt)
+fila: beginpenalty=33 -> igual (103.38pt)
+lista: midpenalty=33 -> igual (118.77pt)
+fila: midpenalty=33 -> igual (103.38pt)
+lista: endpenalty=33 -> igual (118.77pt)
+fila: endpenalty=33 -> igual (103.38pt)
+lista: base-fix -> igual (118.77pt)
+=== D. Codigo ===
+lista: before={\itshape } -> igual (118.77pt)
+fila: before={\itshape } -> igual (103.38pt)
+lista: before*={\itshape } -> igual (118.77pt)
+fila: before*={\itshape } -> igual (103.38pt)
+lista: first={\itshape } -> igual (118.77pt)
+fila: first={\itshape } -> igual (103.38pt)
+lista: after={Fin} -> igual (122.77pt)
+fila: after={Fin} -> igual (107.38pt)
+=== E. Columnas y minipage ===
+lista: columns=2 -> igual (91.71pt)
+Underfull \hbox (badness 4805) in paragraph at lines ...
+[]\TU/lmr/m/n/10 Otro par-rafo que
+\hbox(7.05+1.94)x86.10878, glue set 3.6393, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\hbox(0.0+0.0)x0.0, direction TLT
+.\TU/lmr/m/n/10 O
+.\TU/lmr/m/n/10 t
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 p
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 r
+.\discretionary (penalty 50)
+..< \TU/lmr/m/n/10 -
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 f
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 q
+.\TU/lmr/m/n/10 u
+.\TU/lmr/m/n/10 e
+.\glue(\rightskip) 0.0
+Underfull \hbox (badness 4805) in paragraph at lines ...
+[]\TU/lmr/m/n/10 Otro par-rafo que
+\hbox(7.05+1.94)x86.10878, glue set 3.6393, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\hbox(0.0+0.0)x0.0, direction TLT
+.\TU/lmr/m/n/10 O
+.\TU/lmr/m/n/10 t
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 p
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 r
+.\discretionary (penalty 50)
+..< \TU/lmr/m/n/10 -
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 f
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 q
+.\TU/lmr/m/n/10 u
+.\TU/lmr/m/n/10 e
+.\glue(\rightskip) 0.0
+fila: columns=2 -> igual (98.71pt)
+lista: columns=2, columns-sep=20pt -> igual (91.71pt)
+fila: columns=2, columns-sep=20pt -> igual (98.71pt)
+Package enumext Warning: Missing '\miniright' on line ....
+(enumext)                The key 'mini-env' needs '\miniright'.
+Package enumext Warning: Missing '\miniright' on line ....
+(enumext)                The key 'mini-env' needs '\miniright'.
+lista: mini-env=50pt -> igual (118.66pt)
+fila: mini-env=50pt -> igual (103.27pt)
+Underfull \hbox (badness 3118) in paragraph at lines ...
+[]\TU/lmr/m/n/10 Otro par-rafo que ocupa
+\hbox(7.05+1.94)x118.88702, glue set 3.14857, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\hbox(0.0+0.0)x0.0, direction TLT
+.\TU/lmr/m/n/10 O
+.\TU/lmr/m/n/10 t
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 p
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 r
+.\discretionary (penalty 50)
+..< \TU/lmr/m/n/10 -
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 f
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 q
+.\TU/lmr/m/n/10 u
+.\TU/lmr/m/n/10 e
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 o
+.\kern0.28 (font)
+.\TU/lmr/m/n/10 c
+.\TU/lmr/m/n/10 u
+.\TU/lmr/m/n/10 p
+.\TU/lmr/m/n/10 a
+.\glue(\rightskip) 0.0
+Package enumext Warning: Missing '\miniright' on line ....
+(enumext)                The key 'mini-env' needs '\miniright'.
+Underfull \hbox (badness 3118) in paragraph at lines ...
+[]\TU/lmr/m/n/10 Otro par-rafo que ocupa
+\hbox(7.05+1.94)x118.88702, glue set 3.14857, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\hbox(0.0+0.0)x0.0, direction TLT
+.\TU/lmr/m/n/10 O
+.\TU/lmr/m/n/10 t
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 p
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 r
+.\discretionary (penalty 50)
+..< \TU/lmr/m/n/10 -
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 f
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 q
+.\TU/lmr/m/n/10 u
+.\TU/lmr/m/n/10 e
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 o
+.\kern0.28 (font)
+.\TU/lmr/m/n/10 c
+.\TU/lmr/m/n/10 u
+.\TU/lmr/m/n/10 p
+.\TU/lmr/m/n/10 a
+.\glue(\rightskip) 0.0
+Package enumext Warning: Missing '\miniright' on line ....
+(enumext)                The key 'mini-env' needs '\miniright'.
+lista: mini-env=50pt, mini-sep=20pt -> igual (118.66pt)
+Underfull \hbox (badness 3118) in paragraph at lines ...
+[]\TU/lmr/m/n/10 Otro par-rafo que ocupa
+\hbox(7.05+1.94)x118.88702, glue set 3.14857, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\hbox(0.0+0.0)x0.0, direction TLT
+.\TU/lmr/m/n/10 O
+.\TU/lmr/m/n/10 t
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 p
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 r
+.\discretionary (penalty 50)
+..< \TU/lmr/m/n/10 -
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 f
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 q
+.\TU/lmr/m/n/10 u
+.\TU/lmr/m/n/10 e
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 o
+.\kern0.28 (font)
+.\TU/lmr/m/n/10 c
+.\TU/lmr/m/n/10 u
+.\TU/lmr/m/n/10 p
+.\TU/lmr/m/n/10 a
+.\glue(\rightskip) 0.0
+Underfull \hbox (badness 3118) in paragraph at lines ...
+[]\TU/lmr/m/n/10 Otro par-rafo que ocupa
+\hbox(7.05+1.94)x118.88702, glue set 3.14857, direction TLT
+.\localpar
+..\localinterlinepenalty=0
+..\localbrokenpenalty=0
+..\localleftbox=null
+..\localrightbox=null
+.\hbox(0.0+0.0)x0.0, direction TLT
+.\TU/lmr/m/n/10 O
+.\TU/lmr/m/n/10 t
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 p
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 r
+.\discretionary (penalty 50)
+..< \TU/lmr/m/n/10 -
+.\TU/lmr/m/n/10 r
+.\TU/lmr/m/n/10 a
+.\TU/lmr/m/n/10 f
+.\TU/lmr/m/n/10 o
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 q
+.\TU/lmr/m/n/10 u
+.\TU/lmr/m/n/10 e
+.\glue(\spaceskip) 3.33 plus 1.665 minus 1.11
+.\TU/lmr/m/n/10 o
+.\kern0.28 (font)
+.\TU/lmr/m/n/10 c
+.\TU/lmr/m/n/10 u
+.\TU/lmr/m/n/10 p
+.\TU/lmr/m/n/10 a
+.\glue(\rightskip) 0.0
+fila: mini-env=50pt, mini-sep=20pt -> igual (103.27pt)
+fila: mini-env=50pt, mini-right={Der} -> igual (103.27pt)
+fila: mini-env=50pt, mini-right*={Der} -> igual (103.27pt)
+fila: item-break=true -> igual (106.77pt)
+=== F. Estilos (solo verticales) ===
+lista: style=sameline, labelwidth=1cm -> igual (118.77pt)
+lista: style=nextline, labelwidth=1cm -> igual (118.77pt)
+lista: style=multiline, labelwidth=1cm -> igual (118.77pt)

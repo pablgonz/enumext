@@ -1,0 +1,35 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+=== A. Entornos nuevos: debe ser 1:A 2:B 3:C ===
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line ....
+[1] vertical: 1:A 2:B 3:C
+[2] vertical con columns: 1:A 2:B 3:C
+[3] vertical con mini-env: 1:A 2:B 3:C
+[4] horizontal: 1:A 2:B 3:C
+[5] horizontal con item-break: 1:A 2:B 3:C
+[6] horizontal con mini-right: 1:A 2:B 3:C
+[7] horizontal, base description: 1:A 2:B 3:C
+[1
+]
+[8] horizontal con footnote[n]: 7:A 1:B 2:C
+=== B. inline ===
+[9] enumext: 1:A 2:B 3:C
+[10] entorno nuevo: 1:A 2:B 3:C
+[11] inline en un horizontal: 1:A 2:B 3:C
+=== C. Anidados ===
+[12] horizontal en enumext: 1:A 2:B 3:C
+[13] vertical en horizontal: 1:A 2:B 3:C
+[14] enumext con mini-env en horizontal: 1:A 2:B 3:C
+[15] horizontal en enumext con mini-env: 1:A 2:B 3:C
+=== D. Tambien en los entornos de siempre ===
+[2]
+[16] enumext* con mini-right: 1:A 2:B 3:C
+[17] enumext* en enumext con mini-env: 1:A 2:B 3:C
+[18] dos niveles con mini-env: 1:A 2:B 3:C
