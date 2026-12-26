@@ -101,6 +101,7 @@
 \TEST { [7]~bad~depth } { \newenumext [ depth = 0 ] { cero } }
 \TEST { [8]~counters~and~depth } { \newenumext [ depth = 2, counter = { a, b, c } ] { mal } }
 \TEST { [9]~invalid~level } { \setenumext [ puntos, 3 ] { label = x } }
+\TEST { [9a]~invalid~level~depth~4 } { \setenumext [ tareas, 5 ] { label = x } }
 \TEST { [10]~no~storage~keys } { \begin{tareas}[save-ans=x] \item a \end{tareas} }
 \ExplSyntaxOff
 

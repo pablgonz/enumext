@@ -17162,7 +17162,7 @@ all the worksheets are as follows:
   }
   {
     The~optional~argument~must~be~a~family~followed~by~the~levels~
-    1,~2,~3,~4~or~'*',~for~example~'print,1'.
+    #2,~for~example~'#3,1'.
   }
 \msg_new:nnnn { enumext } { unknown-key-family }
   {
@@ -17170,7 +17170,8 @@ all the worksheets are as follows:
   }
   {
     The~first~element~of~the~optional~argument~must~be~
-    'enumext',~'enumext*',~'keyans',~'keyans*'~or~'print'.
+    'enumext',~'enumext*',~'keyans',~'keyans*',~'print'~or~the~name~
+    of~an~environment~created~with~\iow_char:N\\newenumext.
   }
 %    \end{macrocode}
 % \end{macro}
@@ -17295,10 +17296,12 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_set_parse:n, \@@_set_parse_new:n, \@@_set_error:n}
+% \begin{macro}[int]{\@@_set_parse:n, \@@_set_parse_new:n, \@@_set_error:n,
+%                    \@@_set_error_new:n}
 %   Internal functions used by the |\setenumext| command. For the environments
 %   created by |\newenumext| (\S\ref{cmd:newenumext}) the levels can be any
-%   number from |1| to the \mykey{depth} of the environment.
+%   number from |1| to the \mykey{depth} of the environment, and the error
+%   message shows these levels and the name of the environment.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_set_parse:n
   {
@@ -17322,16 +17325,33 @@ all the worksheets are as follows:
       {
         \int_compare:nNnTF { \l_@@_setkey_tmpb_tl }
           > { \clist_count:c { c_@@_ \l_@@_setkey_tmpa_tl _suffix_clist } }
-          { \@@_set_error:n {#1} }
+          { \@@_set_error_new:n {#1} }
           {
             \seq_put_right:Ne \l_@@_setkey_tmpa_seq
               { \tl_trim_spaces:n {#1} }
           }
       }
-      { \@@_set_error:n {#1} }
+      { \@@_set_error_new:n {#1} }
   }
 \cs_new_protected:Nn \@@_set_error:n
-  { \msg_error:nnn { enumext } { invalid-level } {#1} }
+  {
+    \msg_error:nnnnn { enumext } { invalid-level }
+      {#1} { 1,~2,~3,~4~or~'*' } { print }
+  }
+\cs_new_protected:Nn \@@_set_error_new:n
+  {
+    \msg_error:nnnee { enumext } { invalid-level } {#1}
+      {
+        \int_case:nnF
+          { \clist_count:c { c_@@_ \l_@@_setkey_tmpa_tl _suffix_clist } }
+          { { 1 } { 1 } { 2 } { 1~or~2 } }
+          {
+            1~to~
+            \clist_count:c { c_@@_ \l_@@_setkey_tmpa_tl _suffix_clist }
+          }
+      }
+      { \l_@@_setkey_tmpa_tl }
+  }
 %    \end{macrocode}
 % \end{macro}
 %

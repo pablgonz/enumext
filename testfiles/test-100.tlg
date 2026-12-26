@@ -704,7 +704,7 @@ The environment 'enumext' does not have a key called 'clavefalsa' on level 1. Ch
 For immediate help type H <return>.
  ...                                              
 l. ...    \setenumext[familia,1]{label=x}
-The first element of the optional argument must be 'enumext', 'enumext*', 'keyans', 'keyans*' or 'print'.
+The first element of the optional argument must be 'enumext', 'enumext*', 'keyans', 'keyans*', 'print' or the name of an environment created with \newenumext.
 [G3]
 ! Package enumext Error: The key 'label' is already defined on line ....
 For immediate help type H <return>.

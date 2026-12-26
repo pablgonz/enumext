@@ -440,10 +440,19 @@ TEST 9: [9] invalid level
 For immediate help type H <return>.
  ...                                              
 l. ......\setenumext [ puntos, 3 ] { label = x } }
-The optional argument must be a family followed by the levels 1, 2, 3, 4 or '*', for example 'print,1'.
+The optional argument must be a family followed by the levels 1 or 2, for example 'puntos,1'.
 ============================================================
 ============================================================
-TEST 10: [10] no storage keys
+TEST 10: [9a] invalid level depth 4
+============================================================
+! Package enumext Error: The level '5' is not valid on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ......\setenumext [ tareas, 5 ] { label = x } }
+The optional argument must be a family followed by the levels 1 to 4, for example 'tareas,1'.
+============================================================
+============================================================
+TEST 11: [10] no storage keys
 ============================================================
 ! Package enumext Error: The key 'save-ans=x' is unknown by environment 'tareas' on level 1 and is being ignored on line ....
 For immediate help type H <return>.
