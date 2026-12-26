@@ -1,6 +1,6 @@
 ## enumext — Enumerate exercise sheets
 
-Release v2.8 \[2026-12-13\]
+Release v2.8 \[2026-12-26\]
 
 ## Description
 
