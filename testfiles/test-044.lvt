@@ -1,0 +1,120 @@
+%% test-044.lvt -- etiquetas mas anchas que labelwidth en los entornos horizontales
+%%
+%% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+%% para que enumext siga funcionando igual de bien después de cada cambio.
+%%
+%% Regresion:  l3build save test-044
+%%             l3build check test-044
+%%
+% Test de regresion de \item[etiqueta] en enumext*, keyans* y los entornos
+% horizontales de \newenumext: una etiqueta mas ancha que labelwidth empuja el
+% texto, como en enumext, y los items numerados no cambian.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\newenumext[horizontal=true]{tarea}
+\newenumext[horizontal=true, base=description]{desc}
+\begin{document}
+
+\newcommand\BOXTEST[2]
+  {%
+    \TEST{#1}
+      {%
+        \setbox0=\vbox{\hsize=250pt \parindent=0pt #2}%
+        \showbox0
+      }%
+  }
+
+% anskey* lee su cuerpo como argumento: sus casos van fuera de \BOXTEST.
+\newcommand\BOXBEGIN[1]
+  {%
+    \TYPE{=== #1 ===}%
+    \setbox0=\vbox\bgroup \hsize=250pt \parindent=0pt
+  }
+\newcommand\BOXEND{\egroup \showbox0 }
+
+\START
+
+\TYPE{=== A. enumext* y keyans* ===}
+
+\BOXTEST{[1] enumext*: etiqueta ancha, angosta y numerada}
+  {
+    \begin{enumext*}[columns=3]
+      \item[Etiqueta] uno \item[x] dos \item tres
+      \item*[$\star$] cuatro
+    \end{enumext*}
+  }
+
+\BOXTEST{[2] align=right y align=center}
+  {
+    \begin{enumext*}[columns=2, align=right]
+      \item[Etiqueta] uno \item dos
+    \end{enumext*}
+    \begin{enumext*}[columns=2, align=center]
+      \item[Etiqueta] uno \item dos
+    \end{enumext*}
+  }
+
+\BOXTEST{[3] font y wrap-label* cuentan en el ancho}
+  {
+    \begin{enumext*}[columns=2, font=\bfseries, wrap-label*={\fbox{#1}}]
+      \item[Etiqueta] uno \item dos
+    \end{enumext*}
+  }
+
+\BOXTEST{[4] el texto se corta en el ancho que queda}
+  {
+    \begin{enumext*}[columns=2]
+      \item[Etiqueta] uno dos tres cuatro cinco seis siete ocho nueve
+      \item dos
+    \end{enumext*}
+  }
+
+\BOXTEST{[5] item-break y una lista dentro del item}
+  {
+    \begin{enumext*}[columns=2, item-break=true]
+      \item(2)[Etiqueta] uno dos tres cuatro cinco seis siete ocho nueve diez
+        once doce trece
+      \item[Etiqueta]
+        \begin{enumext}
+          \item[Interna] uno \item dos
+        \end{enumext}
+      \item tres
+    \end{enumext*}
+  }
+
+\BOXTEST{[6] keyans*}
+  {
+    \begin{enumext}[save-ans=anc]
+      \item Pregunta.
+        \begin{keyans*}[columns=3]
+          \item[Etiqueta] uno \item* dos \item tres
+        \end{keyans*}
+    \end{enumext}
+    \printkeyans{anc}
+  }
+
+\BOXTEST{[7] numeros de dos cifras: no cambian}
+  {
+    \begin{enumext*}[columns=2, start=9]
+      \item uno \item dos
+    \end{enumext*}
+  }
+
+\TYPE{=== B. Entornos de \string\newenumext ===}
+
+\BOXTEST{[8] horizontal, con base enumerate y description}
+  {
+    \begin{tarea}[columns=2]
+      \item[Etiqueta] uno \item dos
+    \end{tarea}
+    \begin{desc}[columns=2]
+      \item[Etiqueta] uno \item[x] dos
+    \end{desc}
+  }
+
+\END

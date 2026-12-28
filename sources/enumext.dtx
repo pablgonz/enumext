@@ -4894,6 +4894,8 @@ all the worksheets are as follows:
 %   \item \myfile{test-042} and \myfile{test-043}: the answers stored by |\anskey| and
 %     \myenv*[no-index]{anskey*} outside the environments with their \mykey{save-ans} key,
 %     without tagging and with |tagging=on|;
+%   \item \myfile{test-044}: the labels wider than \mykey{labelwidth} in the
+%     \emph{horizontal} environments;
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -5017,6 +5019,9 @@ all the worksheets are as follows:
 %      \item Fixed |\printkeyans|, which used the values of the keys \mykey{inline},
 %        \mykey{itemjoin}, \mykey{itemjoin*}, \mykey{afterlabel} and \mykey{style} set with
 %        |\setenumext| for \myenv*[no-index]{enumext}.
+%      \item Fixed |\item|\myoarg{label} in \myenv*[no-index]{enumext*}, \myenv*[no-index]{keyans*}
+%        and the \emph{horizontal} environments created with |\newenumext|, where a
+%        \mymeta{label} wider than \mykey{labelwidth} overlapped the text.
 %    \end{itemize}
 %  \item [v2.9 (ctan), 2026-12-27]
 %    \begin{itemize}
@@ -17242,7 +17247,8 @@ all the worksheets are as follows:
 % \end{macro}
 %
 % \begin{macro}[int]{\@@_fake_make_label_vii:n, \@@_fake_label_content:nn,
-%                    \@@_label_extra_set:nn, \l_@@_label_extra_dim}
+%                    \@@_label_custom_set:, \@@_label_extra_set:nn,
+%                    \l_@@_label_custom_bool, \l_@@_label_extra_dim}
 %   The \myhlc|\@@_fake_make_label_vii:n| function will be in charge of
 %   handling the definition of |\item|. First it increments the counter
 %   \icounter[no-index]{enumXvii} for the enumerated items and activates support for
@@ -17268,11 +17274,13 @@ all the worksheets are as follows:
 % \end{important}
 %
 %    \begin{macrocode}
-\dim_new:N \l_@@_label_extra_dim
+\bool_new:N \l_@@_label_custom_bool
+\dim_new:N  \l_@@_label_extra_dim
 \cs_new_protected:Nn \@@_define_fake_make_label:n
   {
     \cs_new_protected_nopar:cpn { @@_fake_make_label_ #1 :n } ##1
       {
+        \@@_label_custom_set:
         \legacy_if:nT { @noitemarg }
           {
             \legacy_if_set_false:n { @noitemarg }
@@ -17309,7 +17317,8 @@ all the worksheets are as follows:
               }
             \tl_gclear:c { g_@@_item_symbol_aux_ #1 _tl }
           }
-        \@@_label_extra_set:nn {#1} {##1}
+        \@@_label_extra_set:nn {#1}
+          { \@@_fake_label_content:nn {#1} {##1} }
         \makebox
           [ \dim_eval:n
               {
@@ -17332,22 +17341,34 @@ all the worksheets are as follows:
 \@@_define_fake_make_label:n { vii }
 \@@_register_level_generator:nN { hs } \@@_define_fake_make_label:n
 %    \end{macrocode}
-%   In the environments created with the \mykey{base} |description| the label is
-%   usually wider than \mykey{labelwidth}. The function
-%   \myhlc|\@@_label_extra_set:nn| saves in \myhlc|\l_@@_label_extra_dim| what is
+%   The \mymeta{label} passed to |\item|\myoarg{label} can be wider than
+%   \mykey{labelwidth}. As in \myenv*[no-index]{enumext}, it pushes the text to the
+%   right instead of overlapping it. The function \myhlc|\@@_label_custom_set:| sets
+%   \myhlc|\l_@@_label_custom_bool| to true if |\item| has its own \mymeta{label}, before
+%   \myhlc|\if@noitemarg| is changed, and \myhlc|\@@_label_extra_set:nn|, which
+%   receives the code of the label in `|#2|', saves in \myhlc|\l_@@_label_extra_dim| what is
 %   missing, which is added to the box of the label and subtracted from the width of
-%   the \emph{\enquote{item content}}, so the label pushes the text to the right instead
-%   of overlapping it. In the rest of the environments it is always zero.
+%   the \emph{\enquote{item content}}. In the environments created with the
+%   \mykey{base} |description| it is done in every |\item|; in the rest it is zero
+%   for the numbered ones.
 %    \begin{macrocode}
+\cs_new_protected:Nn \@@_label_custom_set:
+  {
+    \legacy_if:nTF { @noitemarg }
+      { \bool_set_false:N \l_@@_label_custom_bool }
+      { \bool_set_true:N \l_@@_label_custom_bool }
+  }
 \cs_new_protected:Nn \@@_label_extra_set:nn
   {
     \dim_zero:N \l_@@_label_extra_dim
     \@@_if_base:nT { description }
+      { \bool_set_true:N \l_@@_label_custom_bool }
+    \bool_if:NT \l_@@_label_custom_bool
       {
         \hbox_set:Nn \l_@@_label_width_by_box
           {
             \IfDocumentMetadataT { \SuspendTagging { enumext } }
-            \@@_fake_label_content:nn {#1} {#2}
+            #2
           }
         \dim_set:Nn \l_@@_label_extra_dim
           {
@@ -18006,6 +18027,7 @@ all the worksheets are as follows:
   }
 \cs_new_protected_nopar:Nn \@@_fake_make_label_viii:n
   {
+    \@@_label_custom_set:
     \legacy_if:nT { @noitemarg }
       {
         \legacy_if_set_false:n { @noitemarg }
@@ -18025,7 +18047,14 @@ all the worksheets are as follows:
       {
         \@@_keyans_starred_item_star:
       }
-    \makebox[ \l_@@_labelwidth_viii_dim ][ \l_@@_align_label_viii_str ]
+    \@@_label_extra_set:nn { viii }
+      {
+        \tl_use:N \l_@@_label_font_style_viii_tl
+        \@@_keyans_wrapper_label_viii:n {#1}
+      }
+    \makebox
+      [ \dim_eval:n { \l_@@_labelwidth_viii_dim + \l_@@_label_extra_dim } ]
+      [ \l_@@_align_label_viii_str ]
       {
         \tl_use:N \l_@@_label_font_style_viii_tl
         \@@_keyans_wrapper_label_viii:n {#1}
