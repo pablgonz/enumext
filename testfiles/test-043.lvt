@@ -1,0 +1,71 @@
+% test-043.lvt -- estructura etiquetada de las respuestas fuera de los entornos
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-043
+%             l3build check test-043
+%
+% Test de regresion del etiquetado (tagged PDF) de las respuestas guardadas con la
+% llave save-ans de \anskey y anskey*. El log guarda el arbol de etiquetas
+% (\SHOWPDFTAGS). Los casos sin etiquetado estan en test-042.
+\input{regression-test}
+
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\usepackage{hyperref}
+\hypersetup
+  {
+    pdfdisplaydoctitle = true,
+    pdftitle           = {test-043: tagged answers outside the lists of enumext},
+  }
+\newtheorem{ej}{Exercise}[section]
+\begin{document}
+
+\setenumext{save-ref=true}
+
+\section{Stored answers}
+
+% Estructura: los teoremas no cambian; las respuestas no se imprimen.
+\begin{ej}
+  Question A. \anskey[save-ans=one]{Answer A}
+\end{ej}
+\begin{ej}
+  Question B.
+  \begin{anskey*}[save-ans=one]
+    Answer \verb|B|
+  \end{anskey*}
+\end{ej}
+
+The first one is \ref{one:1}.
+
+% Estructura: un LI por respuesta, con el numero del ejercicio en Lbl.
+\printkeyans{one}
+
+\printkeyans*{one}
+
+\section{Answers shown in the document}
+
+% Estructura: la marca y la respuesta dentro del teorema.
+\setenumext{show-ans=true}
+\begin{ej}
+  Question C. \anskey[save-ans=two]{Answer C}
+\end{ej}
+
+\START
+
+\SHOWPDFTAGS
+
+\OMIT
+
+\end{document}

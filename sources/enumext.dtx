@@ -601,7 +601,7 @@
                     pdfversion, pdfstandard, testphase, alt, mark-sep, wrap-ans*, mark-ans, beginpenalty,%
                     midpenalty, endpenalty, reset, resume, resume*, reset*, item-break, series, noitemsep,%
                     inline, itemjoin, afterlabel, style, base, depth, counter, align, horizontal,%
-                    solution, solution-sep},%
+                    solution, solution-sep, item-label},%
 % Reserved words 9 (values)
     keywordstyle  = [9]{\color{ltcmd_arg}},%
     keywords      = [9]{m, s, M, VIII, viii, v, E, t, l, A, XXIII, true, false, test, sample, above, below, ua-2,%
@@ -2887,6 +2887,8 @@ in that order.
 % nested inside each other. Only when this \mymeta{key} is \emph{\enquote{active}}
 % the |\anskey| command and the environments \myenv*[no-index]{anskey*},
 % \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and \myenv*[no-index]{keyanspic} are available.
+% The |\anskey| command and the \myenv*[no-index]{anskey*} environment can also be used outside
+% these environments (\S\ref{subsec:anskey-outer}).
 %
 % \iffalse
 %<*example>
@@ -3310,10 +3312,7 @@ in that order.
 %
 % The \myenv*[no-index]{anskey*} environment uses the same \mymeta{keys} as the
 % |\anskey| command next to the \mymeta{keys} \mykey{write-env}, \mykey{overwrite}
-% and \mykey{force-eol}. The environment is available for all levels of the
-% \myenv*[no-index]{enumext} environment and the \myenv*[no-index]{enumext*} environment, but
-% it is disabled for the \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
-% \myenv*[no-index]{keyanspic} environments.
+% and \mykey{force-eol}. The environment is available in the same places as the command.
 %
 % \keyexampcmd{write-env}{file.ext}{not used}[anskey*]
 %
@@ -3846,6 +3845,77 @@ in that order.
 % \printkeyans[columns=1]{choice}
 %
 % \printkeyans[solution=false]{choice}
+%
+% \subsection{Answers outside the environments}\label{subsec:anskey-outer}
+%
+% The |\anskey| command and the \myenv*[no-index]{anskey*} environment can \emph{\enquote{store}}
+% answers written outside the environments with the \mykey{save-ans} key, for example in the
+% environments created with |\newtheorem|, passing them the \mymarg{store name}.
+%
+% \keyexampcmd{save-ans}{store name}{not set}[anskey,anskey*]
+%
+% \emph{\enquote{Stores}} the \mymeta{content} in the \emph{sequence} and \emph{prop list}
+% \mymarg{store name}, which are created if they do not exist and can be the same ones used in
+% \myenv*[no-index]{enumext} or \myenv*[no-index]{enumext*}. The answer is
+% \emph{\enquote{stored}} with the number of the place where it is written, the same one that
+% |\label| would use there, so |\printkeyans| prints it with the number of the exercise
+% or the theorem. If there is no number, |\printkeyans| numbers it.
+%
+% \keyexampcmd{item-label}{label}{current number}[anskey,anskey*]
+%
+% Sets another \mymeta{label} for the answer.
+%
+% The commands |\printkeyans|, |\getkeyans| and |\foreachkeyans| work as usual, and the default
+% value of \mykey{labelwidth} in |\printkeyans| is increased to the width of the widest
+% \mymeta{label}. The \mykey{save-ref}, \mykey{show-ans}, \mykey{show-pos} and
+% \mykey{wrap-ans} keys can be set for these answers with |\setenumext|.
+%
+% These two keys do nothing and write a warning in the environments where the
+% \mykey{save-ans} key is active, and also \mykey[anskey,anskey*]{item-star},
+% \mykey[anskey,anskey*]{item-sym*} and \mykey[anskey,anskey*]{item-pos*} outside them. In the
+% environments created with |\newenumext|, and in \myenv*[no-index]{enumext} and
+% \myenv*[no-index]{enumext*} without the \mykey{save-ans} key, the answer takes the
+% \mymeta{label} of the |\item|.
+%
+% \begin{important}
+%  The \myenv*[no-index]{anskey*} environment cannot be used in environments that read their
+%  whole body as an argument, the |\anskey| command must be used in them.
+% \end{important}
+%
+% \subsubsection*{Example}
+%
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=single]
+\newtheorem{exercise}{Exercise}[section]
+
+\begin{exercise}
+  Calculate $2+3$. \anskey[save-ans=exercises]{$5$}
+\end{exercise}
+\begin{exercise}
+  Write the code that prints a backslash.
+  \begin{anskey*}[save-ans=exercises]
+    The command is \verb|\textbackslash|.
+  \end{anskey*}
+\end{exercise}
+
+\printkeyans[columns=1]{exercises}
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% \newtheorem{exercise}{Exercise}[section]
+% \begin{exercise}
+%   Calculate $2+3$. \anskey[save-ans=exercises]{$5$}
+% \end{exercise}
+% \begin{exercise}
+%   Write the code that prints a backslash.
+%   \anskey[save-ans=exercises]{The command is \texttt{\textbackslash textbackslash}.}
+% \end{exercise}
+%
+% \printkeyans[columns=1]{exercises}
 %
 % \subsection{Printing stored content}\label{subsec:printing}
 %
@@ -4821,6 +4891,9 @@ all the worksheets are as follows:
 %   \item \myfile{test-040} and \myfile{test-041}: the answers stored in the inline levels of
 %     \myenv*[no-index]{enumext}, without tagging and with |tagging=on|, and
 %     |\printkeyans| after setting the \mykey{inline} and \mykey{style} keys with |\setenumext|;
+%   \item \myfile{test-042} and \myfile{test-043}: the answers stored by |\anskey| and
+%     \myenv*[no-index]{anskey*} outside the environments with their \mykey{save-ans} key,
+%     without tagging and with |tagging=on|;
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -4938,6 +5011,9 @@ all the worksheets are as follows:
 %        solutions in |\printkeyans| and set their separation.
 %      \item |\anskey| and \myenv*[no-index]{anskey*} work in the levels of
 %        \myenv*[no-index]{enumext} with the \mykey{inline} key.
+%      \item New keys \mykey{save-ans} and \mykey{item-label} for |\anskey| and
+%        \myenv*[no-index]{anskey*}, to store answers outside the environments, for example in
+%        theorems and exercises.
 %      \item Fixed |\printkeyans|, which used the values of the keys \mykey{inline},
 %        \mykey{itemjoin}, \mykey{itemjoin*}, \mykey{afterlabel} and \mykey{style} set with
 %        |\setenumext| for \myenv*[no-index]{enumext}.
@@ -10535,7 +10611,7 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_storing_set:n, \@@_storing_exec:}
+% \begin{macro}[int]{\@@_storing_set:n, \@@_storing_exec:, \@@_storing_new:}
 %    The function \myhlc|\@@_storing_set:n| first passes the value of the
 %    \mykey[env]{save-ans} key to the variable \myhlc|\l_@@_store_name_tl|
 %    which contains the \mymarg{store name} of the \emph{sequence}
@@ -10579,13 +10655,17 @@ all the worksheets are as follows:
     \bool_set_true:N \l_@@_store_active_bool
     \bool_set_true:N \l_@@_check_answers_bool
     \tl_gset:NV \g_@@_store_name_tl \l_@@_store_name_tl
+    \@@_storing_new:
+  }
 %    \end{macrocode}
-%   The \emph{prop list} \myhlc|\g_@@_series_#1_prop| and the \emph{sequence} \myhlc|\g_@@_series_#1_seq|
+%   In the function \myhlc|\@@_storing_new:| the \emph{prop list} \myhlc|\g_@@_series_#1_prop| and the \emph{sequence} \myhlc|\g_@@_series_#1_seq|
 %   will be created globally to \emph{\enquote{store content}} in case
 %   they do not exist together with the integer variable
 %   \myhlc|\g_@@_series_#1_int| used by the keys
 %   \mykey[env]{resume} and \mykey[env]{resume*}.
 %    \begin{macrocode}
+\cs_new_protected:Nn \@@_storing_new:
+  {
     \prop_if_exist:cF { g_@@_ \l_@@_store_name_tl _prop }
       {
         \msg_info:nnV { enumext } { store-prop } \l_@@_store_name_tl
@@ -11489,6 +11569,17 @@ all the worksheets are as follows:
           }
       }
 %    \end{macrocode}
+%   If the answer is outside these environments
+%   (\S\ref{subsec:anskey-outer-code}) the reference is its own \mymeta{label}.
+%    \begin{macrocode}
+    \bool_if:NT \l_@@_store_outer_bool
+      {
+        \tl_set:Ne \l_@@_newlabel_arg_two_tl
+          {
+            \exp_not:N \exp_not:n { \exp_not:V \l_@@_store_outer_label_tl }
+          }
+      }
+%    \end{macrocode}
 %   Now the variable \myhlc|\l_@@_newlabel_arg_one_tl| is set, which
 %   contains \mymarg{store name \textnormal{\textcolor{red}{:}} position}.
 %    \begin{macrocode}
@@ -11607,6 +11698,10 @@ all the worksheets are as follows:
     \@@_in_keyans:TF
       { \@@_keyans_store_solution:n {#1} }
       {
+        \bool_if:NT \l_@@_store_outer_bool
+          {
+            \@@_store_outer_prepare:
+          }
         \bool_if:NT \l_@@_inline_active_bool
           {
             \unskip
@@ -11627,7 +11722,10 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_store_anskey_item:n
   {
-    \int_gincr:N \g_@@_item_anskey_int
+    \bool_if:NF \l_@@_store_outer_bool
+      {
+        \int_gincr:N \g_@@_item_anskey_int
+      }
     \@@_store_addto_prop:n {#1}
     \bool_if:NT \l_@@_store_ref_key_bool
       {
@@ -11662,6 +11760,17 @@ all the worksheets are as follows:
         \tl_put_right:Ne \l_@@_store_anskey_arg_tl
           {
             ( \exp_not:V \l_@@_store_item_join_int )
+          }
+      }
+%    \end{macrocode}
+%   If the answer is outside the environments and there is a \mymeta{label} for it, \myoarg{label}
+%   is added to \myhlc|\l_@@_store_anskey_arg_tl|.
+%    \begin{macrocode}
+    \tl_if_empty:NF \l_@@_store_outer_label_tl
+      {
+        \tl_put_right:Ne \l_@@_store_anskey_arg_tl
+          {
+            [ { \exp_not:V \l_@@_store_outer_label_tl } ]
           }
       }
 %    \end{macrocode}
@@ -11770,7 +11879,7 @@ all the worksheets are as follows:
 \cs_new_protected:Nn \@@_anskey_show_display:n
   {
     \par
-    \bool_if:NTF \l_@@_starred_bool
+    \bool_lazy_or:nnTF { \l_@@_starred_bool } { \l_@@_store_outer_bool }
       {
         \dim_compare:nNnT { \l_@@_mark_sym_sep_dim } = { \c_zero_dim }
           {
@@ -11830,6 +11939,176 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
+% \subsection{Answers outside the environments}\label{subsec:anskey-outer-code}
+%
+% The \mykey[anskey,anskey*]{save-ans} key of |\anskey| and \myenv*[no-index]{anskey*} allows
+% \emph{\enquote{storing}} an answer without the \mykey[env]{save-ans} key of the
+% environments, for example in a theorem or in an exercise. The answer goes to the same
+% \emph{sequence} and \emph{prop list}, but its |\item| takes the number of the place
+% where it is written instead of the one given by |\printkeyans|.
+%
+% \begin{variable}[int]{
+%   \l_@@_store_outer_bool,
+%   \l_@@_store_outer_label_tl,
+%   \l_@@_store_outer_widths_tl,
+%   \g_@@_store_outer_label_prop,
+% }
+%   The boolean \myhlc|\l_@@_store_outer_bool| is true while an answer is stored in this
+%   way, \myhlc|\l_@@_store_outer_label_tl| contains its \mymeta{label} and the \emph{prop
+%   list} \myhlc|\g_@@_store_outer_label_prop| saves the \mymeta{labels} of each
+%   \mymarg{store name}, used by |\printkeyans| to compute their width.
+%    \begin{macrocode}
+\bool_new:N \l_@@_store_outer_bool
+\tl_new:N   \l_@@_store_outer_label_tl
+\prop_new:N \g_@@_store_outer_label_prop
+\tl_new:N   \l_@@_store_outer_widths_tl
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}[int]{anskey-outer-ignored, anskey-outer-star}
+%   Messages used by the keys \mykey[anskey,anskey*]{save-ans} and
+%   \mykey[anskey,anskey*]{item-label}.
+%    \begin{macrocode}
+\msg_new:nnnn { enumext } { anskey-outer-ignored }
+  {
+    The~key~'#1'~does~nothing~here~\msg_line_context:.
+  }
+  {
+    The~keys~'save-ans'~and~'item-label'~are~for~the~answers~written~outside~
+    the~environments~with~the~key~'save-ans'.
+  }
+\msg_new:nnn { enumext } { anskey-outer-star }
+  {
+    The~keys~'item-star',~'item-sym*'~and~'item-pos*'~do~nothing~in~an~answer~
+    with~its~own~label~\msg_line_context:.
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_anskey_outer_start:nn, \@@_anskey_outer_set:n,
+%                    \@@_anskey_outer_label:n}
+%   The function \myhlc|\@@_anskey_outer_start:nn| receives the name of the command or
+%   environment in `|#1|' and its keys in `|#2|'. If the storage system is not
+%   active, it only executes the \mykey[anskey,anskey*]{save-ans} key, which is in the group
+%   |outer|, before checking where the command is running.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_anskey_outer_start:nn
+  {
+    \bool_lazy_or:nnF { \l_@@_store_active_bool } { \@@_in_keyans_p: }
+      {
+        \tl_if_novalue:nF {#2}
+          {
+            \keys_set_groups:nnn { enumext / #1 } { outer } {#2}
+          }
+      }
+  }
+%    \end{macrocode}
+%   The function \myhlc|\@@_anskey_outer_set:n| activates the storage system for this
+%   answer. By default its \mymeta{label} is the one that |\label| would use in the same place,
+%   saved in \myhlc|\@currentlabel|. When the rest of the keys are processed
+%   \myhlc|\l_@@_store_outer_bool| is already true and it does nothing.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_anskey_outer_set:n
+  {
+    \bool_if:NF \l_@@_store_outer_bool
+      {
+        \bool_lazy_or:nnTF { \l_@@_store_active_bool } { \@@_in_keyans_p: }
+          { \msg_warning:nnn { enumext } { anskey-outer-ignored } { save-ans } }
+          {
+            \tl_set:Ne \l_@@_store_name_tl {#1}
+            \tl_if_empty:NF \l_@@_store_name_tl
+              {
+                \bool_set_true:N \l_@@_store_outer_bool
+                \bool_set_true:N \l_@@_store_active_bool
+                \bool_set_true:N \l_@@_check_answers_bool
+                \bool_set_true:N \l_@@_item_number_bool
+                \bool_set_false:N \l_@@_starred_bool
+                \tl_set_eq:NN \l_@@_store_outer_label_tl \@currentlabel
+                \@@_storing_new:
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+%   The function \myhlc|\@@_anskey_outer_label:n| changes this \mymeta{label}.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_anskey_outer_label:n
+  {
+    \bool_if:NTF \l_@@_store_outer_bool
+      { \tl_set:Nn \l_@@_store_outer_label_tl {#1} }
+      { \msg_warning:nnn { enumext } { anskey-outer-ignored } { item-label } }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_store_outer_prepare:}
+%   The function \myhlc|\@@_store_outer_prepare:| removes the space before the command, since
+%   it is written in the middle of the text, and sets |\parindent| to zero and |\itemwidth|
+%   to the width of the line, for the default value of the \mykey[env]{wrap-ans} key. Then it saves the \mymeta{label} and
+%   ignores the keys for |\item*|, which does not accept one.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_store_outer_prepare:
+  {
+    \mode_if_horizontal:T { \unskip }
+    \dim_zero:N \parindent
+    \dim_set_eq:NN \itemwidth \linewidth
+    \tl_if_empty:NF \l_@@_store_outer_label_tl
+      {
+        \prop_get:NVNF \g_@@_store_outer_label_prop
+          \l_@@_store_name_tl \l_@@_store_outer_widths_tl
+          { \tl_clear:N \l_@@_store_outer_widths_tl }
+        \tl_put_right:Ne \l_@@_store_outer_widths_tl
+          { { \exp_not:V \l_@@_store_outer_label_tl } }
+        \prop_gput:NVV \g_@@_store_outer_label_prop
+          \l_@@_store_name_tl \l_@@_store_outer_widths_tl
+      }
+    \bool_lazy_any:nT
+      {
+        { \l_@@_store_item_star_bool }
+        { \bool_not_p:n { \tl_if_empty_p:N \l_@@_store_item_symbol_tl } }
+        {
+          \bool_not_p:n
+            {
+              \dim_compare_p:nNn
+                { \l_@@_store_item_symbol_sep_dim } = { \c_zero_dim }
+            }
+        }
+      }
+      {
+        \msg_warning:nn { enumext } { anskey-outer-star }
+        \bool_set_false:N \l_@@_store_item_star_bool
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_store_outer_labelwidth:nn}
+%   The function \myhlc|\@@_store_outer_labelwidth:nn| is executed by |\printkeyans| with the
+%   \mymarg{store name} in `|#1|' and |i| or |vii| in `|#2|'. If there are answers with
+%   their own \mymeta{label}, the default value of \mykey{labelwidth} is increased to the
+%   width of the widest one.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_store_outer_labelwidth:nn
+  {
+    \prop_get:NnNT \g_@@_store_outer_label_prop
+      {#1} \l_@@_store_outer_widths_tl
+      {
+        \tl_map_inline:Nn \l_@@_store_outer_widths_tl
+          {
+            \hbox_set:Nn \l_@@_label_width_by_box
+              { \tl_use:c { l_@@_label_font_style_ #2 _tl } ##1 }
+            \dim_set:cn { l_@@_labelwidth_ #2 _dim }
+              {
+                \dim_max:nn
+                  { \dim_use:c { l_@@_labelwidth_ #2 _dim } }
+                  { \box_wd:N \l_@@_label_width_by_box }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \subsection{The command \cs{anskey}}\label{cmd:anskey}
 %
 % Since \emph{\enquote{content}} is stored in a \myenv[no-index]{list} environment
@@ -11862,7 +12141,8 @@ all the worksheets are as follows:
     Wrong~place~for~command~'\c_backslash_str #1'~\msg_line_context:.
   }
   {
-    '\c_backslash_str #1'~works~in~the~environment~'#2'.
+    '\c_backslash_str #1'~works~in~the~environment~'#2'~with~the~key~
+    'save-ans'~or~with~this~key~in~its~optional~argument.
   }
 \msg_new:nnnn { enumext } { anskey-nested }
   {
@@ -11895,9 +12175,12 @@ all the worksheets are as follows:
 %
 % \subsubsection{Definition of keys for \cs[no-index]{anskey}}
 %
-% \begin{macro}[int]{break-col, item-join, item-star, item-sym*, item-pos*, unknown}
+% \begin{macro}[int]{break-col, item-join, item-star, item-sym*, item-pos*,
+%                    item-label, save-ans, unknown}
 %   First, the keys \mykey[anskey,anskey*]{break-col}, \mykey[anskey,anskey*]{item-join},
-%   \mykey[anskey,anskey*]{item-star}, \mykey[anskey,anskey*]{item-sym*} and \mykey[anskey,anskey*]{item-pos*} are added.
+%   \mykey[anskey,anskey*]{item-star}, \mykey[anskey,anskey*]{item-sym*} and \mykey[anskey,anskey*]{item-pos*} are added,
+%   and \mykey[anskey,anskey*]{item-label} and \mykey[anskey,anskey*]{save-ans} for the answers
+%   outside the environments (\S\ref{subsec:anskey-outer-code}).
 %    \begin{macrocode}
 \keys_define:nn { enumext / anskey }
   {
@@ -11913,6 +12196,11 @@ all the worksheets are as follows:
     item-sym* .value_required:n = true,
     item-pos* .dim_set:N = \l_@@_store_item_symbol_sep_dim,
     item-pos* .value_required:n = true,
+    item-label .code:n = { \@@_anskey_outer_label:n {#1} },
+    item-label .value_required:n = true,
+    save-ans  .code:n = { \@@_anskey_outer_set:n {#1} },
+    save-ans  .value_required:n = true,
+    save-ans  .groups:n = { outer },
     unknown   .code:n = { \@@_anskey_unknown:n {#1} },
   }
 %    \end{macrocode}
@@ -11998,14 +12286,15 @@ all the worksheets are as follows:
 % \end{macro}
 %
 % \begin{important}*
-%   The |\anskey| command will only be present when using the
+%   The |\anskey| command will only work when using the
 %   \mykey{save-ans} key in \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*}
-%   environments, otherwise it will return an error.
+%   environments or in its optional argument, otherwise it will return an error.
 % \end{important}
 %
 % \begin{macro}{\anskey}
 %   The command accepts an optional \myoarg{key \textnormal{\textcolor{gray}{=}} val} argument in `|#1|' and a
-%   mandatory \mymarg{content} in `|#2|'. The function \myhlc|\@@_anskey_safe_outer:| is called first to be
+%   mandatory \mymarg{content} in `|#2|'. The function \myhlc|\@@_anskey_outer_start:nn| looks for the
+%   \mykey[anskey,anskey*]{save-ans} key and \myhlc|\@@_anskey_safe_outer:| is called to be
 %   sure where the command is executed, then the state of the
 %   variable \myhlc|\l_@@_check_answers_bool| set by the key \mykey[env]{no-store} is checked;
 %   if it is true, \myhlc|\g_@@_item_anskey_int| is incremented for the internal
@@ -12017,8 +12306,9 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \NewDocumentCommand \anskey { o +m }
   {
-    \@@_anskey_safe_outer:
     \group_begin:
+      \@@_anskey_outer_start:nn { anskey } {#1}
+      \@@_anskey_safe_outer:
       \bool_if:NT \l_@@_check_answers_bool
         {
           \tl_if_novalue:nF {#1}
@@ -12153,7 +12443,7 @@ all the worksheets are as follows:
 % \subsubsection{Definition of keys for \env{anskey*}}
 %
 % \begin{macro}[int]{break-col, item-join, item-star, item-sym*, item-pos*,
-%                    force-eol, write-env, overwrite, unknown}
+%                    item-label, save-ans, force-eol, write-env, overwrite, unknown}
 %   First, the same keys from the |\anskey| command are added along with the
 %   \mykey[anskey,anskey*]{force-eol}, \mykey[anskey,anskey*]{write-env} and \mykey[anskey,anskey*]{overwrite}
 %   keys that were in the original implementation that used the
@@ -12173,6 +12463,11 @@ all the worksheets are as follows:
     item-sym* .value_required:n = true,
     item-pos* .dim_set:N = \l_@@_store_item_symbol_sep_dim,
     item-pos* .value_required:n = true,
+    item-label .code:n = { \@@_anskey_outer_label:n {#1} },
+    item-label .value_required:n = true,
+    save-ans  .code:n = { \@@_anskey_outer_set:n {#1} },
+    save-ans  .value_required:n = true,
+    save-ans  .groups:n = { outer },
     force-eol .bool_set:N = \l_@@_anskey_env_force_eol_bool,
     force-eol .initial:n = false,
     force-eol .default:n = true,
@@ -12332,7 +12627,8 @@ all the worksheets are as follows:
 %
 % \begin{macro}{anskey*}
 %   The environment accepts an optional \myoarg{key \textnormal{\textcolor{gray}{=}} val} argument in `|#1|' and a
-%   \texttt{c-type} argument in `|#2|'. First, the function \myhlc|\@@_anskey_env_safe_outer:| is called to make
+%   \texttt{c-type} argument in `|#2|'. First, \myhlc|\@@_anskey_outer_start:nn| looks for the
+%   \mykey[anskey,anskey*]{save-ans} key and the function \myhlc|\@@_anskey_env_safe_outer:| is called to make
 %   sure where the environment is running, then the state
 %   of the variable \myhlc|\l_@@_check_answers_bool| set by the key
 %   \mykey[env]{no-store} is checked. If it is true, it looks for \myoarg{key \textnormal{\textcolor{gray}{=}} val}
@@ -12342,6 +12638,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \NewDocumentEnvironment{anskey*}{ o c }
   {
+    \@@_anskey_outer_start:nn { anskey* } {#1}
     \@@_anskey_env_safe_outer:
     \bool_if:NT \l_@@_check_answers_bool
       {
@@ -18100,6 +18397,7 @@ all the worksheets are as follows:
                     \tl_use:N \l_@@_print_keyans_starred_tl
                     \bool_set_true:N \l_@@_base_line_fix_bool
                     \bool_set_true:N \l_@@_print_keyans_star_bool
+                    \@@_store_outer_labelwidth:nn {#3} { vii }
                     \begin{enumext*}[#2]
                       \seq_map_inline:cn { g_@@_ #3 _seq } {##1}
                     \end{enumext*}
@@ -18113,6 +18411,7 @@ all the worksheets are as follows:
 %   then map the \emph{sequence}.
 %    \begin{macrocode}
               {
+                \@@_store_outer_labelwidth:nn {#3} { i }
                 \begin{enumext}[#2]
                   \seq_map_inline:cn { g_@@_ #3 _seq } {##1}
                 \end{enumext}

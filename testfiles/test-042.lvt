@@ -1,0 +1,161 @@
+% test-042.lvt -- respuestas fuera de los entornos (sin etiquetado)
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-042
+%             l3build check test-042
+%
+% Test de regresion de las llaves save-ans e item-label de \anskey y anskey*:
+% guardan respuestas escritas fuera de los entornos con save-ans, con el numero
+% del lugar donde estan. Los casos con etiquetado estan en test-043.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\newtheorem{ej}{Ejercicio}[section]
+\newenumext{tarea}
+\makeatletter
+\newcommand\SinNumero{\let\@currentlabel\@empty}
+\makeatother
+\begin{document}
+
+\newcommand\BOXTEST[2]
+  {%
+    \TEST{#1}
+      {%
+        \setbox0=\vbox{\hsize=250pt \parindent=0pt #2}%
+        \showbox0
+      }%
+  }
+
+% anskey* lee su cuerpo como argumento: sus casos van fuera de \BOXTEST.
+\newcommand\BOXBEGIN[1]
+  {%
+    \TYPE{=== #1 ===}%
+    \setbox0=\vbox\bgroup \hsize=250pt \parindent=0pt
+  }
+\newcommand\BOXEND{\egroup \showbox0 }
+
+\START
+
+\TYPE{=== A. Guardar e imprimir ===}
+
+\BOXBEGIN{[1] \string\anskey\space y anskey* en entornos de \string\newtheorem}
+\setcounter{section}{2}
+\begin{ej}
+  Calcule. \anskey[save-ans=exa]{Uno}
+\end{ej}
+\begin{ej}
+  Escriba.
+  \begin{anskey*}[save-ans=exa]
+    Dos \verb|x_$|
+  \end{anskey*}
+  Mas texto.
+\end{ej}
+\printkeyans{exa}
+\printkeyans*{exa}
+\BOXEND
+
+\BOXTEST{[2] \string\getkeyans\space y \string\foreachkeyans}
+  {
+    \getkeyans{exa:2}.\par
+    \foreachkeyans{exa}
+  }
+
+\BOXTEST{[3] item-label, y el ancho de la etiqueta mas larga}
+  {
+    \begin{ej}
+      Calcule. \anskey[item-label={Extra 10}, save-ans=exa]{Tres}
+    \end{ej}
+    \printkeyans[columns=1]{exa}
+    \printkeyans*[columns=1]{exa}
+  }
+
+\BOXTEST{[4] el mismo almacenamiento que una lista, con su check-ans}
+  {
+    \begin{enumext}[save-ans=exa, check-ans=true]
+      \item Pregunta. \anskey{De la lista}
+    \end{enumext}
+    \printkeyans[columns=1]{exa}
+  }
+
+\BOXTEST{[5] sin numero, lo pone \string\printkeyans}
+  {
+    \SinNumero
+    Texto \anskey[save-ans=exb]{Uno} sigue \anskey[save-ans=exb]{Dos} y final.
+    \printkeyans{exb}
+  }
+
+\BOXTEST{[6] listas sin save-ans y entornos de \string\newenumext}
+  {
+    \begin{enumext}
+      \item A \anskey[save-ans=exc]{Uno}
+        \begin{enumext}
+          \item B \anskey[save-ans=exc]{Dos}
+        \end{enumext}
+    \end{enumext}
+    \begin{enumext*}[columns=2]
+      \item C \item D \anskey[save-ans=exc]{Tres}
+    \end{enumext*}
+    \begin{tarea}[inline]
+      \item E \anskey[save-ans=exc]{Cuatro} \item F
+    \end{tarea}
+    \printkeyans[columns=1]{exc}
+  }
+
+\BOXTEST{[7] item-join y break-col}
+  {
+    \begin{ej} A \anskey[save-ans=exd]{Uno} \end{ej}
+    \begin{ej} B \anskey[save-ans=exd, item-join=2]{Dos} \end{ej}
+    \printkeyans*[columns=3]{exd}
+    \begin{ej} C \anskey[save-ans=exe]{Uno} \end{ej}
+    \begin{ej} D \anskey[save-ans=exe, break-col]{Dos} \end{ej}
+    \printkeyans[columns=2]{exe}
+  }
+
+\TYPE{=== B. Mostrar las respuestas ===}
+
+\BOXTEST{[8] show-ans, show-pos y wrap-ans con \string\setenumext}
+  {
+    \linewidth=\hsize
+    \setenumext{show-ans=true}
+    \begin{ej} A \anskey[save-ans=exf]{Uno} sigue. \end{ej}
+    \setenumext{show-ans=false, show-pos=true, wrap-ans={\textbf{##1}}}
+    \begin{ej} B \anskey[save-ans=exf]{Dos} \end{ej}
+  }
+
+\TYPE{=== C. Mensajes ===}
+
+\BOXTEST{[9] las llaves no hacen nada dentro de los entornos con save-ans}
+  {
+    \begin{enumext}[save-ans=exg]
+      \item Pregunta A. \anskey[save-ans=exh]{Uno}
+      \item Pregunta B. \anskey[item-label=X]{Dos}
+      \item Pregunta C.
+        \begin{keyans}
+          \item* Correcta \anskey[save-ans=exh]{Solucion}
+        \end{keyans}
+    \end{enumext}
+    \printkeyans{exg}
+  }
+
+\BOXTEST{[10] item-star no se guarda}
+  {
+    \begin{ej} A \anskey[save-ans=exi, item-star]{Uno} \end{ej}
+    \printkeyans{exi}
+  }
+
+\BOXTEST{[11] errores: sin save-ans, save-ans vacia, llave desconocida, sin contenido}
+  {
+    \anskey{Uno}
+    \anskey[item-label=X]{Uno}
+    \anskey[save-ans={}]{Uno}
+    \anskey[save-ans=exj, otra]{Uno}
+    \anskey[save-ans=exj]{ }
+  }
+
+\END
