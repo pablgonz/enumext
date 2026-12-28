@@ -8,7 +8,8 @@
 %%
 % Test de regresion de \item[etiqueta] en enumext*, keyans* y los entornos
 % horizontales de \newenumext: una etiqueta mas ancha que labelwidth empuja el
-% texto, como en enumext, y los items numerados no cambian.
+% texto, como en enumext, y no gasta un numero aunque vaya despues de un item
+% numerado.
 \input{regression-test}
 
 \documentclass{article}
@@ -115,6 +116,30 @@
     \begin{desc}[columns=2]
       \item[Etiqueta] uno \item[x] dos
     \end{desc}
+  }
+
+\TYPE{=== C. Entre items numerados ===}
+
+\BOXTEST{[9] \string\item[...] despues de un item numerado no gasta un numero}
+  {
+    \begin{enumext*}[save-ans=num, check-ans=true, columns=3]
+      \item uno \anskey{1} \item[Etiqueta] dos \item tres \anskey{3}
+      \item* cuatro \anskey{4} \item[x] cinco \item seis \anskey{6}
+    \end{enumext*}
+    \begin{tarea}[columns=3]
+      \item uno \item[Etiqueta] dos \item tres
+    \end{tarea}
+  }
+
+\BOXTEST{[10] lo mismo en keyans*}
+  {
+    \begin{enumext}[save-ans=numb]
+      \item Pregunta.
+        \begin{keyans*}[columns=3]
+          \item uno \item[Etiqueta] dos \item* tres
+        \end{keyans*}
+    \end{enumext}
+    \printkeyans{numb}
   }
 
 \END

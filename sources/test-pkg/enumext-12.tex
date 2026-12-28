@@ -1,0 +1,138 @@
+% arara: lualatex: { branch: developer, draft: true }
+% arara: lualatex: { branch: developer, draft: true }
+% arara: lualatex: { branch: developer }
+% arara: clean: { extensions: [ aux, log, out] }
+% arara: move: { files: [ enumext-12-luamml-mathml.html ], target: 'enumext-12-mathml.html' }
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+\documentclass{article}
+\usepackage[top=2cm,bottom=2cm,left=3cm,right=3cm]{geometry}
+\usepackage{unicode-math,graphicx,hyperref,enumext}
+\hypersetup
+  {
+    colorlinks = true,
+    pdftitle   = {Test tagged PDF for enumext package},
+  }
+\newtheorem{exercise}{Exercise}[section]
+\newenumext{tasks}
+\setenumext{save-ref=true}
+\begin{document}
+
+\section{The solution of a question}
+
+\begin{enumext}[save-ans=choice, check-ans=true]
+  \item What is the value of $2+3\cdot 4$?
+    \begin{keyans}
+      \item $20$
+      \item* $14$ \anskey{First $3\cdot 4=12$, then $2+12=14$.}
+      \item $24$
+    \end{keyans}
+  \item Which command prints a backslash?
+    \begin{keyans*}[columns=2]
+      \item* \texttt{\textbackslash textbackslash}
+        \begin{anskey*}
+          The command is \verb|\textbackslash|.
+        \end{anskey*}
+      \item \texttt{\textbackslash backslash}
+    \end{keyans*}
+  \item Which image shows the letter A?
+    \begin{keyanspic}
+      \anspic*[first]{\includegraphics[scale=0.15, alt={An uppercase letter A}]{example-image-a}}
+      \anspic{\includegraphics[scale=0.15, alt={An uppercase letter B}]{example-image-b}}
+      \anskey{The other image shows the letter B.}
+    \end{keyanspic}
+  \item What is the value of $2^{3}$? \anskey{$8$}
+\end{enumext}
+
+The answers with their solutions:
+
+\printkeyans[columns=1]{choice}
+
+The solutions in their own paragraph:
+
+\printkeyans[columns=1, solution-sep={\par}]{choice}
+
+The answers without the solutions:
+
+\printkeyans*[columns=4, solution=false]{choice}
+
+\section{Answers in lists inside the paragraph}
+
+\begin{enumext}[save-ans=short, check-ans=true]
+  \item Calculate:
+    \begin{enumext}[inline, itemjoin={;~}]
+      \item $2+3$ \anskey{$5$}
+      \item $2\cdot 3$ \anskey{$6$}
+      \item $2^{3}$ \anskey{$8$}
+    \end{enumext}
+  \item Factor $3x+3y$. \anskey{$3(x+y)$}
+  \item Calculate:
+    \begin{enumext}[inline, save-key={nosep}]
+      \item $7-3$ \anskey{$4$}
+      \item $8:2$ \anskey{$4$}
+    \end{enumext}
+\end{enumext}
+
+The answers of the last question are printed as a display list:
+
+\printkeyans[columns=1]{short}
+
+\section{Answers outside the environments}
+
+\begin{exercise}
+  Calculate $2+3$. \anskey[save-ans=sheet]{$5$}
+\end{exercise}
+\begin{exercise}
+  Write the code that prints a backslash.
+  \begin{anskey*}[save-ans=sheet]
+    The command is \verb|\textbackslash|.
+  \end{anskey*}
+\end{exercise}
+\begin{exercise}
+  Calculate $2^{3}$. \anskey[save-ans=sheet, item-label={Extra}]{$8$}
+\end{exercise}
+\begin{tasks}
+  \item Calculate $2\cdot 3$. \anskey[save-ans=sheet]{$6$}
+\end{tasks}
+
+The answer to the exercise \ref{sheet:1} is \getkeyans{sheet:1}, and all the
+answers are:
+
+\printkeyans[columns=1]{sheet}
+
+\printkeyans*[columns=2]{sheet}
+
+\section{The answers in the document}
+
+\begin{enumext}[save-ans=shown, show-ans=true]
+  \item What is the value of $2+3\cdot 4$?
+    \begin{keyans}
+      \item $20$
+      \item* $14$ \anskey{First $3\cdot 4=12$, then $2+12=14$.}
+    \end{keyans}
+  \item Calculate:
+    \begin{enumext}[inline]
+      \item $2+3$ \anskey{$5$}
+      \item $2\cdot 3$ \anskey{$6$}
+    \end{enumext}
+\end{enumext}
+
+\setenumext{show-ans=true}
+\begin{exercise}
+  Calculate $2+3$. \anskey[save-ans=shown]{$5$}
+\end{exercise}
+
+\section{Wide labels in horizontal lists}
+
+\begin{enumext*}[columns=3]
+  \item[Something] First item.
+  \item Second item.
+  \item[Something longer] Third item.
+\end{enumext*}
+
+\end{document}

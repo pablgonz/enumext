@@ -4890,7 +4890,7 @@ TEST 1: Show PDF Tags
        <Lbl xmlns="http://iso.org/pdf2/ssn"
           id="ID.00871"
          >
-        <?MarkedContent page="7" ?>d)
+        <?MarkedContent page="7" ?>c)
        </Lbl>
        <LBody xmlns="http://iso.org/pdf2/ssn"
           id="ID.00872"

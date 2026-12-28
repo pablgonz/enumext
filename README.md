@@ -10,6 +10,14 @@ _tagging_ PDF for creating “simple exercise sheets” along with
 “multiple choice questions”, storing the “answers” to these in memory
 using <code>&langle;multicol&rangle;</code> package.
 
+- Vertical lists (`enumext`), horizontal lists (`enumext*`) and lists inside
+  the paragraph (key `inline`).
+- Multiple choice questions with text (`keyans`, `keyans*`) or images
+  (`keyanspic`), with an optional solution for each question.
+- Answers stored with `\anskey` and `anskey*` inside the lists or outside them,
+  for example in theorems and exercises, and printed with `\printkeyans`.
+- New environments with their own levels and counters (`\newenumext`).
+
 
 ## Requirements
 
@@ -91,7 +99,7 @@ conditions of the [LaTeX Project Public License](https://www.latex-project.org/l
 │   ├── samples
 │   │   └── enumext-exa-1.tex … enumext-exa-6.tex
 │   └── test-pkg
-│       └── enumext-01.tex … enumext-11.tex
+│       └── enumext-01.tex … enumext-12.tex
 └── testfiles
     └── test-001.lvt … test-100.lvt
 ```

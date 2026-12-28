@@ -1,19 +1,15 @@
-Release v2.9
-– New commands \newenumext and \provideenumext to create list environments
-  with their own levels and counters, based on enumerate, itemize or
-  description. They can be vertical, like enumext, or horizontal, like
-  enumext*.
-– New key inline to typeset a list inside the paragraph, with the keys
-  itemjoin, itemjoin* and afterlabel.
-– New key style to place the text after the label, with the values
-  standard, sameline, nextline and multiline.
-– \setenumext accepts series, resume with a series name and resume*, so all
-  the lists can continue the same series.
-– Fixed resume and resume* in nested lists, and an error in enumext*
-  nested in a list with the key series.
-– Fixed the footnotes in mini-right and in enumext* nested in a list with
-  mini-env, which stayed inside the minipage.
-– Fixed the centering of mini-right, the space below enumext* and keyans*,
-  and rows that could lose their last item because of rounding.
-– Tagged PDF: no space characters are added to the label by \item* and
-  mark-ans.
+Release v3.0
+– \anskey and anskey* now work in keyans, keyans* and keyanspic, where they
+  store the solution of the question. \printkeyans prints it next to the
+  correct option.
+– New keys solution and solution-sep to show or hide the solutions in
+  \printkeyans and set their separation.
+– \anskey and anskey* now work in the levels of enumext with the key inline.
+– New keys save-ans and item-label for \anskey and anskey* to store answers
+  outside the environments, for example in theorems and exercises, which
+  \printkeyans prints with their own number.
+– Fixed \printkeyans, which used the values of the keys inline, itemjoin,
+  itemjoin*, afterlabel and style set with \setenumext for enumext.
+– Fixed \item[label] in enumext*, keyans* and the horizontal environments
+  created with \newenumext, where a wide label overlapped the text and the
+  item increased the counter when it was written after a numbered one.

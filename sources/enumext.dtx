@@ -1878,8 +1878,10 @@
 %
 % \begin{important}*
 % The storage system does not work inside the environments created with
-% |\newenumext|: the answers are not stored there and the environments
-% \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and \myenv*[no-index]{keyanspic} give an error.
+% |\newenumext|: the environments \myenv*[no-index]{keyans},
+% \myenv*[no-index]{keyans*} and \myenv*[no-index]{keyanspic} give an error, and also |\anskey| and
+% \myenv*[no-index]{anskey*}, unless they have their own \mykey[anskey,anskey*]{save-ans} key
+% (\S\ref{subsec:anskey-outer}).
 % \end{important}
 %
 % \iffalse
@@ -3105,7 +3107,8 @@ in that order.
 % \mymeta{content} or \mymeta{body} is displayed and NOT the \emph{\enquote{stored
 % content}} in the \emph{sequence} and \emph{prop list} \mymarg{store
 % name} set by \mykey{save-ans} key. If this key is passed using
-% |\setenumext| it is necessary to use double `|{##1}|'.
+% |\setenumext| it is necessary to use double `|{##1}|'. In a level with the
+% \mykey{inline} key the default value is only |\fbox{#1}|.
 %
 % \subsubsection*{Keys for \texttt{keyans}, \texttt{keyans*} and \texttt{keyanspic}}
 %
@@ -4017,7 +4020,8 @@ in that order.
 % \emph{\enquote{first level}} of the environment in which the
 % \emph{\enquote{stored content}} of the \emph{sequence} \mymarg{store
 % name} will be printed, if the \emph{starred argument} `|*|' is used it will be
-% \myenv*[no-index]{enumext*} otherwise \myenv*[no-index]{enumext}.
+% \myenv*[no-index]{enumext*} otherwise \myenv*[no-index]{enumext}. The keys \mykey{solution}
+% and \mykey{solution-sep} (\S\ref{subsec:solution}) can also be passed in it.
 %
 % The default values for the \emph{\enquote{first level}} are the
 % same as the default values for the \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*}
@@ -4477,6 +4481,13 @@ all the worksheets are as follows:
 %   created with |\newenumext| using the three values of the key \mykey{base} and the
 %   keys \mykey{horizontal}, \mykey{style} and \mykey{inline}.
 %   \myattachfile{enumext-08}
+%
+% \item The file \myfile{enumext-12.tex} contains the tests for the solutions
+%   stored in \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
+%   \myenv*[no-index]{keyanspic}, the answers in lists with the \mykey{inline} key and the
+%   answers outside the environments, printed with the \mykey{solution} and
+%   \mykey{solution-sep} keys.
+%   \myattachfile{enumext-12}
 % \end{itemize}
 %
 % \section{Unordered and description lists}\label{sec:unordered-lists}
@@ -4894,8 +4905,8 @@ all the worksheets are as follows:
 %   \item \myfile{test-042} and \myfile{test-043}: the answers stored by |\anskey| and
 %     \myenv*[no-index]{anskey*} outside the environments with their \mykey{save-ans} key,
 %     without tagging and with |tagging=on|;
-%   \item \myfile{test-044}: the labels wider than \mykey{labelwidth} in the
-%     \emph{horizontal} environments;
+%   \item \myfile{test-044}: |\item|\myoarg{label} in the \emph{horizontal} environments,
+%     with labels wider than \mykey{labelwidth} and between numbered items;
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -5021,7 +5032,8 @@ all the worksheets are as follows:
 %        |\setenumext| for \myenv*[no-index]{enumext}.
 %      \item Fixed |\item|\myoarg{label} in \myenv*[no-index]{enumext*}, \myenv*[no-index]{keyans*}
 %        and the \emph{horizontal} environments created with |\newenumext|, where a
-%        \mymeta{label} wider than \mykey{labelwidth} overlapped the text.
+%        \mymeta{label} wider than \mykey{labelwidth} overlapped the text and the
+%        |\item| written after a numbered one increased the counter.
 %    \end{itemize}
 %  \item [v2.9 (ctan), 2026-12-27]
 %    \begin{itemize}
@@ -9730,7 +9742,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_resume_counter:
   {
-    \cs_set:Nn \@@_tmp:n
+    \cs_set_protected:Nn \@@_tmp:n
       {
         \bool_if:cT { l_@@_resume_count_ \@@_suffix:n {##1} _bool }
           {
@@ -10045,7 +10057,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_resume_integer_series:
   {
-    \cs_set:Nn \@@_tmp:n
+    \cs_set_protected:Nn \@@_tmp:n
       {
         \int_if_exist:cT { g_@@_series_ \l_@@_series_name_tl _
           \@@_suffix:n {##1} _int }
@@ -10107,7 +10119,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_resume_star:
   {
-    \cs_set:Nn \@@_tmp:n
+    \cs_set_protected:Nn \@@_tmp:n
       {
         \tl_if_empty:cTF { g_@@_resume_last_keys_ \@@_suffix:n {##1} _tl }
           {
@@ -10451,7 +10463,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_standard_reset_key_star:
   {
-    \cs_set:Nn \@@_tmp:n
+    \cs_set_protected:Nn \@@_tmp:n
       {
         \int_if_exist:cT { c@ @@_resume_ \@@_suffix:n {##1} _int }
           {
@@ -17153,7 +17165,8 @@ all the worksheets are as follows:
 %   argument `|[|', if present it will set the state of the variable
 %   \myhlc|\l_@@_wrap_label_vii_bool| equal to the state of the variable
 %   \myhlc|\l_@@_wrap_label_opt_vii_bool| handled by the key
-%   \mykey[env]{wrap-label*} and finally execute the \emph{non-enumerated}
+%   \mykey[env]{wrap-label*}, set the switch \myhlc|\if@noitemarg| to false, which can be
+%   true after a numbered |\item|, and finally execute the \emph{non-enumerated}
 %   version |\item|\myoarg{custom} by means of the function
 %   \myhlc|\@@_start_item_vii:w|; otherwise it sets the value of the
 %   variable \myhlc|\l_@@_wrap_label_vii_bool| handled by the
@@ -17171,6 +17184,7 @@ all the worksheets are as follows:
           {
             \bool_set_eq:cc
               { l_@@_wrap_label_ #2 _bool } { l_@@_wrap_label_opt_ #2 _bool }
+            \legacy_if_set_false:n { @noitemarg }
             \use:c { @@_start_item_ #2 :w }
           }
           {
