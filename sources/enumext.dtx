@@ -2771,8 +2771,9 @@
 %
 % \begin{important}*
 % The items of an inline list are part of the paragraph: only other inline lists
-% can be nested in them, |\item*| gives an error and the storage system does not
-% work inside them. Displayed equations cannot be used in them either, only
+% can be nested in them and |\item*| gives an error, so \myenv*[no-index]{keyans},
+% \myenv*[no-index]{keyans*} and \myenv*[no-index]{keyanspic} cannot be used in them.
+% Displayed equations cannot be used in them either, only
 % formulas that belong to the paragraph. In tagged \texttt{PDF} the list is placed between two
 % \texttt{text-block} structures of the paragraph and the separators are
 % artifacts.
@@ -2797,6 +2798,42 @@ in that order.
 %   \item spring \item summer \item autumn \item winter
 % \end{enumext}
 % in that order.
+%
+% The |\anskey| command and the \myenv*[no-index]{anskey*} environment (\S\ref{sec:storage-system})
+% also work in the inline levels of \myenv*[no-index]{enumext}. The keys of the level are
+% \emph{\enquote{stored}} with it, so |\printkeyans| prints these answers in the paragraph too;
+% use the \mykey{save-key} key to print them as a display list, for example
+% \mykey{save-key}|={nosep}|. With the \mykey{show-ans} or \mykey{show-pos} keys the
+% \emph{\enquote{mark}} and the answer are shown after the text of the item, and the keys of
+% |\anskey| that modify |\item| do nothing and write a warning.
+%
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=single]
+\begin{enumext}[save-ans=short,nosep]
+  \item Calculate:
+    \begin{enumext}[inline,itemjoin={;~}]
+      \item $2+3$ \anskey{$5$} \item $2\cdot 3$ \anskey{$6$} \item $2^{3}$ \anskey{$8$}
+    \end{enumext}
+  \item Factor $3x+3y$. \anskey{$3(x+y)$}
+\end{enumext}
+
+\printkeyans{short}
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% \begin{enumext}[save-ans=short,nosep]
+%   \item Calculate:
+%     \begin{enumext}[inline,itemjoin={;~}]
+%       \item $2+3$ \anskey{$5$} \item $2\cdot 3$ \anskey{$6$} \item $2^{3}$ \anskey{$8$}
+%     \end{enumext}
+%   \item Factor $3x+3y$. \anskey{$3(x+y)$}
+% \end{enumext}
+%
+% \printkeyans{short}
 %
 % \subsection{Key for the style of the labels}\label{subsec:keys-style}
 %
@@ -4781,6 +4818,9 @@ all the worksheets are as follows:
 %   \item \myfile{test-038} and \myfile{test-039}: the solutions stored by |\anskey| and
 %     \myenv*[no-index]{anskey*} in \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
 %     \myenv*[no-index]{keyanspic}, without tagging and with |tagging=on|;
+%   \item \myfile{test-040} and \myfile{test-041}: the answers stored in the inline levels of
+%     \myenv*[no-index]{enumext}, without tagging and with |tagging=on|, and
+%     |\printkeyans| after setting the \mykey{inline} and \mykey{style} keys with |\setenumext|;
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -4896,6 +4936,11 @@ all the worksheets are as follows:
 %        solution of the question.
 %      \item New keys \mykey{solution} and \mykey{solution-sep} to show or hide the
 %        solutions in |\printkeyans| and set their separation.
+%      \item |\anskey| and \myenv*[no-index]{anskey*} work in the levels of
+%        \myenv*[no-index]{enumext} with the \mykey{inline} key.
+%      \item Fixed |\printkeyans|, which used the values of the keys \mykey{inline},
+%        \mykey{itemjoin}, \mykey{itemjoin*}, \mykey{afterlabel} and \mykey{style} set with
+%        |\setenumext| for \myenv*[no-index]{enumext}.
 %    \end{itemize}
 %  \item [v2.9 (ctan), 2026-12-27]
 %    \begin{itemize}
@@ -10985,11 +11030,7 @@ all the worksheets are as follows:
             { mark-pos } { left,~right,~center } { \exp_not:n {##1} },
 
         wrap-ans  .cs_set_protected:Np = \@@_anskey_wrapper:n ##1,
-        wrap-ans  .initial:n =
-                    {
-                      \fbox{\parbox[t]{\dimeval{\itemwidth -2\fboxsep
-                        -2\fboxrule}}{##1}}
-                    },
+        wrap-ans  .initial:n = { \@@_anskey_default_wrapper:n {##1} },
         wrap-ans  .value_required:n = true,
         mark-ans* .code:n =
           {
@@ -11485,7 +11526,8 @@ all the worksheets are as follows:
 %
 % \subsubsection{Definition of error messages}
 %
-% \begin{macro}[int]{anskey-unnumber-item, anskey-empty-arg, anskey-math-mode}
+% \begin{macro}[int]{anskey-unnumber-item, anskey-empty-arg, anskey-math-mode,
+%                    anskey-item-keys}
 % Messages used by |\anskey| and \myenv*[no-index]{anskey*}.
 %    \begin{macrocode}
 \msg_new:nnnn { enumext } { anskey-unnumber-item }
@@ -11509,23 +11551,69 @@ all the worksheets are as follows:
   {
     Leave~math~mode~before~using~'#1'.
   }
+\msg_new:nnn { enumext } { anskey-item-keys }
+  {
+    The~keys~for~'\token_to_str:N \item'~do~nothing~in~#1~\msg_line_context:.
+  }
 %    \end{macrocode}
 % \end{macro}
 %
 % \subsubsection{Internal functions common to \cs[no-index]{anskey} and \env{anskey*}}
+%
+% \begin{macro}[int]{\@@_anskey_item_keys:n}
+%   The function \myhlc|\@@_anskey_item_keys:n| writes a warning if any of the
+%   keys \mykey[anskey,anskey*]{break-col}, \mykey[anskey,anskey*]{item-join},
+%   \mykey[anskey,anskey*]{item-star}, \mykey[anskey,anskey*]{item-sym*} or
+%   \mykey[anskey,anskey*]{item-pos*} is used where they cannot modify |\item|, and
+%   ignores the ones that change it. The place is passed in `|#1|'.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_anskey_item_keys:n
+  {
+    \bool_lazy_any:nT
+      {
+        { \l_@@_store_columns_break_bool }
+        { \l_@@_store_item_star_bool }
+        { \int_compare_p:nNn { \l_@@_store_item_join_int } > { 0 } }
+        { \bool_not_p:n { \tl_if_empty_p:N \l_@@_store_item_symbol_tl } }
+        {
+          \bool_not_p:n
+            {
+              \dim_compare_p:nNn
+                { \l_@@_store_item_symbol_sep_dim } = { \c_zero_dim }
+            }
+        }
+      }
+      {
+        \msg_warning:nnn { enumext } { anskey-item-keys } {#1}
+        \bool_set_false:N \l_@@_store_columns_break_bool
+        \bool_set_false:N \l_@@_store_item_star_bool
+        \int_zero:N \l_@@_store_item_join_int
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
 %
 % \begin{macro}[int]{\@@_store_anskey_arg:n, \@@_store_anskey_arg:e,
 %                    \@@_store_anskey_item:n}
 %   The internal function \myhlc|\@@_store_anskey_arg:n| checks where the command
 %   is running. Inside \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
 %   \myenv*[no-index]{keyanspic} the \mymarg{argument} is the solution of the question
-%   (\S\ref{subsubsec:keyans-solution}), otherwise it is a new answer.
+%   (\S\ref{subsubsec:keyans-solution}), otherwise it is a new answer. In a list with
+%   the \mykey{inline} key the space before the command is removed, so that it does not
+%   leave two spaces in the paragraph, and the keys for |\item| are ignored.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_store_anskey_arg:n
   {
     \@@_in_keyans:TF
       { \@@_keyans_store_solution:n {#1} }
-      { \@@_store_anskey_item:n {#1} }
+      {
+        \bool_if:NT \l_@@_inline_active_bool
+          {
+            \unskip
+            \@@_anskey_item_keys:n { a~list~with~the~key~'inline' }
+          }
+        \@@_store_anskey_item:n {#1}
+      }
   }
 \cs_generate_variant:Nn \@@_store_anskey_arg:n { e }
 %    \end{macrocode}
@@ -11618,7 +11706,7 @@ all the worksheets are as follows:
       {
         \tl_put_right:Ne \l_@@_store_anskey_arg_tl
           {
-            \hfill \exp_not:N \hyperlink
+            \exp_not:N \@@_anskey_ref_fill: \exp_not:N \hyperlink
               { \exp_not:V \l_@@_newlabel_arg_one_tl }
               { \exp_not:V \l_@@_mark_ref_sym_tl }
           }
@@ -11628,12 +11716,58 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_anskey_show_wrap_arg:n}
+% \begin{macro}[int]{\@@_anskey_default_wrapper:n}
+%   The function \myhlc|\@@_anskey_default_wrapper:n| is the default value of the
+%   \mykey[env]{wrap-ans} key: a box with the width of the item, or with the width of
+%   the content in a list with the \mykey{inline} key.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_anskey_default_wrapper:n
+  {
+    \bool_if:NTF \l_@@_inline_active_bool
+      { \fbox{#1} }
+      {
+        \fbox{\parbox[t]{\dimeval{\itemwidth -2\fboxsep -2\fboxrule}}{#1}}
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_anskey_show_inline:n, \@@_anskey_ref_fill:}
+%   In a list with the \mykey{inline} key there is no margin for the
+%   \emph{\enquote{mark}}, so \myhlc|\@@_anskey_show_inline:n| places it before the
+%   \mymarg{argument}, in the same paragraph.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_anskey_show_inline:n
+  {
+    \space
+    \tl_use:N \l_@@_mark_answer_sym_tl
+    \nobreakspace
+    \@@_anskey_wrapper:n {#1}
+  }
+%    \end{macrocode}
+%   The function \myhlc|\@@_anskey_ref_fill:| is stored in the \emph{sequence} before
+%   the \emph{\enquote{symbol}} of the \mykey[env]{mark-ref} key. It moves the symbol to
+%   the right margin, except in a list with the \mykey{inline} key.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_anskey_ref_fill:
+  {
+    \bool_if:NTF \l_@@_inline_active_bool { \nobreakspace } { \hfill }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_anskey_show_wrap_arg:n, \@@_anskey_show_display:n}
 %   The function \myhlc|\@@_anskey_show_wrap_arg:n| \emph{\enquote{wraps}}
 %   the \mymarg{argument} passed to |\anskey| and the \mymeta{body}
 %   for \myenv*[no-index]{anskey*} when using the \mykey[env]{wrap-ans} and \mykey[env]{mark-sep} keys.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_anskey_show_wrap_arg:n
+  {
+    \bool_if:NTF \l_@@_inline_active_bool
+      { \@@_anskey_show_inline:n {#1} }
+      { \@@_anskey_show_display:n {#1} }
+  }
+\cs_new_protected:Nn \@@_anskey_show_display:n
   {
     \par
     \bool_if:NTF \l_@@_starred_bool
@@ -12501,7 +12635,7 @@ all the worksheets are as follows:
       {
         \tl_put_right:Ne \l_@@_store_current_label_tl
           {
-            \hfill \exp_not:N \hyperlink
+            \exp_not:N \@@_anskey_ref_fill: \exp_not:N \hyperlink
               {
                 \exp_not:V \l_@@_newlabel_arg_one_tl
               }
@@ -12527,21 +12661,6 @@ all the worksheets are as follows:
 % function that prints it. In this way the solution can be written before or
 % after the correct option, and the \emph{prop list}, |\getkeyans| and
 % the \mykey{check-ans} key are not affected.
-%
-% \begin{macro}[int]{keyans-solution-keys}
-% Message used when |\anskey| or \myenv*[no-index]{anskey*} receive keys
-% for |\item| inside these environments.
-%    \begin{macrocode}
-\msg_new:nnnn { enumext } { keyans-solution-keys }
-  {
-    The~keys~for~'\token_to_str:N \item'~do~nothing~in~the~solution~of~
-    a~question~\msg_line_context:.
-  }
-  {
-    The~solution~is~printed~next~to~the~label~stored~by~the~environment.
-  }
-%    \end{macrocode}
-% \end{macro}
 %
 % \begin{macro}[int]{\@@_keyans_solution_name:, \@@_keyans_remove_solution:}
 %   The function \myhlc|\@@_keyans_solution_name:| returns \mymeta{store name
@@ -12574,31 +12693,7 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{\@@_keyans_solution_keys:, \@@_keyans_store_solution:n}
-%   The function \myhlc|\@@_keyans_solution_keys:| writes a warning if any of the
-%   keys \mykey[anskey,anskey*]{break-col}, \mykey[anskey,anskey*]{item-join},
-%   \mykey[anskey,anskey*]{item-star}, \mykey[anskey,anskey*]{item-sym*} or
-%   \mykey[anskey,anskey*]{item-pos*} is used, since here there is no |\item| to modify.
-%    \begin{macrocode}
-\cs_new_protected:Nn \@@_keyans_solution_keys:
-  {
-    \bool_lazy_any:nT
-      {
-        { \l_@@_store_columns_break_bool }
-        { \l_@@_store_item_star_bool }
-        { \int_compare_p:nNn { \l_@@_store_item_join_int } > { 0 } }
-        { \bool_not_p:n { \tl_if_empty_p:N \l_@@_store_item_symbol_tl } }
-        {
-          \bool_not_p:n
-            {
-              \dim_compare_p:nNn
-                { \l_@@_store_item_symbol_sep_dim } = { \c_zero_dim }
-            }
-        }
-      }
-      { \msg_warning:nn { enumext } { keyans-solution-keys } }
-  }
-%    \end{macrocode}
+% \begin{macro}[int]{\@@_keyans_store_solution:n}
 %   The function \myhlc|\@@_keyans_store_solution:n| saves the solution. If the question
 %   already has one, the new one is added after it with the separation set by
 %   the \mykey[env]{solution-sep} key. It does nothing without a \emph{store name},
@@ -12610,7 +12705,7 @@ all the worksheets are as follows:
     \bool_lazy_or:nnF
       { \l_@@_anspic_measure_bool } { \tl_if_empty_p:N \l_@@_store_name_tl }
       {
-        \@@_keyans_solution_keys:
+        \@@_anskey_item_keys:n { the~solution~of~a~question }
         \prop_get:NeNTF \g_@@_keyans_solution_prop
           { \@@_keyans_solution_name: } \l_@@_keyans_solution_tl
           {
@@ -14102,8 +14197,10 @@ all the worksheets are as follows:
 %
 % \begin{macro}[int]{\@@_inline_begin:, \@@_inline_end:, \@@_inline_item:n,
 %                    \@@_inline_close:, \@@_inline_flush:n, \@@_inline_artifact:n}
-%   The engine for the \mykey{inline} key. The storage system is disabled inside
-%   the list, as in the environments created with |\newenumext|. The functions
+%   The engine for the \mykey{inline} key. As in the other lists, the structure of an
+%   inner level of \myenv*[no-index]{enumext} is stored when the \mykey[env]{save-ans} key is
+%   active and its numbered items count for the \mykey[env]{check-ans} key; nothing
+%   is stored in the environments created with |\newenumext|. The functions
 %   \myhlc|\@@_inline_struct_begin:n|, \myhlc|\@@_inline_mc_begin:n| and the
 %   others are the functions of \mypkg[no-index]{tagpdf} when |\DocumentMetadata|
 %   is used and do nothing otherwise. The content of each item is a |text-block|
@@ -14162,9 +14259,8 @@ all the worksheets are as follows:
 \cs_new_protected:Nn \@@_inline_begin:
   {
     \bool_set_true:N \l_@@_inline_active_bool
-    \bool_set_false:N \l_@@_check_answers_bool
-    \bool_set_false:N \l_@@_store_active_bool
-    \tl_clear:N \l_@@_store_name_tl
+    \@@_check_ans_active:
+    \@@_start_store_level:
     \@@_counter_set:vn { l_@@_counter_ \@@_level: _tl }
       { \int_eval:n { \int_use:c { l_@@_start_ \@@_level: _int } - 1 } }
     \@@_standard_ref:
@@ -14208,7 +14304,14 @@ all the worksheets are as follows:
     \bool_set_eq:NN \l_@@_inline_prev_bool \l_@@_inline_had_bool
     \bool_set_true:N \l_@@_inline_had_bool
     \tl_if_novalue:nT {#1}
-      { \@@_counter_refstep:v { l_@@_counter_ \@@_level: _tl } }
+      {
+        \@@_counter_refstep:v { l_@@_counter_ \@@_level: _tl }
+        \bool_if:NT \l_@@_check_answers_bool
+          {
+            \int_gincr:N \g_@@_item_number_int
+            \bool_set_true:N \l_@@_item_number_bool
+          }
+      }
     \hbox_set:Nw \l_@@_inline_cur_box
       \bool_set_true:N \l_@@_inline_open_bool
       \@@_inline_struct_begin:n { tag = LI }
@@ -14254,8 +14357,13 @@ all the worksheets are as follows:
     \@@_inline_struct_end:
     \@@_inline_struct_begin:n { tag = text-block }
     \@@_inline_mc_begin_pop:n { }
+    \@@_stop_store_level:
+    \@@_check_ans_key_hook:
     \bool_set_false:N \l_@@_standard_bool
-    \@@_standard_save_counter:
+    \bool_if:NF \l_@@_print_keyans_cmd_bool
+      {
+        \@@_standard_save_counter:
+      }
   }
 \prg_generate_conditional_variant:Nnn \clist_if_in:Nn { Ne } { T }
 %    \end{macrocode}
@@ -17745,7 +17853,9 @@ all the worksheets are as follows:
     {itemsep}{skip}, {columns}{int}, {start}{int}, {beginparpenalty}{int},
     {itempenalty}{int}, {endparpenalty}{int}, {label_fill_left}{tl},
     {label_fill_right}{tl}, {align_label_pos}{str}, {label_font_style}{tl},
-    {after_list_args}{tl}, {wrap_label_opt}{bool}, {item_break}{bool}
+    {after_list_args}{tl}, {wrap_label_opt}{bool}, {item_break}{bool},
+    {inline}{bool}, {itemjoin}{tl}, {itemjoin_last}{tl}, {afterlabel}{tl},
+    {label_style}{tl}
   }
 %    \end{macrocode}
 % \end{variable}

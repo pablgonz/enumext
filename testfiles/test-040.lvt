@@ -1,0 +1,183 @@
+% test-040.lvt -- respuestas en los niveles en linea (sin etiquetado)
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-040
+%             l3build check test-040
+%
+% Test de regresion de \anskey y anskey* en los niveles de enumext con la clave
+% inline: las respuestas se guardan con la estructura del nivel, \printkeyans las
+% imprime en el parrafo y los items cuentan para check-ans. Tambien revisa que
+% inline, itemjoin, afterlabel y style, puestas con \setenumext, no cambien lo que
+% imprime \printkeyans. Los casos con etiquetado estan en test-041.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\begin{document}
+
+\newcommand\BOXTEST[2]
+  {%
+    \TEST{#1}
+      {%
+        \setbox0=\vbox{\hsize=250pt \parindent=0pt #2}%
+        \showbox0
+      }%
+  }
+
+% anskey* lee su cuerpo como argumento: sus casos van fuera de \BOXTEST.
+\newcommand\BOXBEGIN[1]
+  {%
+    \TYPE{=== #1 ===}%
+    \setbox0=\vbox\bgroup \hsize=250pt \parindent=0pt
+  }
+\newcommand\BOXEND{\egroup \showbox0 }
+
+\START
+
+\TYPE{=== A. Guardar e imprimir ===}
+
+\BOXTEST{[1] segundo nivel en linea, con sus separadores}
+  {
+    \begin{enumext}[save-ans=ina, check-ans=true]
+      \item Pregunta A.
+        \begin{enumext}[inline, itemjoin={;~}, itemjoin*={~y~}]
+          \item uno \anskey{Uno}
+          \item dos \anskey{Dos}
+          \item tres \anskey{Tres}
+        \end{enumext}
+      \item Pregunta B. \anskey{Respuesta B}
+    \end{enumext}
+    \printkeyans{ina}
+  }
+
+\BOXTEST{[2] \string\getkeyans, \string\foreachkeyans\space y \string\printkeyans*}
+  {
+    \getkeyans{ina:2}.\par
+    \foreachkeyans{ina}
+    \printkeyans*{ina}
+  }
+
+\BOXTEST{[3] primer nivel en linea}
+  {
+    Texto
+    \begin{enumext}[save-ans=inb, check-ans=true, inline]
+      \item uno \anskey{Uno}
+      \item dos \anskey{Dos}
+    \end{enumext}
+    y final.
+
+    \printkeyans{inb}
+  }
+
+\BOXTEST{[4] niveles en linea anidados, y save-key para imprimir en vertical}
+  {
+    \begin{enumext}[save-ans=inc, check-ans=true]
+      \item Pregunta A.
+        \begin{enumext}[inline]
+          \item uno
+            \begin{enumext}[inline]
+              \item a \anskey{Uno a}
+              \item b \anskey{Uno b}
+            \end{enumext}
+          \item dos \anskey{Dos}
+        \end{enumext}
+      \item Pregunta B.
+        \begin{enumext}[inline, save-key={nosep}]
+          \item uno \anskey{Uno}
+          \item dos \anskey{Dos}
+        \end{enumext}
+    \end{enumext}
+    \printkeyans{inc}
+  }
+
+\BOXBEGIN{[5] anskey*, y un nivel en linea en enumext*}
+\begin{enumext*}[save-ans=ind, columns=1]
+  \item Pregunta A.
+    \begin{enumext}[inline]
+      \item uno
+        \begin{anskey*}
+          Uno \verb|x_$|
+        \end{anskey*}
+      \item dos \anskey{Dos}
+    \end{enumext}
+\end{enumext*}
+\printkeyans{ind}
+\BOXEND
+
+\TYPE{=== B. Mostrar las respuestas y mensajes ===}
+
+\BOXTEST{[6] show-ans, show-pos y wrap-ans}
+  {
+    \begin{enumext}[save-ans=ine, show-ans=true]
+      \item Pregunta A.
+        \begin{enumext}[inline]
+          \item uno \anskey{Uno}
+          \item dos \anskey{Dos}
+        \end{enumext}
+    \end{enumext}
+    \begin{enumext}[save-ans=inf, show-pos=true, wrap-ans={\textbf{#1}}]
+      \item Pregunta A.
+        \begin{enumext}[inline]
+          \item uno \anskey{Uno}
+          \item dos \anskey{Dos}
+        \end{enumext}
+    \end{enumext}
+  }
+
+\BOXTEST{[7] las llaves de \string\item\space dan un aviso y no se guardan}
+  {
+    \begin{enumext}[save-ans=ing]
+      \item Pregunta A.
+        \begin{enumext}[inline]
+          \item uno \anskey[item-star]{Uno}
+          \item dos \anskey[break-col]{Dos}
+        \end{enumext}
+    \end{enumext}
+    \printkeyans{ing}
+  }
+
+\BOXTEST{[8] check-ans avisa si falta una respuesta en linea}
+  {
+    \begin{enumext}[save-ans=inh, check-ans=true]
+      \item Pregunta A.
+        \begin{enumext}[inline]
+          \item uno
+          \item dos \anskey{Dos}
+        \end{enumext}
+    \end{enumext}
+  }
+
+\TYPE{=== C. \string\setenumext\space no cambia lo impreso ===}
+
+\BOXTEST{[9] respuestas en listas verticales}
+  {
+    \begin{enumext}[save-ans=ini]
+      \item Pregunta A.
+        \begin{enumext}
+          \item uno \anskey{Uno}
+          \item dos \anskey{Dos}
+        \end{enumext}
+      \item Pregunta B. \anskey{Respuesta B}
+    \end{enumext}
+    \printkeyans{ini}
+  }
+
+\BOXTEST{[10] igual que [9] despues de poner inline y style}
+  {
+    \setenumext{inline, itemjoin={XX}, itemjoin*={YY}, afterlabel={ZZ}}
+    \setenumext[enumext,2]{style=nextline, inline}
+    \printkeyans{ini}
+  }
+
+\BOXTEST{[11] print,2 si lo cambia}
+  {
+    \setenumext[print,2]{inline, itemjoin={,~}}
+    \printkeyans{ini}
+  }
+
+\END

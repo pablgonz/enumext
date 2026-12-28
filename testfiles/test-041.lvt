@@ -1,0 +1,72 @@
+% test-041.lvt -- estructura etiquetada de las respuestas en linea
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-041
+%             l3build check test-041
+%
+% Test de regresion del etiquetado (tagged PDF) de las respuestas guardadas en
+% los niveles de enumext con la clave inline. El log guarda el arbol de
+% etiquetas (\SHOWPDFTAGS). Los casos sin etiquetado estan en test-040.
+\input{regression-test}
+
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\usepackage{hyperref}
+\hypersetup
+  {
+    pdfdisplaydoctitle = true,
+    pdftitle           = {test-041: tagged inline answers of enumext},
+  }
+\begin{document}
+
+\section*{A. Stored answers}
+
+% Estructura: la lista en linea entre dos text-block del parrafo.
+\begin{enumext}[save-ans=one, save-ref=true]
+  \item Question A.
+    \begin{enumext}[inline, itemjoin={;~}]
+      \item first \anskey{Answer A}
+      \item second
+        \begin{anskey*}
+          Answer \verb|B|
+        \end{anskey*}
+    \end{enumext}
+  \item Question B. \anskey{Answer C}
+\end{enumext}
+
+% Estructura: la misma lista en linea dentro del LBody, con sus enlaces.
+\printkeyans{one}
+
+\printkeyans*{one}
+
+\section*{B. Answers shown in the document}
+
+% Estructura: la marca y la respuesta en el text-block del item.
+\begin{enumext}[save-ans=two, show-ans=true]
+  \item Question A.
+    \begin{enumext}[inline]
+      \item first \anskey{Answer A}
+      \item second \anskey{Answer B}
+    \end{enumext}
+    Text after the list.
+\end{enumext}
+
+\START
+
+\SHOWPDFTAGS
+
+\OMIT
+
+\end{document}

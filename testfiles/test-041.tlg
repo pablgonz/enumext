@@ -1,0 +1,564 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Show PDF Tags
+============================================================
+-------- test-041.xml (start) ---------
+<PDF version="2.0">
+ <StructTreeRoot>
+  <Document xmlns="http://iso.org/pdf2/ssn"
+     id="ID.0002"
+    >
+   <section xmlns="https://www.latex-project.org/ns/dflt"
+      id="ID.0006"
+      rolemaps-to="Sect"
+     >
+    <section-heading xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0007"
+       title="A. Stored answers"
+       rolemaps-to="H1"
+      >
+     <?MarkedContent page="1" ?>A. Stored answers
+    </section-heading>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0008"
+       rolemaps-to="Part"
+      >
+     <list xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.0009"
+        xmlns:List="http://iso.org/pdf/ssn/List"
+        List:ListNumbering="Decimal"
+        rolemaps-to="L"
+       >
+      <item xmlns="https://www.latex-project.org/ns/dflt"
+         id="ID.0010"
+         rolemaps-to="LI"
+        >
+       <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
+          id="ID.0011"
+          rolemaps-to="Lbl"
+         >
+        <?MarkedContent page="1" ?>1.
+       </itemlabel>
+       <itembody xmlns="https://www.latex-project.org/ns/dflt"
+          id="ID.0012"
+          rolemaps-to="LBody"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0013"
+           rolemaps-to="Part"
+          >
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0014"
+            xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+            Layout:TextAlign="Justify"
+            rolemaps-to="P"
+           >
+          <?MarkedContent page="1" ?>Question A. 
+         </text-block>
+         <enumerate xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0015"
+            xmlns:List="http://iso.org/pdf/ssn/List"
+            List:ListNumbering="LowerAlpha"
+            rolemaps-to="L"
+           >
+          <LI xmlns="http://iso.org/pdf2/ssn"
+             id="ID.0016"
+            >
+           <Lbl xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0017"
+             >
+            <?MarkedContent page="1" ?>(a)
+           </Lbl>
+           <LBody xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0018"
+             >
+            <text-block xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0019"
+               rolemaps-to="P"
+              >
+             <?MarkedContent page="1" ?>first
+            </text-block>
+           </LBody>
+          </LI>
+          <LI xmlns="http://iso.org/pdf2/ssn"
+             id="ID.0020"
+            >
+           <Lbl xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0021"
+             >
+            <?MarkedContent page="1" ?>(b)
+           </Lbl>
+           <LBody xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0022"
+             >
+            <text-block xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0023"
+               rolemaps-to="P"
+              >
+             <?MarkedContent page="1" ?>second
+            </text-block>
+           </LBody>
+          </LI>
+         </enumerate>
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0024"
+            rolemaps-to="P"
+           >
+         </text-block>
+        </semantic-para>
+       </itembody>
+      </item>
+      <item xmlns="https://www.latex-project.org/ns/dflt"
+         id="ID.0025"
+         rolemaps-to="LI"
+        >
+       <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
+          id="ID.0026"
+          rolemaps-to="Lbl"
+         >
+        <?MarkedContent page="1" ?>2.
+       </itemlabel>
+       <itembody xmlns="https://www.latex-project.org/ns/dflt"
+          id="ID.0027"
+          rolemaps-to="LBody"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0028"
+           rolemaps-to="Part"
+          >
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0029"
+            xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+            Layout:TextAlign="Justify"
+            rolemaps-to="P"
+           >
+          <?MarkedContent page="1" ?>Question B. 
+         </text-block>
+        </semantic-para>
+       </itembody>
+      </item>
+     </list>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0030"
+       rolemaps-to="Part"
+      >
+     <list xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.0031"
+        xmlns:List="http://iso.org/pdf/ssn/List"
+        List:ListNumbering="Decimal"
+        rolemaps-to="L"
+       >
+      <item xmlns="https://www.latex-project.org/ns/dflt"
+         id="ID.0032"
+         rolemaps-to="LI"
+        >
+       <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
+          id="ID.0033"
+          rolemaps-to="Lbl"
+         >
+        <?MarkedContent page="1" ?>1.
+       </itemlabel>
+       <itembody xmlns="https://www.latex-project.org/ns/dflt"
+          id="ID.0034"
+          rolemaps-to="LBody"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0035"
+           rolemaps-to="Part"
+          >
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0036"
+            xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+            Layout:TextAlign="Justify"
+            rolemaps-to="P"
+           >
+         </text-block>
+         <enumerate xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0037"
+            xmlns:List="http://iso.org/pdf/ssn/List"
+            List:ListNumbering="LowerAlpha"
+            rolemaps-to="L"
+           >
+          <LI xmlns="http://iso.org/pdf2/ssn"
+             id="ID.0038"
+            >
+           <Lbl xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0039"
+             >
+            <?MarkedContent page="1" ?>(a)
+           </Lbl>
+           <LBody xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0040"
+             >
+            <text-block xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0041"
+               rolemaps-to="P"
+              >
+             <?MarkedContent page="1" ?>Answer A 
+             <Link xmlns="http://iso.org/pdf2/ssn"
+                id="ID.0042"
+               >
+              <?MarkedContent page="1" ?>※
+              <?ReferencedObject type="Annot" page="1" ?>
+             </Link>
+            </text-block>
+           </LBody>
+          </LI>
+          <LI xmlns="http://iso.org/pdf2/ssn"
+             id="ID.0043"
+            >
+           <Lbl xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0044"
+             >
+            <?MarkedContent page="1" ?>(b)
+           </Lbl>
+           <LBody xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0045"
+             >
+            <text-block xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0046"
+               rolemaps-to="P"
+              >
+             <?MarkedContent page="1" ?>Answer 
+             <Code xmlns="http://iso.org/pdf/ssn"
+                id="ID.0047"
+               >
+              <?MarkedContent page="1" ?>B
+             </Code>
+             <?MarkedContent page="1" ?>  
+             <Link xmlns="http://iso.org/pdf2/ssn"
+                id="ID.0048"
+               >
+              <?MarkedContent page="1" ?>※
+              <?ReferencedObject type="Annot" page="1" ?>
+             </Link>
+            </text-block>
+           </LBody>
+          </LI>
+         </enumerate>
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0049"
+            rolemaps-to="P"
+           >
+         </text-block>
+        </semantic-para>
+       </itembody>
+      </item>
+      <item xmlns="https://www.latex-project.org/ns/dflt"
+         id="ID.0050"
+         rolemaps-to="LI"
+        >
+       <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
+          id="ID.0051"
+          rolemaps-to="Lbl"
+         >
+        <?MarkedContent page="1" ?>2.
+       </itemlabel>
+       <itembody xmlns="https://www.latex-project.org/ns/dflt"
+          id="ID.0052"
+          rolemaps-to="LBody"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0053"
+           rolemaps-to="Part"
+          >
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0054"
+            xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+            Layout:TextAlign="Justify"
+            rolemaps-to="P"
+           >
+          <?MarkedContent page="1" ?>Answer C
+          <Link xmlns="http://iso.org/pdf2/ssn"
+             id="ID.0055"
+            >
+           <?MarkedContent page="1" ?>※
+           <?ReferencedObject type="Annot" page="1" ?>
+          </Link>
+         </text-block>
+        </semantic-para>
+       </itembody>
+      </item>
+     </list>
+    </semantic-para>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0056"
+       rolemaps-to="Part"
+      >
+     <list xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.0057"
+        xmlns:List="http://iso.org/pdf/ssn/List"
+        List:ListNumbering="Decimal"
+        rolemaps-to="L"
+       >
+      <LI xmlns="http://iso.org/pdf2/ssn"
+         id="ID.0058"
+        >
+       <Lbl xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0059"
+         >
+        <?MarkedContent page="1" ?>1.
+       </Lbl>
+       <LBody xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0060"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0061"
+           rolemaps-to="Part"
+          >
+         <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0062"
+            rolemaps-to="Div"
+           >
+          <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+             id="ID.0063"
+             rolemaps-to="Part"
+            >
+           <text-block xmlns="https://www.latex-project.org/ns/dflt"
+              id="ID.0064"
+              xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+              Layout:TextAlign="Justify"
+              rolemaps-to="P"
+             >
+           </text-block>
+          </semantic-para>
+          <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+             id="ID.0065"
+             rolemaps-to="Part"
+            >
+           <text-block xmlns="https://www.latex-project.org/ns/dflt"
+              id="ID.0066"
+              xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+              Layout:TextAlign="Justify"
+              rolemaps-to="P"
+             >
+           </text-block>
+           <enumerate xmlns="https://www.latex-project.org/ns/dflt"
+              id="ID.0067"
+              xmlns:List="http://iso.org/pdf/ssn/List"
+              List:ListNumbering="Decimal"
+              rolemaps-to="L"
+             >
+            <LI xmlns="http://iso.org/pdf2/ssn"
+               id="ID.0068"
+              >
+             <Lbl xmlns="http://iso.org/pdf2/ssn"
+                id="ID.0069"
+               >
+              <?MarkedContent page="1" ?>1.
+             </Lbl>
+             <LBody xmlns="http://iso.org/pdf2/ssn"
+                id="ID.0070"
+               >
+              <text-block xmlns="https://www.latex-project.org/ns/dflt"
+                 id="ID.0071"
+                 rolemaps-to="P"
+                >
+               <?MarkedContent page="1" ?>Answer A 
+               <Link xmlns="http://iso.org/pdf2/ssn"
+                  id="ID.0072"
+                 >
+                <?MarkedContent page="1" ?>※
+                <?ReferencedObject type="Annot" page="1" ?>
+               </Link>
+              </text-block>
+             </LBody>
+            </LI>
+            <LI xmlns="http://iso.org/pdf2/ssn"
+               id="ID.0073"
+              >
+             <Lbl xmlns="http://iso.org/pdf2/ssn"
+                id="ID.0074"
+               >
+              <?MarkedContent page="1" ?>2.
+             </Lbl>
+             <LBody xmlns="http://iso.org/pdf2/ssn"
+                id="ID.0075"
+               >
+              <text-block xmlns="https://www.latex-project.org/ns/dflt"
+                 id="ID.0076"
+                 rolemaps-to="P"
+                >
+               <?MarkedContent page="1" ?>Answer 
+               <Code xmlns="http://iso.org/pdf/ssn"
+                  id="ID.0077"
+                 >
+                <?MarkedContent page="1" ?>B
+               </Code>
+               <?MarkedContent page="1" ?>  
+               <Link xmlns="http://iso.org/pdf2/ssn"
+                  id="ID.0078"
+                 >
+                <?MarkedContent page="1" ?>※
+                <?ReferencedObject type="Annot" page="1" ?>
+               </Link>
+              </text-block>
+             </LBody>
+            </LI>
+           </enumerate>
+           <text-block xmlns="https://www.latex-project.org/ns/dflt"
+              id="ID.0079"
+              rolemaps-to="P"
+             >
+           </text-block>
+          </semantic-para>
+         </text-minipage>
+        </semantic-para>
+       </LBody>
+      </LI>
+      <LI xmlns="http://iso.org/pdf2/ssn"
+         id="ID.0080"
+        >
+       <Lbl xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0081"
+         >
+        <?MarkedContent page="1" ?>2.
+       </Lbl>
+       <LBody xmlns="http://iso.org/pdf2/ssn"
+          id="ID.0082"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0083"
+           rolemaps-to="Part"
+          >
+         <text-minipage xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0084"
+            rolemaps-to="Div"
+           >
+          <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+             id="ID.0085"
+             rolemaps-to="Part"
+            >
+           <text-block xmlns="https://www.latex-project.org/ns/dflt"
+              id="ID.0086"
+              xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+              Layout:TextAlign="Justify"
+              rolemaps-to="P"
+             >
+            <?MarkedContent page="1" ?>Answer C
+            <Link xmlns="http://iso.org/pdf2/ssn"
+               id="ID.0087"
+              >
+             <?MarkedContent page="1" ?>※
+             <?ReferencedObject type="Annot" page="1" ?>
+            </Link>
+           </text-block>
+          </semantic-para>
+         </text-minipage>
+        </semantic-para>
+       </LBody>
+      </LI>
+     </list>
+    </semantic-para>
+   </section>
+   <section xmlns="https://www.latex-project.org/ns/dflt"
+      id="ID.0088"
+      rolemaps-to="Sect"
+     >
+    <section-heading xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0089"
+       title="B. Answers shown in the document"
+       rolemaps-to="H1"
+      >
+     <?MarkedContent page="1" ?>B. Answers shown in the document
+    </section-heading>
+    <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+       id="ID.0090"
+       rolemaps-to="Part"
+      >
+     <list xmlns="https://www.latex-project.org/ns/dflt"
+        id="ID.0091"
+        xmlns:List="http://iso.org/pdf/ssn/List"
+        List:ListNumbering="Decimal"
+        rolemaps-to="L"
+       >
+      <item xmlns="https://www.latex-project.org/ns/dflt"
+         id="ID.0092"
+         rolemaps-to="LI"
+        >
+       <itemlabel xmlns="https://www.latex-project.org/ns/dflt"
+          id="ID.0093"
+          rolemaps-to="Lbl"
+         >
+        <?MarkedContent page="1" ?>1.
+       </itemlabel>
+       <itembody xmlns="https://www.latex-project.org/ns/dflt"
+          id="ID.0094"
+          rolemaps-to="LBody"
+         >
+        <semantic-para xmlns="https://www.latex-project.org/ns/dflt"
+           id="ID.0095"
+           rolemaps-to="Part"
+          >
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0096"
+            xmlns:Layout="http://iso.org/pdf/ssn/Layout"
+            Layout:TextAlign="Justify"
+            rolemaps-to="P"
+           >
+          <?MarkedContent page="1" ?>Question A. 
+         </text-block>
+         <enumerate xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0097"
+            xmlns:List="http://iso.org/pdf/ssn/List"
+            List:ListNumbering="LowerAlpha"
+            rolemaps-to="L"
+           >
+          <LI xmlns="http://iso.org/pdf2/ssn"
+             id="ID.0098"
+            >
+           <Lbl xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0099"
+             >
+            <?MarkedContent page="1" ?>(a)
+           </Lbl>
+           <LBody xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0100"
+             >
+            <text-block xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0101"
+               rolemaps-to="P"
+              >
+             <?MarkedContent page="1" ?>first ∗ Answer A
+            </text-block>
+           </LBody>
+          </LI>
+          <LI xmlns="http://iso.org/pdf2/ssn"
+             id="ID.0102"
+            >
+           <Lbl xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0103"
+             >
+            <?MarkedContent page="1" ?>(b)
+           </Lbl>
+           <LBody xmlns="http://iso.org/pdf2/ssn"
+              id="ID.0104"
+             >
+            <text-block xmlns="https://www.latex-project.org/ns/dflt"
+               id="ID.0105"
+               rolemaps-to="P"
+              >
+             <?MarkedContent page="1" ?>second ∗ Answer B
+            </text-block>
+           </LBody>
+          </LI>
+         </enumerate>
+         <text-block xmlns="https://www.latex-project.org/ns/dflt"
+            id="ID.0106"
+            rolemaps-to="P"
+           >
+          <?MarkedContent page="1" ?> Text after the list.
+         </text-block>
+        </semantic-para>
+       </itembody>
+      </item>
+     </list>
+    </semantic-para>
+   </section>
+  </Document>
+ </StructTreeRoot>
+</PDF>
+-------- test-041.xml (end) -----------
+============================================================
