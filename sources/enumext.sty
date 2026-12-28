@@ -45,7 +45,7 @@
         later.~Update~your~TeX~distribution.
       }
   }
-\ProvidesExplPackage {enumext} {2026-12-26} {2.9} {Enumerate exercise sheets}
+\ProvidesExplPackage {enumext} {2026-12-27} {2.9} {Enumerate exercise sheets}
 \hook_gput_code:nnn {begindocument} {enumext}
   {
     \IfPackageLoadedTF { multicol }
@@ -562,6 +562,14 @@
     \cs_new_eq:NN \__enumext_minipage:w \minipage
     \cs_new_eq:NN \__enumext_endminipage: \endminipage
   }
+\cs_new_protected:Nn \__enumext_save_notes_env:n
+  {
+    \bool_if:NT \l__enumext_footnotehyper_tag_bool
+      {
+        \AddToHook { env/#1/before } [ enumext ] { \savenotes }
+        \AddToHook { env/#1/after  } [ enumext ] { \spewnotes }
+      }
+  }
 \hook_gput_code:nnn { begindocument } { enumext } { \__enumext_after_hyperref: }
 \hook_gset_rule:nnnn { begindocument } { enumext } { after } { hyperref }
 \cs_new_protected:Nn \__enumext_after_hyperref:
@@ -589,15 +597,10 @@
 \IfDocumentMetadataT
   {
     \IfPackageAtLeastT { footnotehyper } { 2026/11/12 }
-      {
-        \bool_set_true:N \l__enumext_footnotehyper_tag_bool
-        \clist_map_inline:nn { enumext, enumext* }
-          {
-            \AddToHook { env/##1/before } [ enumext ] { \savenotes }
-            \AddToHook { env/##1/after  } [ enumext ] { \spewnotes }
-          }
-      }
+      { \bool_set_true:N \l__enumext_footnotehyper_tag_bool }
   }
+\clist_map_function:nN { enumext, enumext* } \__enumext_save_notes_env:n
+\seq_map_function:NN \g__enumext_new_envs_seq \__enumext_save_notes_env:n
   }
 \cs_new_protected:Nn \__enumext_newlabel:nn
   {
@@ -687,6 +690,7 @@
   }
 \box_new:N \g__enumext_footnote_box
 \dim_new:N \l__enumext_footnote_wd_dim
+\int_new:N \l__enumext_footnote_mini_int
 \IfDocumentMetadataT
   {
     \NewSocketPlug { fntext/process } { enumextsave }
@@ -738,20 +742,34 @@
           }
       }
   }
+\prg_new_protected_conditional:Npnn \__enumext_if_footnote_standard: { T }
+  {
+    \bool_lazy_and:nnTF
+      { \tl_if_empty_p:N \l__enumext_in_horizontal_tl }
+      {
+        \bool_lazy_or_p:nn
+          { \g__enumext_standard_bool }
+          { \int_compare_p:nNn { \l__enumext_level_h_int } = { 0 } }
+      }
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
 \cs_new_protected:Nn \__enumext_renew_footnote_standard:
   {
-    \bool_if:NT \g__enumext_standard_bool
+    \__enumext_if_footnote_standard:T
       {
         \IfDocumentMetadataTF
           {
             \bool_if:NF \l__enumext_footnotehyper_tag_bool
               {
+                \int_incr:N \l__enumext_footnote_mini_int
                 \__enumext_renew_footnote:
               }
           }
           {
             \bool_if:NF \l__enumext_footnotes_key_bool
               {
+                \int_incr:N \l__enumext_footnote_mini_int
                 \__enumext_renew_footnote:
               }
           }
@@ -759,19 +777,29 @@
   }
 \cs_new_protected:Nn \__enumext_print_footnote_standard:
   {
-    \bool_if:NT \g__enumext_standard_bool
+    \__enumext_if_footnote_standard:T
       {
         \IfDocumentMetadataTF
           {
             \bool_if:NF \l__enumext_footnotehyper_tag_bool
               {
-                \__enumext_print_footnote:
+                \int_compare:nNnT { \l__enumext_footnote_mini_int } = { 1 }
+                  {
+                    \__enumext_print_footnote:
+                    \__enumext_print_footnote_starred_aux:
+                  }
+                \int_decr:N \l__enumext_footnote_mini_int
               }
           }
           {
             \bool_if:NF \l__enumext_footnotes_key_bool
               {
-                \__enumext_print_footnote:
+                \int_compare:nNnT { \l__enumext_footnote_mini_int } = { 1 }
+                  {
+                    \__enumext_print_footnote:
+                    \__enumext_print_footnote_starred_aux:
+                  }
+                \int_decr:N \l__enumext_footnote_mini_int
               }
           }
       }
@@ -793,6 +821,11 @@
       }
   }
 \cs_new_protected:Nn \__enumext_print_footnote_starred:
+  {
+    \int_compare:nNnT { \l__enumext_footnote_mini_int } = { 0 }
+      { \__enumext_print_footnote_starred_aux: }
+  }
+\cs_new_protected:Nn \__enumext_print_footnote_starred_aux:
   {
     \IfDocumentMetadataTF
       {
@@ -4974,8 +5007,9 @@
   {
     \bool_if:NT \l__enumext_inline_open_bool
       {
-            \unskip
-            \__enumext_inline_mc_end:
+              \unskip
+              \__enumext_inline_mc_end:
+            \__enumext_inline_struct_end:
           \__enumext_inline_struct_end:
         \__enumext_inline_struct_end:
         \hbox_set_end:
@@ -5063,8 +5097,9 @@
         \__enumext_inline_artifact:n
           { \tl_use:c { l__enumext_afterlabel_ \__enumext_level: _tl } }
         \__enumext_inline_struct_begin:n { tag = LBody }
-          \__enumext_inline_mc_begin:n { }
-            \ignorespaces
+          \__enumext_inline_struct_begin:n { tag = text-block }
+            \__enumext_inline_mc_begin:n { }
+              \ignorespaces
   }
 \cs_new_protected:Nn \__enumext_inline_end:
   {
@@ -5197,6 +5232,7 @@
     \tl_if_novalue:nF {#1}
       {
         \str_clear:N \l__enumext_series_name_str
+        \tl_clear:N \l__enumext_series_name_tl
         \__enumext_series_default_exec:en { \__enumext_level: } {#1}
         \__enumext_labelwidth_reset:
         \int_compare:nNnTF { \l__enumext_level_int } = { 1 }
@@ -6133,6 +6169,7 @@
   {
     Not~enough~space~to~join~items~(#1)~>~#2~\msg_line_context:.
   }
+\dim_new:N \l__enumext_row_excess_dim
 \cs_new_protected:Npn \__enumext_define_starred_columns_set:nn #1#2
   {
     \cs_new_protected:cn { __enumext_starred_columns_set_ #2 : }
@@ -6170,6 +6207,23 @@
               {
                 \use:c { l__enumext_rightmargin_ #2 _dim }
               }
+          }
+        \dim_set:Nn \l__enumext_row_excess_dim
+          {
+            ( \use:c { l__enumext_item_width_ #2 _dim }
+              + \use:c { l__enumext_labelwidth_ #2 _dim }
+              + \use:c { l__enumext_labelsep_ #2 _dim } )
+            * \use:c { l__enumext_columns_ #2 _int }
+            + \use:c { l__enumext_columns_sep_ #2 _dim }
+              * \use:c { l__enumext_tmpa_ #2 _int }
+            - \linewidth
+          }
+        \bool_lazy_and:nnT
+          { \dim_compare_p:nNn { \l__enumext_row_excess_dim } > { \c_zero_dim } }
+          { \dim_compare_p:nNn { \l__enumext_row_excess_dim } < { 0.01pt } }
+          {
+            \dim_sub:cn { l__enumext_item_width_ #2 _dim }
+              { \l__enumext_row_excess_dim }
           }
       }
   }
@@ -6291,6 +6345,9 @@
     \bool_if:cT { g__enumext_minipage_active_ #1 _bool }
       {
         \group_begin:
+        \__enumext_renew_footnote_starred:
+        \IfDocumentMetadataF
+          { \bool_if:NT \l__enumext_footnotes_key_bool { \savenotes } }
         \__enumext_minipage:w [ t ] { \use:c { g__enumext_minipage_right_ #1 _dim } }
           \legacy_if_gset_false:n { @minipage }
           \skip_vertical:N \c_zero_skip
@@ -6311,6 +6368,9 @@
         \__enumext_endminipage:
         \group_end:
         \__enumext_mini_apply_end:
+        \__enumext_print_footnote_starred:
+        \IfDocumentMetadataF
+          { \bool_if:NT \l__enumext_footnotes_key_bool { \spewnotes } }
       }
     \bool_gset_false:c { g__enumext_minipage_active_ #1 _bool }
     \bool_gset_false:c { g__enumext_minipage_center_ #1 _bool }
@@ -6414,11 +6474,12 @@
   }
 \cs_new_protected:Nn \__enumext_parse_keys_vii:n
   {
+    \str_clear:N \l__enumext_series_name_str
+    \tl_clear:N \l__enumext_series_name_tl
     \bool_if:NT \l__enumext_resume_count_vii_bool
       {
         \__enumext_resume_last_counter:
       }
-    \str_clear:N \l__enumext_series_name_str
     \tl_if_novalue:nTF {#1}
       {
         \__enumext_series_default_exec:nn { vii } { }
@@ -7536,6 +7597,7 @@
     \str_if_eq:VnT \l__enumext_new_base_tl { description }
       { \__enumext_new_env_description:n {#1} }
     \__enumext_new_env_selectors:n {#1}
+    \__enumext_save_notes_env:n {#1}
     \bool_if:NTF \l__enumext_new_horizontal_bool
       { \__enumext_new_env_define_starred:n {#1} }
       { \__enumext_new_env_define:n {#1} }
@@ -7693,6 +7755,7 @@
 \cs_new_protected:Npn \__enumext_new_env_keys:n #1
   {
     \str_clear:N \l__enumext_series_name_str
+    \tl_clear:N \l__enumext_series_name_tl
     \__enumext_series_default_exec:en { \__enumext_level: } {#1}
     \__enumext_labelwidth_reset:
     \keys_set:en
@@ -7734,7 +7797,11 @@
     \NewDocumentEnvironment {#1} { O{} }
       { \__enumext_new_env_begin_starred:nn {#1} {##1} }
       { \__enumext_new_env_end_starred: }
-    \__enumext_after_env:nn {#1} { \__enumext_print_mini_right:n { #1 @ i } }
+    \__enumext_after_env:nn {#1}
+      {
+        \__enumext_print_footnote_starred:
+        \__enumext_print_mini_right:n { #1 @ i }
+      }
   }
 \cs_new_protected:Npn \__enumext_new_env_begin_starred:nn #1#2
   {
