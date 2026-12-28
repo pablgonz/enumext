@@ -357,7 +357,7 @@
     \begin{enumext}[save-ans=e16]
       \item Uno
         \begin{keyans}
-          \item* A \anskey{x}
+          \item* A \anskey[item-star]{x}
         \end{keyans}
     \end{enumext}
   }
@@ -368,7 +368,7 @@
       \item Uno
         \begin{keyans}
           \item* A
-          \begin{anskey*}
+          \begin{anskey*}[break-col]
             x
           \end{anskey*}
         \end{keyans}

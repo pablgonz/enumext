@@ -1,0 +1,243 @@
+% test-038.lvt -- soluciones de las preguntas de alternativas (sin etiquetado)
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-038
+%             l3build check test-038
+%
+% Test de regresion de \anskey y anskey* dentro de keyans, keyans* y keyanspic:
+% la solucion se imprime junto a la letra, no crea otra respuesta ni cambia la
+% numeracion, y las llaves solution y solution-sep la muestran, la ocultan o la
+% separan. Cada caso compone el codigo en una caja y la muestra en el log.
+% Los casos con etiquetado estan en test-039.
+\input{regression-test}
+
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\begin{document}
+
+\newcommand\BOXTEST[2]
+  {%
+    \TEST{#1}
+      {%
+        \setbox0=\vbox{\hsize=250pt \parindent=0pt #2}%
+        \showbox0
+      }%
+  }
+
+% anskey* lee su cuerpo como argumento: sus casos van fuera de \BOXTEST.
+\newcommand\BOXBEGIN[1]
+  {%
+    \TYPE{=== #1 ===}%
+    \setbox0=\vbox\bgroup \hsize=250pt \parindent=0pt
+  }
+\newcommand\BOXEND{\egroup \showbox0 }
+
+\START
+
+\TYPE{=== A. Guardar e imprimir ===}
+
+\BOXTEST{[1] \string\anskey\space en keyans: la segunda pregunta sigue siendo la 2}
+  {
+    \begin{enumext}[save-ans=sola, check-ans=true]
+      \item Pregunta A.
+        \begin{keyans}
+          \item Falsa
+          \item* Correcta \anskey{Solucion A}
+          \item Falsa
+        \end{keyans}
+      \item Pregunta B. \anskey{Respuesta B}
+    \end{enumext}
+    \printkeyans{sola}
+  }
+
+\BOXTEST{[2] \string\getkeyans\space y \string\foreachkeyans\space solo dan la letra}
+  {
+    \getkeyans{sola:1}, \getkeyans{sola:2}.\par
+    \foreachkeyans{sola}
+  }
+
+\BOXTEST{[3] antes de la correcta, y dos soluciones en la misma pregunta}
+  {
+    \begin{enumext}[save-ans=solb]
+      \item Pregunta A.
+        \begin{keyans}
+          \item Falsa \anskey{Uno}
+          \item* Correcta \anskey{Dos}
+        \end{keyans}
+      \item Pregunta B.
+        \begin{keyans*}[columns=2]
+          \item Falsa \anskey{Tres}
+          \item*[nota] Correcta
+        \end{keyans*}
+    \end{enumext}
+    \printkeyans{solb}
+  }
+
+\BOXTEST{[4] keyanspic, dentro de \string\anspic\space y en el entorno}
+  {
+    \begin{enumext}[save-ans=solc]
+      \item Pregunta A.
+        \begin{keyanspic}
+          \anspic{X}
+          \anspic*{Y \anskey{Dentro}}
+        \end{keyanspic}
+      \item Pregunta B.
+        \begin{keyanspic}[label-pos=above]
+          \anspic*{X}
+          \anspic{Y}
+          \anskey{Fuera}
+        \end{keyanspic}
+    \end{enumext}
+    \printkeyans{solc}
+  }
+
+\BOXBEGIN{[5] anskey* en keyans, keyans* y keyanspic}
+\begin{enumext}[save-ans=sold]
+  \item Pregunta A.
+    \begin{keyans}
+      \item Falsa
+      \item* Correcta
+        \begin{anskey*}
+          Solucion \verb|x_$|
+        \end{anskey*}
+    \end{keyans}
+  \item Pregunta B.
+    \begin{keyans*}[columns=2]
+      \item* Correcta
+        \begin{anskey*}
+          Solucion B
+        \end{anskey*}
+      \item Falsa
+    \end{keyans*}
+  \item Pregunta C.
+    \begin{keyanspic}
+      \anspic*{X}
+      \anspic{Y}
+      \begin{anskey*}
+        Solucion C
+      \end{anskey*}
+    \end{keyanspic}
+\end{enumext}
+\printkeyans{sold}
+\BOXEND
+
+\TYPE{=== B. Las llaves solution y solution-sep ===}
+
+\BOXTEST{[6] solution=false en \string\printkeyans\space y \string\printkeyans*}
+  {
+    \printkeyans[solution=false]{sola}
+    \printkeyans*[solution=false]{sola}
+  }
+
+\BOXTEST{[7] solution-sep con texto y con \string\par}
+  {
+    \printkeyans[solution-sep={: }]{sola}
+    \printkeyans*[solution-sep={\par}]{sola}
+  }
+
+\BOXTEST{[8] \string\setenumext\space con print y print*}
+  {
+    \setenumext[print,1]{solution=false}
+    \setenumext[print*]{solution-sep={ -- }}
+    \printkeyans{sola}
+    \printkeyans*{sola}
+  }
+
+\BOXTEST{[9] las llaves del documento no cambian lo impreso}
+  {
+    \setenumext{solution=false, solution-sep={XX}}
+    \printkeyans{sola}
+  }
+
+\TYPE{=== C. Mostrar la solucion en el documento ===}
+
+\BOXTEST{[10] show-ans en keyans y keyans*}
+  {
+    \begin{enumext}[save-ans=sole, show-ans=true]
+      \item Pregunta A.
+        \begin{keyans}
+          \item* Correcta \anskey{Solucion A}
+          \item Falsa
+        \end{keyans}
+      \item Pregunta B.
+        \begin{keyans*}[columns=2]
+          \item* Correcta \anskey{Solucion B}
+          \item Falsa
+        \end{keyans*}
+    \end{enumext}
+  }
+
+\BOXTEST{[11] show-pos en keyanspic}
+  {
+    \begin{enumext}[save-ans=solf, show-pos=true]
+      \item Pregunta A.
+        \begin{keyanspic}
+          \anspic*{X \anskey{Solucion A}}
+          \anspic{Y}
+        \end{keyanspic}
+    \end{enumext}
+  }
+
+\BOXTEST{[12] solution=false la oculta con show-ans, pero se guarda}
+  {
+    \begin{enumext}[save-ans=solg, show-ans=true, solution=false]
+      \item Pregunta A.
+        \begin{keyans}
+          \item* Correcta \anskey{Solucion A}
+        \end{keyans}
+    \end{enumext}
+    \printkeyans{solg}
+  }
+
+\TYPE{=== D. Casos limite ===}
+
+\BOXTEST{[13] sin \string\item*: la solucion no pasa a la pregunta siguiente}
+  {
+    \begin{enumext}[save-ans=solh]
+      \item Pregunta A.
+        \begin{keyans}
+          \item Falsa \anskey{Perdida}
+        \end{keyans}
+      \item Pregunta B.
+        \begin{keyans}
+          \item* Correcta
+        \end{keyans}
+    \end{enumext}
+    \printkeyans{solh}
+  }
+
+\BOXTEST{[14] \string\anskey\space despues de keyans crea otra respuesta, como siempre}
+  {
+    \begin{enumext}[save-ans=soli]
+      \item Pregunta A.
+        \begin{keyans}
+          \item* Correcta
+        \end{keyans}
+        \anskey{Otra respuesta}
+    \end{enumext}
+    \printkeyans{soli}
+  }
+
+\BOXTEST{[15] enumext* con save-ans, y resume}
+  {
+    \begin{enumext*}[save-ans=solj, columns=1]
+      \item Pregunta A.
+        \begin{keyans}
+          \item* Correcta \anskey{Solucion A}
+        \end{keyans}
+    \end{enumext*}
+    \begin{enumext*}[save-ans=solj, columns=1, resume]
+      \item Pregunta B.
+        \begin{keyans}
+          \item* Correcta \anskey{Solucion B}
+        \end{keyans}
+    \end{enumext*}
+    \printkeyans{solj}
+  }
+
+\END

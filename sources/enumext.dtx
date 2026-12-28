@@ -600,7 +600,8 @@
                     midsep, wrapper, label-pos, label-sep, layout-sty, layout-sep, layout-top, lang, tagging,%
                     pdfversion, pdfstandard, testphase, alt, mark-sep, wrap-ans*, mark-ans, beginpenalty,%
                     midpenalty, endpenalty, reset, resume, resume*, reset*, item-break, series, noitemsep,%
-                    inline, itemjoin, afterlabel, style, base, depth, counter, align, horizontal},%
+                    inline, itemjoin, afterlabel, style, base, depth, counter, align, horizontal,%
+                    solution, solution-sep},%
 % Reserved words 9 (values)
     keywordstyle  = [9]{\color{ltcmd_arg}},%
     keywords      = [9]{m, s, M, VIII, viii, v, E, t, l, A, XXIII, true, false, test, sample, above, below, ua-2,%
@@ -3161,9 +3162,10 @@ in that order.
 % \end{function}
 %
 % The |\anskey| command is available for all levels of the
-% \myenv*[no-index]{enumext} environment and the \myenv*[no-index]{enumext*} environment, but
-% is disabled for the \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
-% \myenv*[no-index]{keyanspic} environments.
+% \myenv*[no-index]{enumext} environment and the \myenv*[no-index]{enumext*} environment.
+% In the \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
+% \myenv*[no-index]{keyanspic} environments it stores the solution of the
+% question (\S\ref{subsec:solution}).
 %
 % \subsubsection{Keys for \cs[no-index]{anskey}}
 %
@@ -3721,6 +3723,92 @@ in that order.
 %  Remember to pass the |alt=|\mymarg{description} key to the |\includegraphics|
 %  command when creating a \emph{tagged} PDF.
 % \end{important}
+%
+% \subsection{The solution of a question}\label{subsec:solution}
+%
+% Inside the \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
+% \myenv*[no-index]{keyanspic} environments the |\anskey| command and the
+% \myenv*[no-index]{anskey*} environment \emph{\enquote{store}} the solution of the
+% question, which |\printkeyans| prints next to the \mymeta{label} stored by
+% |\item*| or |\anspic*|. The \mymeta{content} is printed as it was written, the
+% package does not add any text to it.
+%
+% The solution belongs to the answer of the environment, so it can be written in any
+% |\item|, before or after the correct one, it does not change the numbering of the
+% answers and it does not count for the \mykey{check-ans} key. The commands |\getkeyans|
+% and |\foreachkeyans| still return only the \mymeta{label} and the
+% \emph{optional argument}. If more than one is written in the same environment they are printed
+% one after the other.
+%
+% In \myenv*[no-index]{keyanspic} the |\anskey| command can be written inside the argument
+% of |\anspic| or directly in the environment, and \myenv*[no-index]{anskey*} only directly
+% in the environment.
+%
+% When the \mykey{show-ans} or \mykey{show-pos} keys are active, the solution is shown
+% using the \mykey{wrap-ans} key in the place where it was written, except in
+% \myenv*[no-index]{keyanspic}, where it is shown below the environment.
+%
+% The \mymeta{keys} of |\anskey| and \myenv*[no-index]{anskey*} that modify |\item|, such
+% as \mykey[anskey,anskey*]{item-star}, do nothing here and write a warning.
+%
+% \subsubsection{Keys for the solution}
+%
+% These \mymeta{keys} are passed in the \emph{optional argument} of |\printkeyans| or in
+% the \emph{\enquote{first level}} of \myenv*[no-index]{enumext} and
+% \myenv*[no-index]{enumext*}. The values that |\printkeyans| and |\printkeyans*| use in all
+% the document are set with |\setenumext|\myoarg{print \textnormal{\textcolor{gray}{,}} \textcolor{star}{1}}\mymarg{keys} and
+% |\setenumext|\myoarg{print\textnormal{\textcolor{star}{\texttt{*}}}}\mymarg{keys}.
+%
+% \keyexampcmd{solution}{true \textnormal{\textcolor{lightgray}{\textbar}} false}{true}[env]
+%
+% Prints or hides the solutions, so the same \mymarg{store name} gives the answers with or
+% without them. In the environment where the \mykey{save-ans} key is used it only affects
+% what is displayed with the \mykey{show-ans} or \mykey{show-pos} keys, the solution
+% is always \emph{\enquote{stored}}.
+%
+% \keyexampcmd{solution-sep}{code}{\{~\}}[env]
+%
+% Sets the \mymarg{code} placed between the stored \mymeta{label} and the solution, by
+% default a space. It must be passed between braces, for example
+% \mykey{solution-sep}|={\par}| prints the solution in its own paragraph.
+%
+% \subsubsection*{Example}
+%
+% \iffalse
+%<*example>
+% \fi
+\begin{examplecode}[frame=single]
+\begin{enumext}[save-ans=choice,nosep]
+  \item What is the value of $2+3\cdot 4$?
+    \begin{keyans*}[nosep,columns=3]
+      \item $20$
+      \item* $14$ \anskey{First $3\cdot 4=12$, then $2+12=14$.}
+      \item $24$
+    \end{keyans*}
+  \item What is the value of $2^{3}$? \anskey{$8$}
+\end{enumext}
+
+\printkeyans[columns=1]{choice}
+
+\printkeyans[solution=false]{choice}
+\end{examplecode}
+% \iffalse
+%</example>
+% \fi
+%
+% \begin{enumext}[save-ans=choice,nosep]
+%   \item What is the value of $2+3\cdot 4$?
+%     \begin{keyans*}[nosep,columns=3]
+%       \item $20$
+%       \item* $14$ \anskey{First $3\cdot 4=12$, then $2+12=14$.}
+%       \item $24$
+%     \end{keyans*}
+%   \item What is the value of $2^{3}$? \anskey{$8$}
+% \end{enumext}
+%
+% \printkeyans[columns=1]{choice}
+%
+% \printkeyans[solution=false]{choice}
 %
 % \subsection{Printing stored content}\label{subsec:printing}
 %
@@ -4690,6 +4778,9 @@ all the worksheets are as follows:
 %   \item \myfile{test-037}: the \mykey{resume} key in a list nested in another one that
 %     continues a series, and the rows of the \emph{horizontal} environments with
 %     many different widths;
+%   \item \myfile{test-038} and \myfile{test-039}: the solutions stored by |\anskey| and
+%     \myenv*[no-index]{anskey*} in \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
+%     \myenv*[no-index]{keyanspic}, without tagging and with |tagging=on|;
 %   \item \myfile{test-100}: the error and warning messages of the package.
 % \end{itemize}
 %
@@ -4799,6 +4890,14 @@ all the worksheets are as follows:
 % \settowidth{\descrwidth}{\textsf{v1.0, (ctan), 2024-11-01} }
 % \begin{description}[font=\small\sffamily,leftmargin=1.1\descrwidth,labelwidth=1.1\descrwidth,labelsep=0pt,itemindent=0pt,nosep,noitemsep]
 %  \item [\fileversion{} (ctan), \filedate]
+%    \begin{itemize}
+%      \item |\anskey| and \myenv*[no-index]{anskey*} work in \myenv*[no-index]{keyans},
+%        \myenv*[no-index]{keyans*} and \myenv*[no-index]{keyanspic}, where they store the
+%        solution of the question.
+%      \item New keys \mykey{solution} and \mykey{solution-sep} to show or hide the
+%        solutions in |\printkeyans| and set their separation.
+%    \end{itemize}
+%  \item [v2.9 (ctan), 2026-12-27]
 %    \begin{itemize}
 %      \item New commands |\newenumext| and |\provideenumext| to create list environments
 %        with their own levels and counters, based on \myenv[no-index]{enumerate},
@@ -5656,6 +5755,29 @@ all the worksheets are as follows:
 \tl_new:N   \g_@@_store_name_tl
 \tl_new:N   \l_@@_store_current_label_tl
 \tl_new:N   \l_@@_store_current_opt_arg_tl
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{variable}[int]{
+%   \g_@@_keyans_solution_prop,
+%   \l_@@_keyans_solution_tl,
+%   \g_@@_anspic_solution_tl,
+%   \l_@@_anspic_measure_bool,
+% }
+%   The \emph{prop list} \myhlc|\g_@@_keyans_solution_prop| saves the solutions
+%   passed to \ics*{anskey} and \myenv*[no-index]{anskey*} inside the
+%   \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
+%   \myenv*[no-index]{keyanspic} environments (\S\ref{subsubsec:keyans-solution}),
+%   with \mymeta{store name \textnormal{\textcolor{red}{:}} position} as name, and
+%   \myhlc|\l_@@_keyans_solution_tl| is used to retrieve them. The variable
+%   \myhlc|\g_@@_anspic_solution_tl| keeps what is shown below
+%   \myenv*[no-index]{keyanspic} and \myhlc|\l_@@_anspic_measure_bool| is true while
+%   the argument of |\anspic| is measured (\S\ref{cmd:anspic}).
+%    \begin{macrocode}
+\prop_new:N \g_@@_keyans_solution_prop
+\tl_new:N   \l_@@_keyans_solution_tl
+\tl_new:N   \g_@@_anspic_solution_tl
+\bool_new:N \l_@@_anspic_measure_bool
 %    \end{macrocode}
 % \end{variable}
 %
@@ -10702,7 +10824,8 @@ all the worksheets are as follows:
 %    for the \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and \myenv*[no-index]{keyanspic} environments.
 %    Unlike the \emph{check} executed by \mykey[env]{check-ans} key this one
 %    is not controlled by any key, it is intended to prevent the forgetting
-%    of |\item*| or |\anspic*| in these environments.
+%    of |\item*| or |\anspic*| in these environments. When they are missing
+%    there is no answer for the solution of the environment, which is removed.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_check_starred_cmd:n
   {
@@ -10711,6 +10834,7 @@ all the worksheets are as follows:
       {
         \msg_warning:nnnV
           { enumext } { missing-starred }{#1} \l_@@_check_start_line_env_tl
+        \@@_keyans_remove_solution:
       }
     \int_compare:nNnT
       { \g_@@_check_starred_cmd_int } > { 1 }
@@ -10805,12 +10929,14 @@ all the worksheets are as follows:
 %
 % \begin{macro}[int]{mark-ref, save-ref, show-ans, show-pos, mark-ans,
 %                    mark-pos, mark-sep, wrap-ans, mark-ans*, mark-pos*,
-%                    mark-sep*, wrap-ans*, wrap-opt, save-sep}
+%                    mark-sep*, wrap-ans*, wrap-opt, save-sep, solution,
+%                    solution-sep}
 %   Adds the \mymeta{keys} \mykey[env]{mark-ref} and \mykey[env]{save-ref} related to the
 %   \emph{\enquote{storage system}} and internal mechanism of
 %   \emph{\enquote{label and ref}} along with the \mymeta{keys} \mykey[env]{show-ans},
 %   \mykey[env]{show-pos} and the \mymeta{keys} \mykey[env]{mark-ans}, \mykey[env]{mark-pos},
 %   \mykey[env]{mark-sep} and \mykey[env]{wrap-ans} for the command |\anskey|,
+%   the keys \mykey[env]{solution} and \mykey[env]{solution-sep} for the solutions,
 %   the environment \myenv*[no-index]{anskey*} and the \mymeta{keys} for environments
 %   \myenv*[no-index]{keyans} and \myenv*[no-index]{keyans*} only at the \emph{first level}
 %   of \myenv*[no-index]{enumext} and \myenv*[no-index]{enumext*}.
@@ -10825,6 +10951,12 @@ all the worksheets are as follows:
         save-ref .bool_set:N = \l_@@_store_ref_key_bool,
         save-ref .initial:n = false,
         save-ref .value_required:n = true,
+        solution .bool_set:N = \l_@@_print_solution_bool,
+        solution .initial:n = true,
+        solution .value_required:n = true,
+        solution-sep .tl_set:N = \l_@@_print_solution_sep_tl,
+        solution-sep .initial:n = { ~ },
+        solution-sep .value_required:n = true,
         show-ans .bool_set:N = \l_@@_show_answer_bool,
         show-ans .initial:n = false,
         show-ans .value_required:n = true,
@@ -11382,8 +11514,22 @@ all the worksheets are as follows:
 %
 % \subsubsection{Internal functions common to \cs[no-index]{anskey} and \env{anskey*}}
 %
-% \begin{macro}[int]{\@@_store_anskey_arg:n, \@@_store_anskey_arg:e}
-%   The internal function \myhlc|\@@_store_anskey_arg:n| first passes the
+% \begin{macro}[int]{\@@_store_anskey_arg:n, \@@_store_anskey_arg:e,
+%                    \@@_store_anskey_item:n}
+%   The internal function \myhlc|\@@_store_anskey_arg:n| checks where the command
+%   is running. Inside \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
+%   \myenv*[no-index]{keyanspic} the \mymarg{argument} is the solution of the question
+%   (\S\ref{subsubsec:keyans-solution}), otherwise it is a new answer.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_store_anskey_arg:n
+  {
+    \@@_in_keyans:TF
+      { \@@_keyans_store_solution:n {#1} }
+      { \@@_store_anskey_item:n {#1} }
+  }
+\cs_generate_variant:Nn \@@_store_anskey_arg:n { e }
+%    \end{macrocode}
+%   The function \myhlc|\@@_store_anskey_item:n| first passes the
 %   \mymarg{argument} to the \emph{prop list}, then checks the
 %   state of the variable \myhlc|\l_@@_store_ref_key_bool| handled by the
 %   \mykey[env]{save-ref} key and calls the function \myhlc|\@@_store_internal_ref:|
@@ -11391,7 +11537,7 @@ all the worksheets are as follows:
 %   this, if the \mykey[env]{show-ans} or \mykey[env]{show-pos} keys are active, it
 %   shows the \emph{\enquote{wrapped}} \mymarg{argument}.
 %    \begin{macrocode}
-\cs_new_protected:Nn \@@_store_anskey_arg:n
+\cs_new_protected:Nn \@@_store_anskey_item:n
   {
     \int_gincr:N \g_@@_item_anskey_int
     \@@_store_addto_prop:n {#1}
@@ -11479,7 +11625,6 @@ all the worksheets are as follows:
       }
     \@@_store_addto_seq:V \l_@@_store_anskey_arg_tl
   }
-\cs_generate_variant:Nn \@@_store_anskey_arg:n { e }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -11684,28 +11829,13 @@ all the worksheets are as follows:
 % \begin{macro}[int]{\@@_anskey_safe_outer:, \@@_anskey_safe_inner:}
 %   The \myhlc|\@@_anskey_safe_outer:| function will return the
 %   appropriate messages when the command is executed outside the
-%   environment in which the \mykey[env]{save-ans} key was activated or
-%   inside the \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} or
-%   \myenv*[no-index]{keyanspic} environments.
+%   environment in which the \mykey[env]{save-ans} key was activated.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_anskey_safe_outer:
   {
     \bool_lazy_or:nnF { \l_@@_store_active_bool } { \@@_in_keyans_p: }
       {
         \msg_error:nnnn { enumext } { anskey-wrong-place }{ anskey }{ enumext }
-      }
-    \int_compare:nNnT { \l_@@_keyans_level_int } = { 1 }
-      {
-        \msg_error:nnnn { enumext } { command-wrong-place }{ anskey }{ keyans }
-      }
-    \int_compare:nNnT { \l_@@_keyans_level_h_int } = { 1 }
-      {
-        \msg_error:nnnn { enumext } { command-wrong-place }{ anskey }{ keyans* }
-      }
-    \int_compare:nNnT { \l_@@_keyans_pic_level_int } = { 1 }
-      {
-        \msg_error:nnnn { enumext }
-          { command-wrong-place }{ anskey }{ keyanspic }
       }
   }
 %    \end{macrocode}
@@ -11720,7 +11850,7 @@ all the worksheets are as follows:
       {
         \msg_error:nn { enumext } { anskey-nested }
       }
-    \bool_if:NF \l_@@_item_number_bool
+    \bool_lazy_or:nnF { \l_@@_item_number_bool } { \@@_in_keyans_p: }
       {
         \msg_error:nn { enumext } { anskey-unnumber-item }
       }
@@ -11839,18 +11969,9 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}[int]{anskey-env-wrong, anskey-env-key-unknown,
-%                    anskey-env-key-value-unknown}
+% \begin{macro}[int]{anskey-env-key-unknown, anskey-env-key-value-unknown}
 % Messages used by \myenv*[no-index]{anskey*} environment.
 %    \begin{macrocode}
-\msg_new:nnnn { enumext } { anskey-env-wrong }
-  {
-    The~environment~anskey*~cannot~be~used~in~'#1'~\msg_line_context:.
-  }
-  {
-    'anskey*'~can~only~be~used~with~the~key~'save-ans'~in~
-    'enumext'~or~'enumext*'.
-  }
 \msg_new:nnnn { enumext } { anskey-env-key-unknown }
   {
     The~key~'#1'~is~unknown~by~environment~
@@ -12012,27 +12133,13 @@ all the worksheets are as follows:
 %                    \@@_store_anskey_env:n}
 %   The function \myhlc|\@@_anskey_env_safe_outer:| will return the
 %   appropriate messages when \myenv*[no-index]{anskey*} is executed outside the
-%   environment in which the \mykey[env]{save-ans} key was activated
-%   or within the \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} or \myenv*[no-index]{keyanspic}
-%   environments.
+%   environment in which the \mykey[env]{save-ans} key was activated.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_anskey_env_safe_outer:
   {
     \bool_lazy_or:nnF { \l_@@_store_active_bool } { \@@_in_keyans_p: }
       {
         \msg_error:nnn { enumext } { anskey-env-error } { anskey* }
-      }
-    \int_compare:nNnT { \l_@@_keyans_level_int } = { 1 }
-      {
-        \msg_error:nnn { enumext } { anskey-env-wrong }{ keyans }
-      }
-    \int_compare:nNnT { \l_@@_keyans_level_h_int } = { 1 }
-      {
-        \msg_error:nnn { enumext } { anskey-env-wrong } { keyans* }
-      }
-    \int_compare:nNnT { \l_@@_keyans_pic_level_int } = { 1 }
-      {
-        \msg_error:nnn { enumext } { anskey-env-wrong } { keyanspic }
       }
   }
 %    \end{macrocode}
@@ -12042,7 +12149,7 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_anskey_env_safe_inner:
   {
-    \bool_if:NF \l_@@_item_number_bool
+    \bool_lazy_or:nnF { \l_@@_item_number_bool } { \@@_in_keyans_p: }
       {
         \msg_error:nn { enumext } { anskey-unnumber-item }
       }
@@ -12365,7 +12472,9 @@ all the worksheets are as follows:
     \@@_keyans_addto_seq_link:
   }
 %    \end{macrocode}
-%   Checks if the \mykey[env]{save-ref} key is active along with the
+%   Adds the function \myhlc|\@@_keyans_print_solution:n|, which prints the
+%   solution of the question if there is one, and
+%   checks if the \mykey[env]{save-ref} key is active along with the
 %   \mypkg[no-index]{hyperref} package load, if both conditions are met, it will
 %   create the |\hyperlink| and then store using the
 %   \myhlc|\@@_store_addto_seq:V| function.
@@ -12374,6 +12483,18 @@ all the worksheets are as follows:
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_keyans_addto_seq_link:
   {
+    \tl_if_empty:NF \l_@@_store_name_tl
+      {
+        \tl_put_right:Ne \l_@@_store_current_label_tl
+          {
+            \exp_not:N \@@_keyans_print_solution:n
+              {
+                \l_@@_store_name_tl \c_colon_str
+                \int_eval:n
+                  { \prop_count:c { g_@@_ \l_@@_store_name_tl _prop } }
+              }
+          }
+      }
     \bool_lazy_and:nnT
       { \bool_if_p:N \l_@@_store_ref_key_bool }
       { \bool_if_p:N \l_@@_hyperref_bool }
@@ -12391,6 +12512,164 @@ all the worksheets are as follows:
     \bool_if:NT \l_@@_check_answers_bool
       {
         \int_gincr:N \g_@@_item_anskey_int
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsubsection{The solution stored by \cs[no-index]{anskey} and \env{anskey*}}\label{subsubsec:keyans-solution}
+%
+% Inside \myenv*[no-index]{keyans}, \myenv*[no-index]{keyans*} and
+% \myenv*[no-index]{keyanspic} the answer is the \mymeta{label} stored by |\item*| or
+% |\anspic*|, so the \mymeta{content} passed to |\anskey| or
+% \myenv*[no-index]{anskey*} does not create another one. It is saved apart, as the
+% solution of the question, and the \emph{sequence} only contains a call to the
+% function that prints it. In this way the solution can be written before or
+% after the correct option, and the \emph{prop list}, |\getkeyans| and
+% the \mykey{check-ans} key are not affected.
+%
+% \begin{macro}[int]{keyans-solution-keys}
+% Message used when |\anskey| or \myenv*[no-index]{anskey*} receive keys
+% for |\item| inside these environments.
+%    \begin{macrocode}
+\msg_new:nnnn { enumext } { keyans-solution-keys }
+  {
+    The~keys~for~'\token_to_str:N \item'~do~nothing~in~the~solution~of~
+    a~question~\msg_line_context:.
+  }
+  {
+    The~solution~is~printed~next~to~the~label~stored~by~the~environment.
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_keyans_solution_name:, \@@_keyans_remove_solution:}
+%   The function \myhlc|\@@_keyans_solution_name:| returns \mymeta{store name
+%   \textnormal{\textcolor{red}{:}} position} of the question. If |\item*| or
+%   |\anspic*| have already been executed, it is the last position of the \emph{prop
+%   list}, otherwise it is the next one.
+%    \begin{macrocode}
+\cs_new:Nn \@@_keyans_solution_name:
+  {
+    \l_@@_store_name_tl \c_colon_str
+    \int_eval:n
+      {
+        \prop_count:c { g_@@_ \l_@@_store_name_tl _prop }
+        \int_compare:nNnT { \g_@@_check_starred_cmd_int } = { 0 } { + 1 }
+      }
+  }
+%    \end{macrocode}
+%   The function \myhlc|\@@_keyans_remove_solution:| is executed at the end of an
+%   environment without |\item*| or |\anspic*|, whose solution would be
+%   printed in the next question.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_keyans_remove_solution:
+  {
+    \tl_if_empty:NF \l_@@_store_name_tl
+      {
+        \prop_gremove:Ne \g_@@_keyans_solution_prop
+          { \@@_keyans_solution_name: }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_keyans_solution_keys:, \@@_keyans_store_solution:n}
+%   The function \myhlc|\@@_keyans_solution_keys:| writes a warning if any of the
+%   keys \mykey[anskey,anskey*]{break-col}, \mykey[anskey,anskey*]{item-join},
+%   \mykey[anskey,anskey*]{item-star}, \mykey[anskey,anskey*]{item-sym*} or
+%   \mykey[anskey,anskey*]{item-pos*} is used, since here there is no |\item| to modify.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_keyans_solution_keys:
+  {
+    \bool_lazy_any:nT
+      {
+        { \l_@@_store_columns_break_bool }
+        { \l_@@_store_item_star_bool }
+        { \int_compare_p:nNn { \l_@@_store_item_join_int } > { 0 } }
+        { \bool_not_p:n { \tl_if_empty_p:N \l_@@_store_item_symbol_tl } }
+        {
+          \bool_not_p:n
+            {
+              \dim_compare_p:nNn
+                { \l_@@_store_item_symbol_sep_dim } = { \c_zero_dim }
+            }
+        }
+      }
+      { \msg_warning:nn { enumext } { keyans-solution-keys } }
+  }
+%    \end{macrocode}
+%   The function \myhlc|\@@_keyans_store_solution:n| saves the solution. If the question
+%   already has one, the new one is added after it with the separation set by
+%   the \mykey[env]{solution-sep} key. It does nothing without a \emph{store name},
+%   whose error has already been reported, nor while the argument
+%   of |\anspic| is being measured.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_keyans_store_solution:n
+  {
+    \bool_lazy_or:nnF
+      { \l_@@_anspic_measure_bool } { \tl_if_empty_p:N \l_@@_store_name_tl }
+      {
+        \@@_keyans_solution_keys:
+        \prop_get:NeNTF \g_@@_keyans_solution_prop
+          { \@@_keyans_solution_name: } \l_@@_keyans_solution_tl
+          {
+            \tl_put_right:Nn \l_@@_keyans_solution_tl
+              { \l_@@_print_solution_sep_tl #1 }
+          }
+          { \tl_set:Nn \l_@@_keyans_solution_tl {#1} }
+        \prop_gput:NeV \g_@@_keyans_solution_prop
+          { \@@_keyans_solution_name: } \l_@@_keyans_solution_tl
+        \bool_lazy_and:nnT
+          { \l_@@_print_solution_bool }
+          { \l_@@_show_answer_bool || \l_@@_show_position_bool }
+          { \@@_keyans_show_solution:n {#1} }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_keyans_show_solution:n}
+%   The function \myhlc|\@@_keyans_show_solution:n| shows the solution with the
+%   \mykey[env]{wrap-ans} key when the \mykey[env]{show-ans} or \mykey[env]{show-pos} keys
+%   are active, without the \emph{\enquote{mark}}, which is already next to the
+%   \mymeta{label} of the correct option. In \myenv*[no-index]{keyanspic} the solution
+%   is kept in \myhlc|\g_@@_anspic_solution_tl| to show it below the environment.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_keyans_show_solution:n
+  {
+    \int_compare:nNnTF { \l_@@_keyans_pic_level_int } = { 1 }
+      {
+        \tl_gput_right:Nn \g_@@_anspic_solution_tl
+          { \par \mode_leave_vertical: \@@_anskey_wrapper:n {#1} }
+      }
+      {
+        \par
+        \mode_leave_vertical:
+        \@@_anskey_wrapper:n {#1}
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}[int]{\@@_keyans_print_solution:n}
+%   The function \myhlc|\@@_keyans_print_solution:n| is stored in the \emph{sequence} next to
+%   the \mymeta{label} of the correct option, with \mymeta{store name
+%   \textnormal{\textcolor{red}{:}} position} in `|#1|'. When |\printkeyans| executes
+%   it, it prints the solution after the separation set by the
+%   \mykey[env]{solution-sep} key, if the question has one and the \mykey[env]{solution} key
+%   is true.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_keyans_print_solution:n
+  {
+    \bool_if:NT \l_@@_print_solution_bool
+      {
+        \prop_get:NnNT \g_@@_keyans_solution_prop
+          {#1} \l_@@_keyans_solution_tl
+          {
+            \tl_use:N \l_@@_print_solution_sep_tl
+            \tl_use:N \l_@@_keyans_solution_tl
+          }
       }
   }
 %    \end{macrocode}
@@ -14479,7 +14758,7 @@ all the worksheets are as follows:
 %   (\S\ref{fun:item-width-enumext}) and executes the code set by the key
 %   \mykey[env]{first}.
 %    \begin{macrocode}
-\NewDocumentEnvironment{enumext}{ O{} }
+\NewDocumentEnvironment{enumext}{ +O{} }
   {
     \@@_safe_exec:
     \@@_parse_keys:n {#1}
@@ -15447,10 +15726,12 @@ all the worksheets are as follows:
       }
 %    \end{macrocode}
 %   Finally it checks if |\anspic*| has been used and sets the counter
-%   |enumXvi| to zero.
+%   |enumXvi| to zero, then the solutions kept by |\anskey| are shown.
 %    \begin{macrocode}
     \@@_check_starred_cmd:n { anspic }
     \@@_counter_set:vn { l_@@_counter_vi_tl } { 0 }
+    \tl_use:N \g_@@_anspic_solution_tl
+    \tl_gclear:N \g_@@_anspic_solution_tl
   }
 %    \end{macrocode}
 % \end{macro}
@@ -15480,7 +15761,8 @@ all the worksheets are as follows:
 %                    \@@_anspic_print:V, \@@_anspic_row:n, \@@_anspic_exec:}
 %   If the key \mykey[env]{label-pos} is set \enquote{below}, the \myhlc|\@@_anspic_body_dim:n|
 %   function will set the value of \myhlc|\l_@@_anspic_body_htdp_dim| equal to the \enquote{height
-%   plus depth} of the \emph{mandatory argument}.
+%   plus depth} of the \emph{mandatory argument}. The boolean
+%   \myhlc|\l_@@_anspic_measure_bool| prevents |\anskey| from storing twice.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_anspic_body_dim:n
   {
@@ -15490,7 +15772,11 @@ all the worksheets are as follows:
           {
             \tag_suspend:n {keyanspic}
           }
-        \vbox_set:Nn \l_@@_anspic_body_box {#1}
+        \vbox_set:Nn \l_@@_anspic_body_box
+          {
+            \bool_set_true:N \l_@@_anspic_measure_bool
+            #1
+          }
         \dim_set:Nn \l_@@_anspic_body_htdp_dim
           {
             \box_ht_plus_dp:N \l_@@_anspic_body_box
@@ -16136,7 +16422,7 @@ all the worksheets are as follows:
 %    and closed with the functions \myhlc|\@@_start_starred_list:nn| and
 %    \myhlc|\@@_stop_starred_list:n|.
 %    \begin{macrocode}
-\NewDocumentEnvironment{enumext*}{ o }
+\NewDocumentEnvironment{enumext*}{ +o }
   {
     \@@_safe_exec_vii:
     \@@_parse_keys_vii:n {#1}
@@ -17657,6 +17943,19 @@ all the worksheets are as follows:
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}[int]{\@@_solution_default:}
+%   The function \myhlc|\@@_solution_default:| returns the keys \mykey[env]{solution} and
+%   \mykey[env]{solution-sep} to their default values, so what is set for the
+%   environments of the document does not change what |\printkeyans| prints.
+%    \begin{macrocode}
+\cs_new_protected:Nn \@@_solution_default:
+  {
+    \keys_set:nn { enumext / level-1 }
+      { solution = true, solution-sep = { ~ } }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}[int]{\@@_printkeyans:nnn}
 %   The internal function \myhlc|\@@_printkeyans:nnn| will check
 %   for the existence of the \emph{sequence}, if it does not exist
@@ -17687,6 +17986,7 @@ all the worksheets are as follows:
                       { enumext* }
                   }
                   {
+                    \@@_solution_default:
                     \tl_use:N \l_@@_print_keyans_starred_tl
                     \bool_set_true:N \l_@@_base_line_fix_bool
                     \bool_set_true:N \l_@@_print_keyans_star_bool
@@ -17725,10 +18025,11 @@ all the worksheets are as follows:
 %   restored, then the \emph{\enquote{precompiled keys}} are run and finally the
 %   stored content is printed.
 %    \begin{macrocode}
-\NewDocumentCommand \printkeyans { s O{} m }
+\NewDocumentCommand \printkeyans { s +O{} m }
   {
     \group_begin:
       \@@_default_restore:
+      \@@_solution_default:
       \bool_set_true:N \l_@@_print_keyans_cmd_bool
       \tl_use:N \l_@@_print_keyans_i_tl
       \tl_use:N \l_@@_print_keyans_ii_tl
@@ -18878,8 +19179,8 @@ all the worksheets are as follows:
 % \end{macro}
 %
 % \begin{macro}[int]{command-wrong-place}
-% Message used by the commands |\anskey| in \S\ref{cmd:anskey} and |\anspic| in
-% \S\ref{cmd:anspic} when they are used in the wrong place.
+% Message used by the command |\anspic| in \S\ref{cmd:anspic} when it is used
+% in the wrong place.
 %    \begin{macrocode}
 \msg_new:nnnn { enumext } { command-wrong-place }
   {

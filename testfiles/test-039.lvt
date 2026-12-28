@@ -1,0 +1,96 @@
+% test-039.lvt -- estructura etiquetada de las soluciones de las preguntas
+%
+% Hecho con cariño por Pablo González L. <pablgonz@educarchile.cl>
+% para que enumext siga funcionando igual de bien después de cada cambio.
+%
+% Regresion:  l3build save test-039
+%             l3build check test-039
+%
+% Test de regresion del etiquetado (tagged PDF) de \anskey y anskey* dentro de
+% keyans, keyans* y keyanspic. El log guarda el arbol de etiquetas
+% (\SHOWPDFTAGS). Los casos sin etiquetado estan en test-038.
+\input{regression-test}
+
+\DocumentMetadata
+  {
+    lang=en-US,
+    pdfversion=2.0,
+    pdfstandard=ua-2,
+    tagging=on,
+  }
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { all }
+\ExplSyntaxOff
+\usepackage{enumext}
+\usepackage{hyperref}
+\hypersetup
+  {
+    pdfdisplaydoctitle = true,
+    pdftitle           = {test-039: tagged solutions of enumext},
+  }
+\begin{document}
+
+\section*{A. Stored solutions}
+
+% Estructura: listas normales; las soluciones no se imprimen.
+\begin{enumext}[save-ans=one, save-ref=true]
+  \item Question A.
+    \begin{keyans}
+      \item First
+      \item* Second (correct) \anskey{Solution A}
+    \end{keyans}
+  \item Question B.
+    \begin{keyans*}[columns=2]
+      \item* First (correct)
+        \begin{anskey*}
+          Solution \verb|B|
+        \end{anskey*}
+      \item Second
+    \end{keyans*}
+  \item Question C.
+    \begin{keyanspic}
+      \anspic{X}
+      \anspic*{Y \anskey{Solution C}}
+    \end{keyanspic}
+\end{enumext}
+
+% Estructura: un LI por pregunta, la solucion en el mismo parrafo.
+\printkeyans{one}
+
+% Estructura: lo mismo en la lista horizontal, sin las soluciones.
+\printkeyans*[solution=false]{one}
+
+% Estructura: la solucion en su propio parrafo dentro del LBody.
+\printkeyans[solution-sep={\par}]{one}
+
+\section*{B. Solutions shown in the document}
+
+% Estructura: la solucion dentro del LBody de la alternativa, y despues de la
+% lista de keyanspic en el LBody de la pregunta.
+\begin{enumext}[save-ans=two, show-ans=true]
+  \item Question A.
+    \begin{keyans}
+      \item First
+      \item* Second (correct) \anskey{Solution A}
+    \end{keyans}
+  \item Question B.
+    \begin{keyans*}[columns=2]
+      \item* First (correct) \anskey{Solution B}
+      \item Second
+    \end{keyans*}
+  \item Question C.
+    \begin{keyanspic}
+      \anspic{X}
+      \anspic*{Y \anskey{Solution C}}
+    \end{keyanspic}
+    Text after the environment.
+\end{enumext}
+
+\START
+
+\SHOWPDFTAGS
+
+\OMIT
+
+\end{document}
