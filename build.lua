@@ -33,8 +33,8 @@
 
 -- General package identification
 module     = "enumext"
-pkgversion = "2.9"
-pkgdate    = "2026-12-27"
+pkgversion = "3.0"
+pkgdate    = "2026-12-31"
 ltxrelease = "2026-11-01"
 
 -- Configuration of files for build and installation

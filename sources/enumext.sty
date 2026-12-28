@@ -45,7 +45,7 @@
         later.~Update~your~TeX~distribution.
       }
   }
-\ProvidesExplPackage {enumext} {2026-12-27} {2.9} {Enumerate exercise sheets}
+\ProvidesExplPackage {enumext} {2026-12-31} {3.0} {Enumerate exercise sheets}
 \hook_gput_code:nnn {begindocument} {enumext}
   {
     \IfPackageLoadedTF { multicol }
@@ -292,6 +292,10 @@
 \tl_new:N   \g__enumext_store_name_tl
 \tl_new:N   \l__enumext_store_current_label_tl
 \tl_new:N   \l__enumext_store_current_opt_arg_tl
+\prop_new:N \g__enumext_keyans_solution_prop
+\tl_new:N   \l__enumext_keyans_solution_tl
+\tl_new:N   \g__enumext_anspic_solution_tl
+\bool_new:N \l__enumext_anspic_measure_bool
 \bool_new:N \l__enumext_check_answers_bool
 \bool_new:N \g__enumext_check_ans_key_bool
 \tl_new:N   \l__enumext_check_start_line_env_tl
@@ -2398,7 +2402,7 @@
   }
 \cs_new_protected:Nn \__enumext_resume_counter:
   {
-    \cs_set:Nn \__enumext_tmp:n
+    \cs_set_protected:Nn \__enumext_tmp:n
       {
         \bool_if:cT { l__enumext_resume_count_ \__enumext_suffix:n {##1} _bool }
           {
@@ -2599,7 +2603,7 @@
   }
 \cs_new_protected:Nn \__enumext_resume_integer_series:
   {
-    \cs_set:Nn \__enumext_tmp:n
+    \cs_set_protected:Nn \__enumext_tmp:n
       {
         \int_if_exist:cT { g__enumext_series_ \l__enumext_series_name_tl _
           \__enumext_suffix:n {##1} _int }
@@ -2647,7 +2651,7 @@
   }
 \cs_new_protected:Nn \__enumext_resume_star:
   {
-    \cs_set:Nn \__enumext_tmp:n
+    \cs_set_protected:Nn \__enumext_tmp:n
       {
         \tl_if_empty:cTF { g__enumext_resume_last_keys_ \__enumext_suffix:n {##1} _tl }
           {
@@ -2883,7 +2887,7 @@
   }
 \cs_new_protected:Nn \__enumext_standard_reset_key_star:
   {
-    \cs_set:Nn \__enumext_tmp:n
+    \cs_set_protected:Nn \__enumext_tmp:n
       {
         \int_if_exist:cT { c@ __enumext_resume_ \__enumext_suffix:n {##1} _int }
           {
@@ -2994,6 +2998,10 @@
     \bool_set_true:N \l__enumext_store_active_bool
     \bool_set_true:N \l__enumext_check_answers_bool
     \tl_gset:NV \g__enumext_store_name_tl \l__enumext_store_name_tl
+    \__enumext_storing_new:
+  }
+\cs_new_protected:Nn \__enumext_storing_new:
+  {
     \prop_if_exist:cF { g__enumext_ \l__enumext_store_name_tl _prop }
       {
         \msg_info:nnV { enumext } { store-prop } \l__enumext_store_name_tl
@@ -3153,6 +3161,7 @@
       {
         \msg_warning:nnnV
           { enumext } { missing-starred }{#1} \l__enumext_check_start_line_env_tl
+        \__enumext_keyans_remove_solution:
       }
     \int_compare:nNnT
       { \g__enumext_check_starred_cmd_int } > { 1 }
@@ -3221,6 +3230,12 @@
         save-ref .bool_set:N = \l__enumext_store_ref_key_bool,
         save-ref .initial:n = false,
         save-ref .value_required:n = true,
+        solution .bool_set:N = \l__enumext_print_solution_bool,
+        solution .initial:n = true,
+        solution .value_required:n = true,
+        solution-sep .tl_set:N = \l__enumext_print_solution_sep_tl,
+        solution-sep .initial:n = { ~ },
+        solution-sep .value_required:n = true,
         show-ans .bool_set:N = \l__enumext_show_answer_bool,
         show-ans .initial:n = false,
         show-ans .value_required:n = true,
@@ -3249,11 +3264,7 @@
             { mark-pos } { left,~right,~center } { \exp_not:n {##1} },
 
         wrap-ans  .cs_set_protected:Np = \__enumext_anskey_wrapper:n ##1,
-        wrap-ans  .initial:n =
-                    {
-                      \fbox{\parbox[t]{\dimeval{\itemwidth -2\fboxsep
-                        -2\fboxrule}}{##1}}
-                    },
+        wrap-ans  .initial:n = { \__enumext_anskey_default_wrapper:n {##1} },
         wrap-ans  .value_required:n = true,
         mark-ans* .code:n =
           {
@@ -3534,6 +3545,13 @@
             \tl_use:N \l__enumext_label_copy_vii_tl
           }
       }
+    \bool_if:NT \l__enumext_store_outer_bool
+      {
+        \tl_set:Ne \l__enumext_newlabel_arg_two_tl
+          {
+            \exp_not:N \exp_not:n { \exp_not:V \l__enumext_store_outer_label_tl }
+          }
+      }
     \tl_put_right:Ne \l__enumext_newlabel_arg_one_tl
       {
         \l__enumext_store_name_tl \c_colon_str
@@ -3569,9 +3587,57 @@
   {
     Leave~math~mode~before~using~'#1'.
   }
+\msg_new:nnn { enumext } { anskey-item-keys }
+  {
+    The~keys~for~'\token_to_str:N \item'~do~nothing~in~#1~\msg_line_context:.
+  }
+\cs_new_protected:Nn \__enumext_anskey_item_keys:n
+  {
+    \bool_lazy_any:nT
+      {
+        { \l__enumext_store_columns_break_bool }
+        { \l__enumext_store_item_star_bool }
+        { \int_compare_p:nNn { \l__enumext_store_item_join_int } > { 0 } }
+        { \bool_not_p:n { \tl_if_empty_p:N \l__enumext_store_item_symbol_tl } }
+        {
+          \bool_not_p:n
+            {
+              \dim_compare_p:nNn
+                { \l__enumext_store_item_symbol_sep_dim } = { \c_zero_dim }
+            }
+        }
+      }
+      {
+        \msg_warning:nnn { enumext } { anskey-item-keys } {#1}
+        \bool_set_false:N \l__enumext_store_columns_break_bool
+        \bool_set_false:N \l__enumext_store_item_star_bool
+        \int_zero:N \l__enumext_store_item_join_int
+      }
+  }
 \cs_new_protected:Nn \__enumext_store_anskey_arg:n
   {
-    \int_gincr:N \g__enumext_item_anskey_int
+    \__enumext_in_keyans:TF
+      { \__enumext_keyans_store_solution:n {#1} }
+      {
+        \bool_if:NT \l__enumext_store_outer_bool
+          {
+            \__enumext_store_outer_prepare:
+          }
+        \bool_if:NT \l__enumext_inline_active_bool
+          {
+            \unskip
+            \__enumext_anskey_item_keys:n { a~list~with~the~key~'inline' }
+          }
+        \__enumext_store_anskey_item:n {#1}
+      }
+  }
+\cs_generate_variant:Nn \__enumext_store_anskey_arg:n { e }
+\cs_new_protected:Nn \__enumext_store_anskey_item:n
+  {
+    \bool_if:NF \l__enumext_store_outer_bool
+      {
+        \int_gincr:N \g__enumext_item_anskey_int
+      }
     \__enumext_store_addto_prop:n {#1}
     \bool_if:NT \l__enumext_store_ref_key_bool
       {
@@ -3593,6 +3659,13 @@
         \tl_put_right:Ne \l__enumext_store_anskey_arg_tl
           {
             ( \exp_not:V \l__enumext_store_item_join_int )
+          }
+      }
+    \tl_if_empty:NF \l__enumext_store_outer_label_tl
+      {
+        \tl_put_right:Ne \l__enumext_store_anskey_arg_tl
+          {
+            [ { \exp_not:V \l__enumext_store_outer_label_tl } ]
           }
       }
     \bool_if:NTF \l__enumext_store_item_star_bool
@@ -3626,18 +3699,42 @@
       {
         \tl_put_right:Ne \l__enumext_store_anskey_arg_tl
           {
-            \hfill \exp_not:N \hyperlink
+            \exp_not:N \__enumext_anskey_ref_fill: \exp_not:N \hyperlink
               { \exp_not:V \l__enumext_newlabel_arg_one_tl }
               { \exp_not:V \l__enumext_mark_ref_sym_tl }
           }
       }
     \__enumext_store_addto_seq:V \l__enumext_store_anskey_arg_tl
   }
-\cs_generate_variant:Nn \__enumext_store_anskey_arg:n { e }
+\cs_new_protected:Nn \__enumext_anskey_default_wrapper:n
+  {
+    \bool_if:NTF \l__enumext_inline_active_bool
+      { \fbox{#1} }
+      {
+        \fbox{\parbox[t]{\dimeval{\itemwidth -2\fboxsep -2\fboxrule}}{#1}}
+      }
+  }
+\cs_new_protected:Nn \__enumext_anskey_show_inline:n
+  {
+    \space
+    \tl_use:N \l__enumext_mark_answer_sym_tl
+    \nobreakspace
+    \__enumext_anskey_wrapper:n {#1}
+  }
+\cs_new_protected:Nn \__enumext_anskey_ref_fill:
+  {
+    \bool_if:NTF \l__enumext_inline_active_bool { \nobreakspace } { \hfill }
+  }
 \cs_new_protected:Nn \__enumext_anskey_show_wrap_arg:n
   {
+    \bool_if:NTF \l__enumext_inline_active_bool
+      { \__enumext_anskey_show_inline:n {#1} }
+      { \__enumext_anskey_show_display:n {#1} }
+  }
+\cs_new_protected:Nn \__enumext_anskey_show_display:n
+  {
     \par
-    \bool_if:NTF \l__enumext_starred_bool
+    \bool_lazy_or:nnTF { \l__enumext_starred_bool } { \l__enumext_store_outer_bool }
       {
         \dim_compare:nNnT { \l__enumext_mark_sym_sep_dim } = { \c_zero_dim }
           {
@@ -3682,13 +3779,118 @@
         \__enumext_anskey_show_wrap_arg:n {#1}
       }
   }
+\bool_new:N \l__enumext_store_outer_bool
+\tl_new:N   \l__enumext_store_outer_label_tl
+\prop_new:N \g__enumext_store_outer_label_prop
+\tl_new:N   \l__enumext_store_outer_widths_tl
+\msg_new:nnnn { enumext } { anskey-outer-ignored }
+  {
+    The~key~'#1'~does~nothing~here~\msg_line_context:.
+  }
+  {
+    The~keys~'save-ans'~and~'item-label'~are~for~the~answers~written~outside~
+    the~environments~with~the~key~'save-ans'.
+  }
+\msg_new:nnn { enumext } { anskey-outer-star }
+  {
+    The~keys~'item-star',~'item-sym*'~and~'item-pos*'~do~nothing~in~an~answer~
+    with~its~own~label~\msg_line_context:.
+  }
+\cs_new_protected:Nn \__enumext_anskey_outer_start:nn
+  {
+    \bool_lazy_or:nnF { \l__enumext_store_active_bool } { \__enumext_in_keyans_p: }
+      {
+        \tl_if_novalue:nF {#2}
+          {
+            \keys_set_groups:nnn { enumext / #1 } { outer } {#2}
+          }
+      }
+  }
+\cs_new_protected:Nn \__enumext_anskey_outer_set:n
+  {
+    \bool_if:NF \l__enumext_store_outer_bool
+      {
+        \bool_lazy_or:nnTF { \l__enumext_store_active_bool } { \__enumext_in_keyans_p: }
+          { \msg_warning:nnn { enumext } { anskey-outer-ignored } { save-ans } }
+          {
+            \tl_set:Ne \l__enumext_store_name_tl {#1}
+            \tl_if_empty:NF \l__enumext_store_name_tl
+              {
+                \bool_set_true:N \l__enumext_store_outer_bool
+                \bool_set_true:N \l__enumext_store_active_bool
+                \bool_set_true:N \l__enumext_check_answers_bool
+                \bool_set_true:N \l__enumext_item_number_bool
+                \bool_set_false:N \l__enumext_starred_bool
+                \tl_set_eq:NN \l__enumext_store_outer_label_tl \@currentlabel
+                \__enumext_storing_new:
+              }
+          }
+      }
+  }
+\cs_new_protected:Nn \__enumext_anskey_outer_label:n
+  {
+    \bool_if:NTF \l__enumext_store_outer_bool
+      { \tl_set:Nn \l__enumext_store_outer_label_tl {#1} }
+      { \msg_warning:nnn { enumext } { anskey-outer-ignored } { item-label } }
+  }
+\cs_new_protected:Nn \__enumext_store_outer_prepare:
+  {
+    \mode_if_horizontal:T { \unskip }
+    \dim_zero:N \parindent
+    \dim_set_eq:NN \itemwidth \linewidth
+    \tl_if_empty:NF \l__enumext_store_outer_label_tl
+      {
+        \prop_get:NVNF \g__enumext_store_outer_label_prop
+          \l__enumext_store_name_tl \l__enumext_store_outer_widths_tl
+          { \tl_clear:N \l__enumext_store_outer_widths_tl }
+        \tl_put_right:Ne \l__enumext_store_outer_widths_tl
+          { { \exp_not:V \l__enumext_store_outer_label_tl } }
+        \prop_gput:NVV \g__enumext_store_outer_label_prop
+          \l__enumext_store_name_tl \l__enumext_store_outer_widths_tl
+      }
+    \bool_lazy_any:nT
+      {
+        { \l__enumext_store_item_star_bool }
+        { \bool_not_p:n { \tl_if_empty_p:N \l__enumext_store_item_symbol_tl } }
+        {
+          \bool_not_p:n
+            {
+              \dim_compare_p:nNn
+                { \l__enumext_store_item_symbol_sep_dim } = { \c_zero_dim }
+            }
+        }
+      }
+      {
+        \msg_warning:nn { enumext } { anskey-outer-star }
+        \bool_set_false:N \l__enumext_store_item_star_bool
+      }
+  }
+\cs_new_protected:Nn \__enumext_store_outer_labelwidth:nn
+  {
+    \prop_get:NnNT \g__enumext_store_outer_label_prop
+      {#1} \l__enumext_store_outer_widths_tl
+      {
+        \tl_map_inline:Nn \l__enumext_store_outer_widths_tl
+          {
+            \hbox_set:Nn \l__enumext_label_width_by_box
+              { \tl_use:c { l__enumext_label_font_style_ #2 _tl } ##1 }
+            \dim_set:cn { l__enumext_labelwidth_ #2 _dim }
+              {
+                \dim_max:nn
+                  { \dim_use:c { l__enumext_labelwidth_ #2 _dim } }
+                  { \box_wd:N \l__enumext_label_width_by_box }
+              }
+          }
+      }
+  }
 \int_new:N \l__enumext_anskey_level_int
 \msg_new:nnnn { enumext } { anskey-wrong-place }
   {
     Wrong~place~for~command~'\c_backslash_str #1'~\msg_line_context:.
   }
   {
-    '\c_backslash_str #1'~works~in~the~environment~'#2'.
+    '\c_backslash_str #1'~works~in~the~environment~'#2'~with~the~key~
+    'save-ans'~or~with~this~key~in~its~optional~argument.
   }
 \msg_new:nnnn { enumext } { anskey-nested }
   {
@@ -3730,6 +3932,11 @@
     item-sym* .value_required:n = true,
     item-pos* .dim_set:N = \l__enumext_store_item_symbol_sep_dim,
     item-pos* .value_required:n = true,
+    item-label .code:n = { \__enumext_anskey_outer_label:n {#1} },
+    item-label .value_required:n = true,
+    save-ans  .code:n = { \__enumext_anskey_outer_set:n {#1} },
+    save-ans  .value_required:n = true,
+    save-ans  .groups:n = { outer },
     unknown   .code:n = { \__enumext_anskey_unknown:n {#1} },
   }
 \cs_new_protected:Nn \__enumext_anskey_unknown:n
@@ -3760,19 +3967,6 @@
       {
         \msg_error:nnnn { enumext } { anskey-wrong-place }{ anskey }{ enumext }
       }
-    \int_compare:nNnT { \l__enumext_keyans_level_int } = { 1 }
-      {
-        \msg_error:nnnn { enumext } { command-wrong-place }{ anskey }{ keyans }
-      }
-    \int_compare:nNnT { \l__enumext_keyans_level_h_int } = { 1 }
-      {
-        \msg_error:nnnn { enumext } { command-wrong-place }{ anskey }{ keyans* }
-      }
-    \int_compare:nNnT { \l__enumext_keyans_pic_level_int } = { 1 }
-      {
-        \msg_error:nnnn { enumext }
-          { command-wrong-place }{ anskey }{ keyanspic }
-      }
   }
 \cs_new_protected:Nn \__enumext_anskey_safe_inner:
   {
@@ -3781,7 +3975,7 @@
       {
         \msg_error:nn { enumext } { anskey-nested }
       }
-    \bool_if:NF \l__enumext_item_number_bool
+    \bool_lazy_or:nnF { \l__enumext_item_number_bool } { \__enumext_in_keyans_p: }
       {
         \msg_error:nn { enumext } { anskey-unnumber-item }
       }
@@ -3793,8 +3987,9 @@
   }
 \NewDocumentCommand \anskey { o +m }
   {
-    \__enumext_anskey_safe_outer:
     \group_begin:
+      \__enumext_anskey_outer_start:nn { anskey } {#1}
+      \__enumext_anskey_safe_outer:
       \bool_if:NT \l__enumext_check_answers_bool
         {
           \tl_if_novalue:nF {#1}
@@ -3827,14 +4022,6 @@
   {
     The~environment~'#1'~is~defined~internally~
     for~the~'save-ans'~key~with~save-ans~key~active.~See~documentation.
-  }
-\msg_new:nnnn { enumext } { anskey-env-wrong }
-  {
-    The~environment~anskey*~cannot~be~used~in~'#1'~\msg_line_context:.
-  }
-  {
-    'anskey*'~can~only~be~used~with~the~key~'save-ans'~in~
-    'enumext'~or~'enumext*'.
   }
 \msg_new:nnnn { enumext } { anskey-env-key-unknown }
   {
@@ -3880,6 +4067,11 @@
     item-sym* .value_required:n = true,
     item-pos* .dim_set:N = \l__enumext_store_item_symbol_sep_dim,
     item-pos* .value_required:n = true,
+    item-label .code:n = { \__enumext_anskey_outer_label:n {#1} },
+    item-label .value_required:n = true,
+    save-ans  .code:n = { \__enumext_anskey_outer_set:n {#1} },
+    save-ans  .value_required:n = true,
+    save-ans  .groups:n = { outer },
     force-eol .bool_set:N = \l__enumext_anskey_env_force_eol_bool,
     force-eol .initial:n = false,
     force-eol .default:n = true,
@@ -3949,22 +4141,10 @@
       {
         \msg_error:nnn { enumext } { anskey-env-error } { anskey* }
       }
-    \int_compare:nNnT { \l__enumext_keyans_level_int } = { 1 }
-      {
-        \msg_error:nnn { enumext } { anskey-env-wrong }{ keyans }
-      }
-    \int_compare:nNnT { \l__enumext_keyans_level_h_int } = { 1 }
-      {
-        \msg_error:nnn { enumext } { anskey-env-wrong } { keyans* }
-      }
-    \int_compare:nNnT { \l__enumext_keyans_pic_level_int } = { 1 }
-      {
-        \msg_error:nnn { enumext } { anskey-env-wrong } { keyanspic }
-      }
   }
 \cs_new_protected:Nn \__enumext_anskey_env_safe_inner:
   {
-    \bool_if:NF \l__enumext_item_number_bool
+    \bool_lazy_or:nnF { \l__enumext_item_number_bool } { \__enumext_in_keyans_p: }
       {
         \msg_error:nn { enumext } { anskey-unnumber-item }
       }
@@ -3995,6 +4175,7 @@
   }
 \NewDocumentEnvironment{anskey*}{ o c }
   {
+    \__enumext_anskey_outer_start:nn { anskey* } {#1}
     \__enumext_anskey_env_safe_outer:
     \bool_if:NT \l__enumext_check_answers_bool
       {
@@ -4148,13 +4329,25 @@
   }
 \cs_new_protected:Nn \__enumext_keyans_addto_seq_link:
   {
+    \tl_if_empty:NF \l__enumext_store_name_tl
+      {
+        \tl_put_right:Ne \l__enumext_store_current_label_tl
+          {
+            \exp_not:N \__enumext_keyans_print_solution:n
+              {
+                \l__enumext_store_name_tl \c_colon_str
+                \int_eval:n
+                  { \prop_count:c { g__enumext_ \l__enumext_store_name_tl _prop } }
+              }
+          }
+      }
     \bool_lazy_and:nnT
       { \bool_if_p:N \l__enumext_store_ref_key_bool }
       { \bool_if_p:N \l__enumext_hyperref_bool }
       {
         \tl_put_right:Ne \l__enumext_store_current_label_tl
           {
-            \hfill \exp_not:N \hyperlink
+            \exp_not:N \__enumext_anskey_ref_fill: \exp_not:N \hyperlink
               {
                 \exp_not:V \l__enumext_newlabel_arg_one_tl
               }
@@ -4165,6 +4358,69 @@
     \bool_if:NT \l__enumext_check_answers_bool
       {
         \int_gincr:N \g__enumext_item_anskey_int
+      }
+  }
+\cs_new:Nn \__enumext_keyans_solution_name:
+  {
+    \l__enumext_store_name_tl \c_colon_str
+    \int_eval:n
+      {
+        \prop_count:c { g__enumext_ \l__enumext_store_name_tl _prop }
+        \int_compare:nNnT { \g__enumext_check_starred_cmd_int } = { 0 } { + 1 }
+      }
+  }
+\cs_new_protected:Nn \__enumext_keyans_remove_solution:
+  {
+    \tl_if_empty:NF \l__enumext_store_name_tl
+      {
+        \prop_gremove:Ne \g__enumext_keyans_solution_prop
+          { \__enumext_keyans_solution_name: }
+      }
+  }
+\cs_new_protected:Nn \__enumext_keyans_store_solution:n
+  {
+    \bool_lazy_or:nnF
+      { \l__enumext_anspic_measure_bool } { \tl_if_empty_p:N \l__enumext_store_name_tl }
+      {
+        \__enumext_anskey_item_keys:n { the~solution~of~a~question }
+        \prop_get:NeNTF \g__enumext_keyans_solution_prop
+          { \__enumext_keyans_solution_name: } \l__enumext_keyans_solution_tl
+          {
+            \tl_put_right:Nn \l__enumext_keyans_solution_tl
+              { \l__enumext_print_solution_sep_tl #1 }
+          }
+          { \tl_set:Nn \l__enumext_keyans_solution_tl {#1} }
+        \prop_gput:NeV \g__enumext_keyans_solution_prop
+          { \__enumext_keyans_solution_name: } \l__enumext_keyans_solution_tl
+        \bool_lazy_and:nnT
+          { \l__enumext_print_solution_bool }
+          { \l__enumext_show_answer_bool || \l__enumext_show_position_bool }
+          { \__enumext_keyans_show_solution:n {#1} }
+      }
+  }
+\cs_new_protected:Nn \__enumext_keyans_show_solution:n
+  {
+    \int_compare:nNnTF { \l__enumext_keyans_pic_level_int } = { 1 }
+      {
+        \tl_gput_right:Nn \g__enumext_anspic_solution_tl
+          { \par \mode_leave_vertical: \__enumext_anskey_wrapper:n {#1} }
+      }
+      {
+        \par
+        \mode_leave_vertical:
+        \__enumext_anskey_wrapper:n {#1}
+      }
+  }
+\cs_new_protected:Nn \__enumext_keyans_print_solution:n
+  {
+    \bool_if:NT \l__enumext_print_solution_bool
+      {
+        \prop_get:NnNT \g__enumext_keyans_solution_prop
+          {#1} \l__enumext_keyans_solution_tl
+          {
+            \tl_use:N \l__enumext_print_solution_sep_tl
+            \tl_use:N \l__enumext_keyans_solution_tl
+          }
       }
   }
 \cs_new_protected:Nn \__enumext_keyans_save_item_opt:n
@@ -5027,9 +5283,8 @@
 \cs_new_protected:Nn \__enumext_inline_begin:
   {
     \bool_set_true:N \l__enumext_inline_active_bool
-    \bool_set_false:N \l__enumext_check_answers_bool
-    \bool_set_false:N \l__enumext_store_active_bool
-    \tl_clear:N \l__enumext_store_name_tl
+    \__enumext_check_ans_active:
+    \__enumext_start_store_level:
     \__enumext_counter_set:vn { l__enumext_counter_ \__enumext_level: _tl }
       { \int_eval:n { \int_use:c { l__enumext_start_ \__enumext_level: _int } - 1 } }
     \__enumext_standard_ref:
@@ -5073,7 +5328,14 @@
     \bool_set_eq:NN \l__enumext_inline_prev_bool \l__enumext_inline_had_bool
     \bool_set_true:N \l__enumext_inline_had_bool
     \tl_if_novalue:nT {#1}
-      { \__enumext_counter_refstep:v { l__enumext_counter_ \__enumext_level: _tl } }
+      {
+        \__enumext_counter_refstep:v { l__enumext_counter_ \__enumext_level: _tl }
+        \bool_if:NT \l__enumext_check_answers_bool
+          {
+            \int_gincr:N \g__enumext_item_number_int
+            \bool_set_true:N \l__enumext_item_number_bool
+          }
+      }
     \hbox_set:Nw \l__enumext_inline_cur_box
       \bool_set_true:N \l__enumext_inline_open_bool
       \__enumext_inline_struct_begin:n { tag = LI }
@@ -5119,8 +5381,13 @@
     \__enumext_inline_struct_end:
     \__enumext_inline_struct_begin:n { tag = text-block }
     \__enumext_inline_mc_begin_pop:n { }
+    \__enumext_stop_store_level:
+    \__enumext_check_ans_key_hook:
     \bool_set_false:N \l__enumext_standard_bool
-    \__enumext_standard_save_counter:
+    \bool_if:NF \l__enumext_print_keyans_cmd_bool
+      {
+        \__enumext_standard_save_counter:
+      }
   }
 \prg_generate_conditional_variant:Nnn \clist_if_in:Nn { Ne } { T }
 \cs_new_protected:Nn \__enumext_new_vars_label_style:n
@@ -5411,7 +5678,7 @@
           }
       }
   }
-\NewDocumentEnvironment{enumext}{ O{} }
+\NewDocumentEnvironment{enumext}{ +O{} }
   {
     \__enumext_safe_exec:
     \__enumext_parse_keys:n {#1}
@@ -5985,6 +6252,8 @@
       }
     \__enumext_check_starred_cmd:n { anspic }
     \__enumext_counter_set:vn { l__enumext_counter_vi_tl } { 0 }
+    \tl_use:N \g__enumext_anspic_solution_tl
+    \tl_gclear:N \g__enumext_anspic_solution_tl
   }
 \cs_new_protected:Nn \__enumext_anspic_body_dim:n
   {
@@ -5994,7 +6263,11 @@
           {
             \tag_suspend:n {keyanspic}
           }
-        \vbox_set:Nn \l__enumext_anspic_body_box {#1}
+        \vbox_set:Nn \l__enumext_anspic_body_box
+          {
+            \bool_set_true:N \l__enumext_anspic_measure_bool
+            #1
+          }
         \dim_set:Nn \l__enumext_anspic_body_htdp_dim
           {
             \box_ht_plus_dp:N \l__enumext_anspic_body_box
@@ -6410,7 +6683,7 @@
     \tl_gclear:N \g__enumext_miniright_code_viii_tl
     \dim_gzero:N \g__enumext_minipage_right_viii_dim
   }
-\NewDocumentEnvironment{enumext*}{ o }
+\NewDocumentEnvironment{enumext*}{ +o }
   {
     \__enumext_safe_exec_vii:
     \__enumext_parse_keys_vii:n {#1}
@@ -6591,6 +6864,7 @@
           {
             \bool_set_eq:cc
               { l__enumext_wrap_label_ #2 _bool } { l__enumext_wrap_label_opt_ #2 _bool }
+            \legacy_if_set_false:n { @noitemarg }
             \use:c { __enumext_start_item_ #2 :w }
           }
           {
@@ -6650,11 +6924,13 @@
   }
 \__enumext_define_starred_item:n { vii }
 \__enumext_register_level_generator:nN { hs } \__enumext_define_starred_item:n
-\dim_new:N \l__enumext_label_extra_dim
+\bool_new:N \l__enumext_label_custom_bool
+\dim_new:N  \l__enumext_label_extra_dim
 \cs_new_protected:Nn \__enumext_define_fake_make_label:n
   {
     \cs_new_protected_nopar:cpn { __enumext_fake_make_label_ #1 :n } ##1
       {
+        \__enumext_label_custom_set:
         \legacy_if:nT { @noitemarg }
           {
             \legacy_if_set_false:n { @noitemarg }
@@ -6691,7 +6967,8 @@
               }
             \tl_gclear:c { g__enumext_item_symbol_aux_ #1 _tl }
           }
-        \__enumext_label_extra_set:nn {#1} {##1}
+        \__enumext_label_extra_set:nn {#1}
+          { \__enumext_fake_label_content:nn {#1} {##1} }
         \makebox
           [ \dim_eval:n
               {
@@ -6713,15 +6990,23 @@
 \prg_generate_conditional_variant:Nnn \tl_if_blank:n { v } { T }
 \__enumext_define_fake_make_label:n { vii }
 \__enumext_register_level_generator:nN { hs } \__enumext_define_fake_make_label:n
+\cs_new_protected:Nn \__enumext_label_custom_set:
+  {
+    \legacy_if:nTF { @noitemarg }
+      { \bool_set_false:N \l__enumext_label_custom_bool }
+      { \bool_set_true:N \l__enumext_label_custom_bool }
+  }
 \cs_new_protected:Nn \__enumext_label_extra_set:nn
   {
     \dim_zero:N \l__enumext_label_extra_dim
     \__enumext_if_base:nT { description }
+      { \bool_set_true:N \l__enumext_label_custom_bool }
+    \bool_if:NT \l__enumext_label_custom_bool
       {
         \hbox_set:Nn \l__enumext_label_width_by_box
           {
             \IfDocumentMetadataT { \SuspendTagging { enumext } }
-            \__enumext_fake_label_content:nn {#1} {#2}
+            #2
           }
         \dim_set:Nn \l__enumext_label_extra_dim
           {
@@ -7067,6 +7352,7 @@
   }
 \cs_new_protected_nopar:Nn \__enumext_fake_make_label_viii:n
   {
+    \__enumext_label_custom_set:
     \legacy_if:nT { @noitemarg }
       {
         \legacy_if_set_false:n { @noitemarg }
@@ -7086,7 +7372,14 @@
       {
         \__enumext_keyans_starred_item_star:
       }
-    \makebox[ \l__enumext_labelwidth_viii_dim ][ \l__enumext_align_label_viii_str ]
+    \__enumext_label_extra_set:nn { viii }
+      {
+        \tl_use:N \l__enumext_label_font_style_viii_tl
+        \__enumext_keyans_wrapper_label_viii:n {#1}
+      }
+    \makebox
+      [ \dim_eval:n { \l__enumext_labelwidth_viii_dim + \l__enumext_label_extra_dim } ]
+      [ \l__enumext_align_label_viii_str ]
       {
         \tl_use:N \l__enumext_label_font_style_viii_tl
         \__enumext_keyans_wrapper_label_viii:n {#1}
@@ -7143,7 +7436,9 @@
     {itemsep}{skip}, {columns}{int}, {start}{int}, {beginparpenalty}{int},
     {itempenalty}{int}, {endparpenalty}{int}, {label_fill_left}{tl},
     {label_fill_right}{tl}, {align_label_pos}{str}, {label_font_style}{tl},
-    {after_list_args}{tl}, {wrap_label_opt}{bool}, {item_break}{bool}
+    {after_list_args}{tl}, {wrap_label_opt}{bool}, {item_break}{bool},
+    {inline}{bool}, {itemjoin}{tl}, {itemjoin_last}{tl}, {afterlabel}{tl},
+    {label_style}{tl}
   }
 \tl_new:N \l__enumext_print_keyans_starred_tl
 \msg_new:nnnn { enumext } { print-starred }
@@ -7273,6 +7568,11 @@
   }
 \clist_map_inline:Nn \c__enumext_print_envs_clist
   { \__enumext_default_save_env:nn #1 }
+\cs_new_protected:Nn \__enumext_solution_default:
+  {
+    \keys_set:nn { enumext / level-1 }
+      { solution = true, solution-sep = { ~ } }
+  }
 \cs_new_protected:Nn \__enumext_printkeyans:nnn
   {
     \seq_if_exist:cTF { g__enumext_ #3 _seq }
@@ -7287,9 +7587,11 @@
                       { enumext* }
                   }
                   {
+                    \__enumext_solution_default:
                     \tl_use:N \l__enumext_print_keyans_starred_tl
                     \bool_set_true:N \l__enumext_base_line_fix_bool
                     \bool_set_true:N \l__enumext_print_keyans_star_bool
+                    \__enumext_store_outer_labelwidth:nn {#3} { vii }
                     \begin{enumext*}[#2]
                       \seq_map_inline:cn { g__enumext_ #3 _seq } {##1}
                     \end{enumext*}
@@ -7298,6 +7600,7 @@
                   }
               }
               {
+                \__enumext_store_outer_labelwidth:nn {#3} { i }
                 \begin{enumext}[#2]
                   \seq_map_inline:cn { g__enumext_ #3 _seq } {##1}
                 \end{enumext}
@@ -7308,10 +7611,11 @@
         \msg_error:nnn { enumext } { undefined-storage-anskey } {#3}
       }
   }
-\NewDocumentCommand \printkeyans { s O{} m }
+\NewDocumentCommand \printkeyans { s +O{} m }
   {
     \group_begin:
       \__enumext_default_restore:
+      \__enumext_solution_default:
       \bool_set_true:N \l__enumext_print_keyans_cmd_bool
       \tl_use:N \l__enumext_print_keyans_i_tl
       \tl_use:N \l__enumext_print_keyans_ii_tl
